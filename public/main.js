@@ -4,6 +4,11 @@
   const copy = window.PANORAMA_COPY;
   const data = window.PANORAMA_DATA;
   const byId = (id) => document.getElementById(id);
+  const page = document.querySelector(".page");
+  const compact = window.matchMedia("(max-width: 880px)");
+  const shortLandscape = window.matchMedia("(min-width: 720px) and (max-height: 520px) and (orientation: landscape)");
+  const usesSheet = () => page.dataset.layout === "sheet";
+  page.dataset.layout = compact.matches && !shortLandscape.matches ? "sheet" : "side";
 
   function translate(key, values = {}) {
     return copy[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
@@ -30,6 +35,7 @@
   const groupsById = new Map(data.groups.map((group) => [group.id, group]));
   const state = {
     mode: "explore",
+    browserMode: "explore",
     sheetOpen: false,
     selected: null,
     showPointDetail: false,
@@ -38,19 +44,18 @@
     view: null
   };
 
-  const mobile = window.matchMedia("(max-width: 880px)");
   const inspector = byId("inspector");
   const inspectorContent = byId("inspector-content");
+  const legendPanel = byId("legend-panel");
   const feature = byId("feature");
   const search = byId("search");
   const geoFilter = byId("geo-filter");
   const jobFilter = byId("job-filter");
   const resultsPanel = byId("results-panel");
   const results = byId("results");
-  const modeExplore = byId("mode-explore");
-  const modeCompare = byId("mode-compare");
-  const dockExplore = byId("dock-explore");
-  const dockCompare = byId("dock-compare");
+  const modeButtons = { explore: byId("mode-explore"), compare: byId("mode-compare"), legend: byId("mode-legend") };
+  const dockButtons = { explore: byId("dock-explore"), compare: byId("dock-compare"), legend: byId("dock-legend") };
+  const sheetClose = byId("sheet-close");
   const fullView = byId("fit");
   const countryView = byId("country-view");
   const countryBounds = { hoursMin: 30, hoursMax: 54, payMin: 0, payMax: 120000 };
@@ -64,6 +69,7 @@
     public: "public",
     job: "job"
   };
+  const visualViewport = window.visualViewport;
 
   const chart = window.createPanoramaChart(byId("chart"), {
     onSelect: (id) => selectPoint(id, false),
@@ -113,22 +119,29 @@
   function setMode(mode, openSheet = false) {
     state.mode = mode;
     if (openSheet) state.sheetOpen = true;
-    inspectorContent.scrollTop = 0;
-    renderInspector();
+    if (mode !== "legend" && state.browserMode !== mode) {
+      state.browserMode = mode;
+      renderInspector();
+      feature.scrollTop = 0;
+      renderSelection();
+    }
     renderShell();
-    renderSelection();
   }
 
   function renderShell() {
-    const exploring = state.mode === "explore";
-    const sheetVisible = mobile.matches && state.sheetOpen;
+    const sheetVisible = usesSheet() && state.sheetOpen;
+    const showsLegend = state.mode === "legend";
     inspector.dataset.open = String(sheetVisible);
-    inspector.inert = mobile.matches && !sheetVisible;
-    modeExplore.setAttribute("aria-pressed", String(exploring));
-    modeCompare.setAttribute("aria-pressed", String(!exploring));
-    dockExplore.setAttribute("aria-expanded", String(sheetVisible && exploring));
-    dockCompare.setAttribute("aria-expanded", String(sheetVisible && !exploring));
-    dockExplore.querySelector("span").textContent = state.showPointDetail ? copy.pointDetail : copy.explore;
+    inspector.dataset.detail = String(state.mode === "explore" && state.showPointDetail);
+    inspector.inert = usesSheet() && !sheetVisible;
+    inspectorContent.hidden = showsLegend;
+    legendPanel.hidden = !showsLegend;
+    for (const mode of Object.keys(modeButtons)) {
+      const active = state.mode === mode;
+      modeButtons[mode].setAttribute("aria-pressed", String(active));
+      dockButtons[mode].setAttribute("aria-expanded", String(sheetVisible && active));
+    }
+    byId("dock-detail-indicator").hidden = !state.showPointDetail;
     const count = byId("dock-count");
     count.hidden = state.pair.length === 0;
     count.textContent = state.pair.length + "/2";
@@ -138,7 +151,7 @@
     state.sheetOpen = false;
     renderShell();
     if (restoreFocus) {
-      (state.mode === "explore" ? dockExplore : dockCompare).focus({ preventScroll: true });
+      dockButtons[state.mode].focus({ preventScroll: true });
     }
   }
 
@@ -148,7 +161,7 @@
       return;
     }
     setMode(mode, true);
-    if (mobile.matches) (mode === "explore" ? modeExplore : modeCompare).focus({ preventScroll: true });
+    if (usesSheet()) sheetClose.focus({ preventScroll: true });
   }
 
   function renderStatus() {
@@ -159,20 +172,19 @@
     if (view?.isCountryView) key = "countryView";
     fullView.setAttribute("aria-pressed", String(view?.isFull ?? true));
     countryView.setAttribute("aria-pressed", String(Boolean(view?.isCountryView)));
-    byId("view-status").textContent = translate(key, {
-      n: total,
-      visible: view ? view.visibleCount : total
-    });
+    const values = { n: total, visible: view ? view.visibleCount : total };
+    byId("view-status").textContent = translate(key, values);
   }
 
   function renderSelection() {
-    const ids = state.mode === "compare" ? state.pair : [state.selected].filter(Boolean);
+    const ids = state.browserMode === "compare" ? state.pair : [state.selected].filter(Boolean);
     chart.setSelection(ids);
   }
 
   function selectPoint(id, locate) {
     const point = pointsById.get(id);
     if (!point) return;
+    if (state.mode === "legend") state.mode = state.browserMode;
     if (state.mode === "compare") {
       if (!state.pair.includes(id)) {
         state.pair = state.pair.length === 2 ? [state.pair[0], id] : [...state.pair, id];
@@ -183,17 +195,17 @@
     }
     if (locate) {
       chart.focus([id]);
-      if (mobile.matches) closeSheet();
+      if (usesSheet()) closeSheet();
     } else if (state.mode === "explore" || state.pair.length === 2) {
       state.sheetOpen = true;
     }
     renderInspector();
     renderShell();
     renderSelection();
-    inspectorContent.scrollTop = 0;
+    feature.scrollTop = 0;
     announce(locate ? "pointLocated" : "pointSelected", { name: point.name });
-    if (locate && mobile.matches) {
-      (state.mode === "compare" ? dockCompare : dockExplore).focus({ preventScroll: true });
+    if (locate && usesSheet()) {
+      dockButtons[state.mode].focus({ preventScroll: true });
     } else if (locate) {
       (feature.querySelector(".back-button") || search).focus({ preventScroll: true });
     }
@@ -224,12 +236,40 @@
     state.showPointDetail = false;
     updateFilters();
     renderShell();
+    results.scrollTop = 0;
   }
 
   function focusPoints(ids) {
     if (ids.some((id) => !state.visiblePoints.includes(pointsById.get(id)))) clearFilters();
     chart.focus(ids);
-    if (mobile.matches) closeSheet(true);
+    if (usesSheet()) closeSheet(true);
+  }
+
+  function updateLayout() {
+    const wasSheet = usesSheet();
+    const editing = document.activeElement === search;
+    const deviceLandscape = window.screen.orientation?.type.startsWith("landscape");
+    const keepPortrait = wasSheet && editing && !deviceLandscape;
+    const nextSheet = compact.matches && (!shortLandscape.matches || keepPortrait);
+    if (nextSheet && !wasSheet && inspector.contains(document.activeElement)) state.sheetOpen = true;
+    page.dataset.layout = nextSheet ? "sheet" : "side";
+    renderShell();
+    updateVisibleViewport();
+  }
+
+  function updateVisibleViewport() {
+    if (!visualViewport) return;
+    const searchFocused = document.activeElement === search && usesSheet();
+    const unzoomed = Math.abs(visualViewport.scale - 1) < 0.01;
+    const keyboardOccludesPage = searchFocused && unzoomed && visualViewport.height < window.innerHeight - 50;
+    page.dataset.keyboard = String(keyboardOccludesPage || (searchFocused && window.innerHeight < 440));
+    if (keyboardOccludesPage) {
+      page.style.setProperty("--visual-height", visualViewport.height + "px");
+      page.style.setProperty("--visual-top", visualViewport.offsetTop + "px");
+    } else {
+      page.style.removeProperty("--visual-height");
+      page.style.removeProperty("--visual-top");
+    }
   }
 
   const spotlight = [
@@ -273,7 +313,7 @@
     for (const point of matches) {
       const row = element("li", "result");
       const select = element("button", "result-button");
-      const active = state.mode === "compare" ? state.pair.includes(point.id) : state.selected === point.id;
+      const active = state.browserMode === "compare" ? state.pair.includes(point.id) : state.selected === point.id;
       select.type = "button";
       select.dataset.point = point.id;
       select.setAttribute("aria-pressed", String(active));
@@ -295,12 +335,14 @@
   }
 
   function renderInspector() {
-    const showDetails = state.mode === "explore" && state.showPointDetail && state.selected;
+    const showDetails = state.browserMode === "explore" && state.showPointDetail && state.selected;
+    const comparing = state.browserMode === "compare";
+    feature.hidden = !comparing && !showDetails;
+    feature.dataset.kind = comparing ? "compare" : "detail";
     feature.replaceChildren();
-    if (state.mode === "compare") renderCompare(feature);
+    if (comparing) renderCompare(feature);
     if (showDetails) renderDetail(feature, pointsById.get(state.selected));
     resultsPanel.hidden = Boolean(showDetails);
-    byId("search-panel").classList.toggle("below-detail", Boolean(showDetails));
     renderResults();
   }
 
@@ -363,7 +405,7 @@
           state.pair = state.pair.length === 2 ? [state.pair[0], point.id] : [...state.pair, point.id];
         }
         setMode("compare");
-        modeCompare.focus();
+        (usesSheet() ? sheetClose : modeButtons.compare).focus({ preventScroll: true });
       }, "control primary", "plus")
     );
     detail.append(controls);
@@ -465,24 +507,53 @@
 
   function setupGroupList() {
     const groupLegend = byId("group-legend");
+
+    const shapes = element("section", "legend-family");
+    shapes.append(element("h3", null, copy.pointKinds));
+    const list = element("ul", "legend-symbols");
+    for (const [kind, label] of Object.entries(copy.legendKinds)) {
+      const item = element("li");
+      item.append(element("i", "marker " + kindClass[kind]), element("span", null, label));
+      list.append(item);
+    }
+    shapes.append(list);
+    groupLegend.append(shapes);
+
+    const reference = element("section", "legend-family");
+    reference.append(element("h3", null, copy.reference));
+    const lines = element("ul", "legend-reference-list");
+    const references = [
+      ["reference-line", translate("legendMedianHours", { value: hoursFormat.format(data.medians.hours) })],
+      ["reference-line", translate("legendMedianPay", { value: payFormat.format(data.medians.pay) })],
+      ["range-line", copy.range]
+    ];
+    for (const [markerClass, text] of references) {
+      const line = element("li");
+      line.append(element("i", markerClass), element("span", null, text));
+      lines.append(line);
+    }
+    reference.append(lines, element("p", "legend-note", copy.legendReferences));
+    groupLegend.append(reference);
+
     const families = [
-      { id: "geo", label: copy.filterGeo, select: geoFilter },
-      { id: "job", label: copy.filterJob, select: jobFilter }
+      { id: "geo", label: copy.geoColors, select: geoFilter },
+      { id: "job", label: copy.jobColors, select: jobFilter }
     ];
     for (const family of families) {
-      const legend = element("div", "legend-family");
+      const legend = element("section", "legend-family");
       legend.append(element("h3", null, family.label));
-      const groups = element("div", "legend-groups");
+      const groups = element("div", "legend-group-list");
       for (const group of data.groups.filter((item) => item.family === family.id)) {
         const option = element("option", null, group.label);
         option.value = group.id;
         family.select.append(option);
         const groupButton = button(group.label, () => {
           family.select.value = group.id;
+          setMode(state.browserMode);
           changeFilters();
-          byId("group-menu").open = false;
-          byId("group-menu").querySelector("summary").focus();
+          family.select.focus({ preventScroll: true });
         }, "legend-group");
+        groupButton.title = translate("filterGroup", { group: group.label });
         const dot = element("i", "marker sample");
         dot.style.color = group.color;
         groupButton.prepend(dot);
@@ -491,16 +562,9 @@
       legend.append(groups);
       groupLegend.append(legend);
     }
-    const shapes = element("div", "legend-family");
-    shapes.append(element("h3", null, copy.pointKinds));
-    const list = element("ul", "legend");
-    for (const [kind, label] of Object.entries(copy.legendKinds)) {
-      const item = element("li");
-      item.append(element("i", "marker " + kindClass[kind]), element("span", null, label));
-      list.append(item);
-    }
-    shapes.append(list);
-    groupLegend.append(shapes);
+    const help = element("section", "legend-family");
+    help.append(element("h3", null, copy.viewPresets), element("p", "legend-note", copy.legendHelp));
+    groupLegend.append(help);
   }
 
   function setupNotes() {
@@ -524,9 +588,10 @@
 
   setupGroupList();
   setupNotes();
-  byId("sample-count").textContent = translate("count", { n: data.points.length });
   byId("zoom-out").addEventListener("click", () => chart.zoomBy(1 / 1.3));
   byId("zoom-in").addEventListener("click", () => chart.zoomBy(1.3));
+  byId("menu-zoom-out").addEventListener("click", () => chart.zoomBy(1 / 1.3));
+  byId("menu-zoom-in").addEventListener("click", () => chart.zoomBy(1.3));
   fullView.addEventListener("click", () => chart.fitAll());
   countryView.addEventListener("click", () => chart.setView(countryBounds));
   byId("labels").addEventListener("change", (event) => chart.setLabels(event.target.value));
@@ -534,16 +599,23 @@
   byId("reset-filter").addEventListener("click", clearFilters);
   geoFilter.addEventListener("change", changeFilters);
   jobFilter.addEventListener("change", changeFilters);
-  modeExplore.addEventListener("click", () => setMode("explore"));
-  modeCompare.addEventListener("click", () => setMode("compare"));
-  dockExplore.addEventListener("click", () => showSheet("explore"));
-  dockCompare.addEventListener("click", () => showSheet("compare"));
-  byId("sheet-close").addEventListener("click", () => closeSheet(true));
-  mobile.addEventListener("change", renderShell);
+  for (const mode of Object.keys(modeButtons)) {
+    modeButtons[mode].addEventListener("click", () => setMode(mode));
+    dockButtons[mode].addEventListener("click", () => showSheet(mode));
+  }
+  sheetClose.addEventListener("click", () => closeSheet(true));
+  compact.addEventListener("change", updateLayout);
+  shortLandscape.addEventListener("change", updateLayout);
+  window.screen.orientation?.addEventListener("change", updateLayout);
+  visualViewport?.addEventListener("resize", updateVisibleViewport);
+  visualViewport?.addEventListener("scroll", updateVisibleViewport);
+  search.addEventListener("focus", updateVisibleViewport);
+  search.addEventListener("blur", updateVisibleViewport);
   search.addEventListener("input", () => {
     if (state.mode === "explore") state.showPointDetail = false;
     renderInspector();
     renderShell();
+    results.scrollTop = 0;
   });
   search.addEventListener("keydown", (event) => {
     if (event.isComposing) return;
@@ -576,8 +648,11 @@
     if (popover) {
       popover.open = false;
       popover.querySelector("summary").focus();
-    } else if (mobile.matches && state.sheetOpen) {
+    } else if (usesSheet() && state.sheetOpen) {
       closeSheet(true);
+    } else if (state.mode === "legend") {
+      setMode(state.browserMode);
+      modeButtons[state.browserMode].focus({ preventScroll: true });
     }
   });
 

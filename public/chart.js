@@ -37,7 +37,7 @@
   };
 
   const CSS = `
-    .panorama-chart { position: relative; width: 100%; height: 100%; min-width: 0; color: ${INK}; }
+    .panorama-chart { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; color: ${INK}; }
     .panorama-chart svg { display: block; width: 100%; height: 100%; overflow: hidden; outline: none;
       touch-action: none; -webkit-user-select: none; user-select: none; }
     .panorama-chart svg:focus-visible { outline: 2px solid #355985; outline-offset: -2px; border-radius: 7px; }
@@ -49,6 +49,7 @@
       font-kerning: normal; stroke-linejoin: round; }
     .panorama-chart .pa-label text { paint-order: stroke; stroke: ${PAPER}; stroke-width: 2.5px; }
     .panorama-chart .pa-tip { pointer-events: none; position: absolute; z-index: 5; max-width: calc(100% - 12px);
+      max-height: calc(100% - 10px); overflow: hidden; overflow-wrap: anywhere;
       width: max-content; box-sizing: border-box; padding: 10px 12px; background: #fff;
       border: 1px solid #dce5ef; border-radius: 8px; box-shadow: 0 6px 17px #192e491a;
       color: ${INK}; font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
@@ -160,6 +161,7 @@
   }
 
   function labelBox(item, size, plot, occupied, items, mode, narrow, previous) {
+    if (size.width + 8 > plot.width || size.height + 8 > plot.height) return null;
     const outer = mode === "all" || item.selected;
     const gaps = outer
       ? (narrow ? [8, 17, 29, 43, 60, 82, 112, 154, 202] : [8, 17, 29, 43, 60, 82, 112, 154, 202, 254])
@@ -238,10 +240,13 @@
     const connectors = svgNode("g", { "pointer-events": "none", "aria-hidden": "true" });
     const marks = svgNode("g");
     const labels = svgNode("g", { "aria-hidden": "true" });
-    const plotLayer = svgNode("g", { "clip-path": "url(#" + instance + "-clip)" });
-    plotLayer.append(references, ranges, guides, connectors, marks, labels, annotations);
-    const axes = svgNode("g", { "pointer-events": "none", "aria-hidden": "true" });
-    svg.append(description, defs, background, grid, plotLayer, axes);
+    const clipUrl = "url(#" + instance + "-clip)";
+    const plotLayer = svgNode("g", { "clip-path": clipUrl });
+    plotLayer.append(references, ranges, guides, connectors);
+    const axes = svgNode("g", { class: "pa-axes", "pointer-events": "none", "aria-hidden": "true" });
+    const overlay = svgNode("g", { "clip-path": clipUrl });
+    overlay.append(labels, annotations);
+    svg.append(description, defs, background, grid, plotLayer, axes, marks, overlay);
     const tip = document.createElement("div");
     tip.className = "pa-tip";
     tip.setAttribute("aria-hidden", "true");
@@ -264,7 +269,7 @@
     let showRanges = true;
     let labelMode = "auto";
     let plot = null;
-    let size = { width: 0, height: 0, narrow: false };
+    let size = { width: 0, height: 0, narrow: false, short: false };
     let visible = [];
     let selectedKeyboardId = null;
     let hoverId = null;
@@ -306,28 +311,37 @@
     }
 
     function finishGestures() {
-      for (const id of pointerPositions.keys()) {
-        if (svg.hasPointerCapture(id)) svg.releasePointerCapture(id);
-      }
+      const active = [...pointerPositions.keys()];
       pointerPositions.clear();
       gesture = null;
       svg.classList.remove("pa-dragging");
+      for (const id of active) {
+        if (svg.hasPointerCapture(id)) svg.releasePointerCapture(id);
+      }
     }
 
-    function renderAxes(isFull) {
+    function payTickLabel(pay) {
+      return pay === 0 ? "0" : tickFormat.format(pay / 10000) + WAN;
+    }
+
+    function renderAxes(isFull, yTicks, tickSize) {
       const gridNodes = [];
       const axisNodes = [];
       const { left, right, top, bottom, width, height } = plot;
-      const xTicks = tickValues(view.x0, view.x1, width / (size.narrow ? 52 : 69), isFull ? (size.narrow ? 10 : 5) : null);
-      const yTicks = tickValues(view.y0, view.y1, height / (size.narrow ? 49 : 53), isFull ? 100000 : null);
+      const fullStep = width < 190 ? 25 : width < 480 ? 10 : width < 1640 ? 5 : 2.5;
+      const xIntervals = clamp(width / (size.narrow ? 52 : 69), 1, 20);
+      const xTicks = tickValues(view.x0, view.x1, xIntervals, isFull ? fullStep : null);
       const gridStroke = "#dbe5f0";
-      const rowStyle = { fill: SUBTLE, "font-size": size.narrow ? 10 : 11, "dominant-baseline": "middle" };
+      const rowStyle = { fill: SUBTLE, "font-size": tickSize, "dominant-baseline": "middle" };
       for (const hour of xTicks.result) {
         const x = atX(hour);
+        const content = tickFormat.format(hour);
+        const half = measured(content, tickSize, 400) / 2 + 2;
+        const textX = clamp(x, half, size.width - half);
         gridNodes.push(makeLine(x, top, x, bottom, { stroke: gridStroke }));
         axisNodes.push(
           makeLine(x, bottom, x, bottom + 5, { stroke: "#acbacc" }),
-          svgNode("text", { x, y: bottom + 16, "text-anchor": "middle", ...rowStyle }, tickFormat.format(hour)),
+          svgNode("text", { x: textX, y: bottom + (size.short ? 13 : 16), "text-anchor": "middle", ...rowStyle }, content),
         );
         const middle = hour + xTicks.increment / 2;
         if (middle < view.x1 && width * xTicks.increment / (view.x1 - view.x0) > 56) {
@@ -340,8 +354,7 @@
         gridNodes.push(makeLine(left, y, right, y, { stroke: gridStroke }));
         axisNodes.push(
           makeLine(left - 5, y, left, y, { stroke: "#acbacc" }),
-          svgNode("text", { x: left - 9, y, ...rowStyle, "text-anchor": "end" },
-            pay === 0 ? "0" : tickFormat.format(pay / 10000) + WAN),
+          svgNode("text", { x: left - 9, y, ...rowStyle, "text-anchor": "end" }, payTickLabel(pay)),
         );
         const middle = pay + yTicks.increment / 2;
         if (middle < view.y1 && height * yTicks.increment / (view.y1 - view.y0) > 56) {
@@ -349,11 +362,11 @@
           gridNodes.push(makeLine(left, midY, right, midY, { stroke: "#eef3f8" }));
         }
       }
-      const titleStyle = { fill: INK, "font-size": size.narrow ? 11.5 : 12.5, "font-weight": 650 };
+      const titleStyle = { fill: INK, "font-size": size.narrow || size.short ? 11.5 : 12.5, "font-weight": 650 };
       axisNodes.push(
         svgNode("path", { d: "M " + left + " " + top + " V " + bottom + " H " + right, fill: "none", stroke: "#aebdd0" }),
-        svgNode("text", { x: left, y: top - 10, ...titleStyle }, Y_TITLE),
-        svgNode("text", { x: (left + right) / 2, y: bottom + 41, "text-anchor": "middle", ...titleStyle }, X_TITLE),
+        svgNode("text", { x: left, y: top - (size.short ? 8 : 10), ...titleStyle }, Y_TITLE),
+        svgNode("text", { x: (left + right) / 2, y: bottom + (size.short ? 31 : 39), "text-anchor": "middle", ...titleStyle }, X_TITLE),
       );
       grid.replaceChildren(...gridNodes);
       axes.replaceChildren(...axisNodes);
@@ -369,6 +382,7 @@
       function badge(content, x, y, direction) {
         const fontSize = 10.5;
         const width = measured(content, fontSize, 600) + 12;
+        if (width + 6 > plot.width || plot.height < 23) return;
         const positions = (direction === "x" ? [[x + 7, y], [x - width - 7, y]]
           : [[x - width - 6, y - 21], [x - width - 6, y + 4]]);
         for (const [px, py] of positions) {
@@ -559,19 +573,24 @@
       frame = null;
       if (!size.width || !size.height) return;
       const hasKeyboardFocus = marks.contains(document.activeElement);
-      const narrow = size.narrow;
-      const left = narrow ? 46 : 62;
-      const top = narrow ? 31 : 35;
+      const { narrow, short } = size;
+      const isFull = sameDomain(view, FULL);
+      const top = short ? 24 : narrow ? 29 : 32;
+      const bottom = Math.max(top + 1, size.height - (short ? 37 : 47));
+      const height = bottom - top;
+      const tickSize = narrow || short ? 10 : 11;
+      const yIntervals = clamp(height / (short ? 39 : 53), 1, 14);
+      const fullStep = height < 113 ? 300000 : height < 180 ? 200000 : height < 875 ? 100000 : 50000;
+      const yTicks = tickValues(view.y0, view.y1, yIntervals, isFull ? fullStep : null);
+      const left = Math.max(narrow ? (size.width < 335 ? 39 : 46) : 62,
+        ...yTicks.result.map((pay) => measured(payTickLabel(pay), tickSize, 400) + 12));
       const right = Math.max(left + 1, size.width - (narrow ? 14 : 22));
-      const bottom = Math.max(top + 1, size.height - 50);
-      plot = { left, right, top, bottom, width: right - left, height: bottom - top };
-      set(svg, { viewBox: "0 0 " + size.width + " " + size.height });
+      plot = { left, right, top, bottom, width: right - left, height };
       const bounds = { x: left, y: top, width: plot.width, height: plot.height };
       set(background, bounds);
-      set(clipBox, { x: left - 1, y: top - 1, width: plot.width + 2, height: plot.height + 2 });
-      const isFull = sameDomain(view, FULL);
+      set(clipBox, bounds);
       const comparison = selection.size === 2 ? [...selection] : [];
-      renderAxes(isFull);
+      renderAxes(isFull, yTicks, tickSize);
       visible = [];
       for (const entry of entries) {
         const x = atX(entry.point.hours);
@@ -616,7 +635,12 @@
 
     function measure() {
       const { width, height } = root.getBoundingClientRect();
-      size = { width, height, narrow: width < 540 };
+      if (width !== size.width || height !== size.height) {
+        finishGestures();
+        previousPositions.clear();
+        hoverId = null;
+        size = { width, height, narrow: width < 540, short: height < 290 };
+      }
       const family = getComputedStyle(root).fontFamily;
       if (family !== fontFamily) {
         fontFamily = family;
@@ -707,13 +731,13 @@
     function pointerDown(event) {
       if (event.button !== 0 || pointerPositions.size >= 2) return;
       const pos = local(event);
-      if (!plotContains(pos)) return;
+      const hit = pickAt(pos, event.target, event.pointerType === "touch" ? 22 : 12);
+      if (!plotContains(pos) && !hit) return;
       event.preventDefault();
       svg.setPointerCapture(event.pointerId);
       pointerPositions.set(event.pointerId, pos);
       if (pointerPositions.size === 1) {
-        gesture = { domain: view, origin: pos, active: false, type: "pan",
-          hit: pickAt(pos, event.target, event.pointerType === "touch" ? 20 : 12) };
+        gesture = { domain: view, origin: pos, active: false, type: "pan", hit };
         return;
       }
       const [first, second] = pointerPositions.values();
@@ -728,7 +752,7 @@
       const pos = local(event);
       if (!pointerPositions.has(event.pointerId)) {
         if (event.pointerType === "touch" || pointerPositions.size) return;
-        const hovered = plotContains(pos) ? pickAt(pos, event.target, 11) : null;
+        const hovered = plotContains(pos) || pointId(event.target) ? pickAt(pos, event.target, 11) : null;
         if (hovered !== hoverId) {
           hoverId = hovered;
           drawInteraction();
