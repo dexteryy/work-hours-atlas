@@ -10,6 +10,10 @@
   const PAPER = "#fbfdff";
   const REFERENCE = "#8798b3";
   const POINT_COLOR = "#355985";
+  const MOVE_DURATION = 225;
+  const ZOOM_DURATION = 190;
+  const LABEL_EXIT = 62;
+  const CENTER = { x: 0.5, y: 0.5 };
   const format = (digits) => new Intl.NumberFormat("en-US", { maximumFractionDigits: digits });
   const exact = format(3);
   const compact = format(1);
@@ -48,6 +52,9 @@
     .panorama-chart svg text { font-family: inherit; font-variant-numeric: tabular-nums;
       font-kerning: normal; stroke-linejoin: round; }
     .panorama-chart .pa-label text { paint-order: stroke; stroke: ${PAPER}; stroke-width: 2.5px; }
+    .panorama-chart .pa-context { opacity: 1; transition: opacity 105ms ease-out; }
+    .panorama-chart .pa-moving .pa-context { opacity: 0; transition-duration: ${LABEL_EXIT}ms; }
+    .panorama-chart .pa-moving .pa-context-labels { pointer-events: none; }
     .panorama-chart .pa-tip { pointer-events: none; position: absolute; z-index: 5; max-width: calc(100% - 12px);
       max-height: calc(100% - 10px); overflow: hidden; overflow-wrap: anywhere;
       width: max-content; box-sizing: border-box; padding: 10px 12px; background: #fff;
@@ -56,6 +63,9 @@
     .panorama-chart .pa-tip[hidden] { display: none; }
     .panorama-chart .pa-tip strong { display: block; font-weight: 700; font-size: 13px; }
     .panorama-chart .pa-tip .pa-tip-group { display: block; color: ${SUBTLE}; font-size: 11px; margin-bottom: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      .panorama-chart .pa-context { transition: none; }
+    }
   `;
 
   let nextInstance = 0;
@@ -100,6 +110,15 @@
   function sameDomain(view, target) {
     return Math.abs(view.x0 - target.x0) < 1e-6 && Math.abs(view.x1 - target.x1) < 1e-6 &&
       Math.abs(view.y0 - target.y0) < 1e-6 && Math.abs(view.y1 - target.y1) < 1e-6;
+  }
+
+  function betweenDomains(from, to, amount) {
+    return {
+      x0: from.x0 + (to.x0 - from.x0) * amount,
+      x1: from.x1 + (to.x1 - from.x1) * amount,
+      y0: from.y0 + (to.y0 - from.y0) * amount,
+      y1: from.y1 + (to.y1 - from.y1) * amount,
+    };
   }
 
   function ticks(min, max, count) {
@@ -238,8 +257,14 @@
     const ranges = svgNode("g", { "pointer-events": "none", "aria-hidden": "true" });
     const guides = svgNode("g", { "pointer-events": "none", "aria-hidden": "true" });
     const connectors = svgNode("g", { "pointer-events": "none", "aria-hidden": "true" });
+    const contextLines = svgNode("g", { class: "pa-context" });
+    const selectionLines = svgNode("g");
+    connectors.append(contextLines, selectionLines);
     const marks = svgNode("g");
     const labels = svgNode("g", { "aria-hidden": "true" });
+    const contextLabels = svgNode("g", { class: "pa-context pa-context-labels" });
+    const selectionLabels = svgNode("g");
+    labels.append(contextLabels, selectionLabels);
     const clipUrl = "url(#" + instance + "-clip)";
     const plotLayer = svgNode("g", { "clip-path": clipUrl });
     plotLayer.append(references, ranges, guides, connectors);
@@ -258,6 +283,7 @@
 
     const context = document.createElement("canvas").getContext("2d");
     const listeners = new AbortController();
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const pointerPositions = new Map();
     const textWidths = new Map();
     let entries = [];
@@ -266,6 +292,7 @@
     let medians = {};
     let selection = new Set();
     let previousPositions = new Map();
+    let contextPositions = [];
     let showRanges = true;
     let labelMode = "auto";
     let plot = null;
@@ -275,6 +302,7 @@
     let hoverId = null;
     let focusId = null;
     let gesture = null;
+    let motion = null;
     let frame = null;
     let reported = "";
     let fontFamily = getComputedStyle(root).fontFamily;
@@ -372,7 +400,7 @@
       axes.replaceChildren(...axisNodes);
     }
 
-    function drawReferences(items) {
+    function drawReferences(items, moving) {
       const occupied = [];
       const nodes = [];
       const lines = [];
@@ -408,7 +436,7 @@
         lines.push(makeLine(left, y, right, y, stroke));
         badge(exact.format(medians.pay), right, y, "y");
       }
-      if (!items.length) {
+      if (!items.length && !moving) {
         const message = entries.length ? "\u5f53\u524d\u89c6\u91ce\u5185\u65e0\u70b9\u4f4d" : "\u5f53\u524d\u7b5b\u9009\u5185\u65e0\u70b9\u4f4d";
         nodes.push(svgNode("text", { x: (left + right) / 2, y: (top + bottom) / 2,
           fill: SUBTLE, "font-size": 13, "text-anchor": "middle" }, message));
@@ -490,11 +518,13 @@
       return (active ? exact : compact).format(pay);
     }
 
-    function drawLabels(items, reservations, isFull) {
-      const labelNodes = [];
-      const connectorNodes = [];
+    function drawLabels(items, reservations, isFull, moving) {
+      const activeLabels = [];
+      const activeLines = [];
+      const normal = [];
       const placed = new Map();
-      const prioritized = [...items].sort((a, b) => labelPriority(b) - labelPriority(a) ||
+      const candidates = moving ? items.filter((item) => item.selected) : [...items];
+      const prioritized = candidates.sort((a, b) => labelPriority(b) - labelPriority(a) ||
         a.neighbors - b.neighbors || b.entry.point.pay - a.entry.point.pay);
       for (const item of prioritized) {
         if (labelMode === "none" && !item.selected) continue;
@@ -519,21 +549,50 @@
           "font-size": content.valueSize, "font-weight": 500, "dominant-baseline": "middle" }, content.value));
 
         const distance = Math.hypot(box.edge.x - item.x, box.edge.y - item.y);
+        let link = null;
         if (distance > (active ? 6 : 7)) {
           const offset = active ? 8 : 5;
-          connectorNodes.push(makeLine(
+          link = makeLine(
             item.x + (box.edge.x - item.x) * offset / distance,
             item.y + (box.edge.y - item.y) * offset / distance,
             box.edge.x, box.edge.y,
             { stroke: item.color, "stroke-opacity": active ? 0.82 : 0.58, "stroke-width": active ? 1.3 : 0.95 },
-          ));
+          );
         }
-        labelNodes.push(tag);
+        if (active) {
+          activeLabels.push(tag);
+          if (link) activeLines.push(link);
+        } else {
+          normal.push({ id: point.id, x: item.x, y: item.y, tag, link });
+        }
+      }
+      if (!moving) {
+        contextLabels.replaceChildren(...normal.map((item) => item.tag));
+        contextLines.replaceChildren(...normal.map((item) => item.link).filter(Boolean));
+        contextPositions = normal;
       }
       previousPositions = placed;
-      labels.replaceChildren(...labelNodes);
-      connectors.replaceChildren(...connectorNodes);
+      selectionLabels.replaceChildren(...activeLabels);
+      selectionLines.replaceChildren(...activeLines);
       return placed.size;
+    }
+
+    function carryContext() {
+      const current = new Map(visible.map((item) => [item.entry.point.id, item]));
+      for (const item of contextPositions) {
+        const anchor = current.get(item.id);
+        const hidden = !anchor || anchor.selected;
+        const attrs = hidden ? { visibility: "hidden" } :
+          { visibility: "visible", transform: "translate(" + (anchor.x - item.x) + "," + (anchor.y - item.y) + ")" };
+        set(item.tag, attrs);
+        if (item.link) set(item.link, attrs);
+      }
+    }
+
+    function clearContext() {
+      contextPositions = [];
+      contextLabels.replaceChildren();
+      contextLines.replaceChildren();
     }
 
     function drawInteraction() {
@@ -551,7 +610,7 @@
       }
 
       const item = activeFocus || activeHover;
-      tip.hidden = !item || !!gesture?.active;
+      tip.hidden = !item || !!gesture?.active || !!motion;
       if (tip.hidden) return;
       const point = item.entry.point;
       const titleNode = document.createElement("strong");
@@ -569,9 +628,20 @@
       tip.style.top = clamp(item.y - height - 11, 5, size.height - height - 5) + "px";
     }
 
-    function render() {
+    function render(time) {
       frame = null;
       if (!size.width || !size.height) return;
+      const previousMotion = motion;
+      if (motion) {
+        const t = clamp((time - motion.start) / motion.duration, 0, 1);
+        if (t >= 1) {
+          view = motion.to;
+          motion = null;
+        } else {
+          view = betweenDomains(motion.from, motion.to, t * t * (3 - 2 * t));
+        }
+      }
+      svg.classList.toggle("pa-moving", !!motion);
       const hasKeyboardFocus = marks.contains(document.activeElement);
       const { narrow, short } = size;
       const isFull = sameDomain(view, FULL);
@@ -603,21 +673,29 @@
         const slot = comparison[0] === entry.point.id ? "A" : comparison[1] === entry.point.id ? "B" : "";
         visible.push({ entry, x, y, color: entry.color, selected, slot, neighbors: 0 });
       }
-      for (const item of visible) {
-        item.neighbors = visible.reduce((count, other) => count +
-          ((other !== item && Math.abs(item.x - other.x) < 36 && Math.abs(item.y - other.y) < 27) ? 1 : 0), 0);
+      if (!motion) {
+        for (const item of visible) {
+          item.neighbors = visible.reduce((count, other) => count +
+            ((other !== item && Math.abs(item.x - other.x) < 36 && Math.abs(item.y - other.y) < 27) ? 1 : 0), 0);
+        }
       }
       const navigable = visible.find((item) => item.entry.point.id === selectedKeyboardId) ||
         visible.find((item) => item.selected) || visible[0];
-      selectedKeyboardId = navigable?.entry.point.id || null;
+      if (!motion) selectedKeyboardId = navigable?.entry.point.id || null;
       svg.setAttribute("tabindex", String(navigable ? -1 : 0));
       if (navigable) navigable.entry.mark.setAttribute("tabindex", "0");
-      if (hasKeyboardFocus && !visible.some((item) => item.entry.mark === document.activeElement)) {
+      const focusLost = previousMotion?.hadChartFocus && document.activeElement === document.body;
+      if (!motion && (hasKeyboardFocus || focusLost) && !visible.some((item) => item.entry.mark === document.activeElement)) {
         (navigable?.entry.mark || svg).focus({ preventScroll: true });
       }
       drawRanges();
-      const labelCount = drawLabels(visible, drawReferences(visible), isFull);
+      const labelCount = drawLabels(visible, drawReferences(visible, !!motion), isFull, !!motion);
+      if (motion && time - motion.start <= LABEL_EXIT) carryContext();
       drawInteraction();
+      if (motion) {
+        redraw();
+        return;
+      }
       const info = {
         hoursMin: view.x0, hoursMax: view.x1, payMin: view.y0, payMax: view.y1,
         isFull, isCountryView: sameDomain(view, COUNTRY_WINDOW), visibleCount: visible.length, totalCount: entries.length, labelCount,
@@ -637,6 +715,7 @@
       const { width, height } = root.getBoundingClientRect();
       if (width !== size.width || height !== size.height) {
         finishGestures();
+        if (motion) clearContext();
         previousPositions.clear();
         hoverId = null;
         size = { width, height, narrow: width < 540, short: height < 290 };
@@ -687,19 +766,29 @@
     function moveDomain(domain, dx, dy) {
       const hours = dx * (domain.x1 - domain.x0) / plot.width;
       const pay = dy * (domain.y1 - domain.y0) / plot.height;
+      motion = null;
       view = constrain({ x0: domain.x0 - hours, x1: domain.x1 - hours, y0: domain.y0 + pay, y1: domain.y1 + pay });
       redraw();
     }
 
-    function jumpTo(domain) {
-      previousPositions.clear();
-      view = constrain(domain);
+    function navigateTo(domain, duration = MOVE_DURATION) {
+      const target = constrain(domain);
+      if (motion && sameDomain(target, motion.to) && !reduceMotion.matches) return;
+      const hadChartFocus = marks.contains(document.activeElement) || motion?.hadChartFocus;
+      finishGestures();
       hoverId = null;
+      if (reduceMotion.matches || sameDomain(view, target) || !plot) {
+        previousPositions.clear();
+        view = target;
+        motion = null;
+      } else {
+        motion = { from: view, to: target, start: performance.now(), duration, hadChartFocus };
+      }
       redraw();
     }
 
     function resetView() {
-      jumpTo(FULL);
+      navigateTo(FULL);
     }
 
     function focusPoints(ids) {
@@ -714,11 +803,16 @@
       const y1 = Math.max(...pay);
       const xMargin = Math.max(size.narrow ? 3 : 2, (x1 - x0) / 5);
       const yMargin = Math.max(26000, (y1 - y0) / 5);
-      jumpTo({ x0: x0 - xMargin, x1: x1 + xMargin, y0: y0 - yMargin, y1: y1 + yMargin });
+      navigateTo({ x0: x0 - xMargin, x1: x1 + xMargin, y0: y0 - yMargin, y1: y1 + yMargin });
     }
 
-    function zoomBy(factor, anchor = { x: 0.5, y: 0.5 }) {
+    function zoomBy(factor, anchor = CENTER, smooth = true) {
       if (!Number.isFinite(factor) || factor <= 0) return;
+      if (smooth) {
+        navigateTo(zoomDomain(motion?.to || view, factor, anchor), ZOOM_DURATION);
+        return;
+      }
+      motion = null;
       view = zoomDomain(view, factor, anchor);
       hoverId = null;
       redraw();
@@ -733,6 +827,10 @@
       const pos = local(event);
       const hit = pickAt(pos, event.target, event.pointerType === "touch" ? 22 : 12);
       if (!plotContains(pos) && !hit) return;
+      if (motion) {
+        motion = null;
+        redraw();
+      }
       event.preventDefault();
       svg.setPointerCapture(event.pointerId);
       pointerPositions.set(event.pointerId, pos);
@@ -853,11 +951,11 @@
       if (!plotContains(pos) || pointerPositions.size) return;
       event.preventDefault();
       const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 650 : 1);
-      zoomBy(2 ** clamp(-delta / 295, -1.2, 1.2), relative(pos));
+      zoomBy(2 ** clamp(-delta / 295, -1.2, 1.2), relative(pos), false);
     }, { passive: false });
     listen("dblclick", (event) => {
       const pos = local(event);
-      if (plotContains(pos) && !nearest(pos, 12) && !pointId(event.target)) zoomBy(1.65, relative(pos));
+      if (plotContains(pos) && !nearest(pos, 12) && !pointId(event.target)) zoomBy(1.65, relative(pos), false);
     });
     listen("keydown", keyboard);
     listen("focusin", (event) => {
@@ -877,6 +975,9 @@
     const observer = new ResizeObserver(measure);
     observer.observe(root);
     measure();
+    reduceMotion.addEventListener("change", (event) => {
+      if (event.matches && motion) navigateTo(motion.to);
+    }, { signal: listeners.signal });
     document.fonts?.ready.then(() => {
       if (!listeners.signal.aborted) {
         textWidths.clear();
@@ -887,6 +988,8 @@
     return {
       setData(points, groupList, nextMedians) {
         finishGestures();
+        motion = null;
+        clearContext();
         groups = new Map((Array.isArray(groupList) ? groupList : Object.values(groupList || {})).map((group) => [group.id, group]));
         medians = nextMedians || {};
         const focused = marks.contains(document.activeElement);
@@ -909,7 +1012,7 @@
       focus: focusPoints,
       setView({ hoursMin, hoursMax, payMin, payMax }) {
         if (![hoursMin, hoursMax, payMin, payMax].every(Number.isFinite) || hoursMin >= hoursMax || payMin >= payMax) return;
-        jumpTo({ x0: hoursMin, x1: hoursMax, y0: payMin, y1: payMax });
+        navigateTo({ x0: hoursMin, x1: hoursMax, y0: payMin, y1: payMax });
       },
       zoomBy(factor) {
         zoomBy(factor);
@@ -917,6 +1020,7 @@
       setLabels(mode) {
         if (["auto", "all", "none"].includes(mode)) {
           labelMode = mode;
+          if (mode === "none") clearContext();
           previousPositions.clear();
           redraw();
         }

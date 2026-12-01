@@ -47,6 +47,7 @@
   const inspector = byId("inspector");
   const inspectorContent = byId("inspector-content");
   const legendPanel = byId("legend-panel");
+  const panelBody = byId("panel-body");
   const feature = byId("feature");
   const search = byId("search");
   const geoFilter = byId("geo-filter");
@@ -55,7 +56,12 @@
   const results = byId("results");
   const modeButtons = { explore: byId("mode-explore"), compare: byId("mode-compare"), legend: byId("mode-legend") };
   const dockButtons = { explore: byId("dock-explore"), compare: byId("dock-compare"), legend: byId("dock-legend") };
+  const modes = Object.keys(modeButtons);
+  const modeBar = inspector.querySelector(".mode-bar");
   const sheetClose = byId("sheet-close");
+  const layersMenu = byId("layers-menu");
+  const layersPanel = layersMenu.querySelector(".popover-body");
+  const sourceDialog = byId("sources");
   const fullView = byId("fit");
   const countryView = byId("country-view");
   const countryBounds = { hoursMin: 30, hoursMax: 54, payMin: 0, payMax: 120000 };
@@ -71,6 +77,9 @@
   };
   const visualViewport = window.visualViewport;
   let searchViewportWidth = window.innerWidth;
+  const scrollByMode = { explore: { list: 0, detail: 0 }, compare: { list: 0, detail: 0 } };
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motionByElement = new Map();
 
   const chart = window.createPanoramaChart(byId("chart"), {
     onSelect: (id) => selectPoint(id, false),
@@ -117,16 +126,87 @@
     return [groupsById.get(point.group).label, copy.kind[point.kind]].join(" \u00b7 ");
   }
 
+  function stopMotion(node) {
+    const motion = motionByElement.get(node);
+    if (!motion) return;
+    motionByElement.delete(node);
+    motion.cancel();
+  }
+
+  function stopPaneMotions() {
+    for (const node of motionByElement.keys()) stopMotion(node);
+  }
+
+  function playMotion(node, frames, duration) {
+    if (!node) return;
+    stopMotion(node);
+    if (reducedMotion.matches || typeof node.animate !== "function") return;
+    const motion = node.animate(frames, { duration, easing: "cubic-bezier(.22,.72,.25,1)" });
+    motionByElement.set(node, motion);
+    motion.onfinish = () => {
+      if (motionByElement.get(node) === motion) motionByElement.delete(node);
+    };
+  }
+
+  function movePane(node, offset) {
+    playMotion(node, [
+      { opacity: 0.56, transform: "translateX(" + offset + "px)" },
+      { opacity: 1, transform: "translateX(0)" }
+    ], 155);
+  }
+
+  function highlightCompareSlot(index) {
+    playMotion(feature.querySelectorAll(".compare-slot")[index], [
+      { opacity: 0.63, transform: "translateY(3px)" },
+      { opacity: 1, transform: "translateY(0)" }
+    ], 155);
+  }
+
+  function rememberScroll() {
+    if (state.mode === "legend" || inspector.inert) return;
+    const offset = scrollByMode[state.browserMode];
+    if (!resultsPanel.hidden) offset.list = results.scrollTop;
+    if (!feature.hidden) offset.detail = feature.scrollTop;
+  }
+
+  function restoreScroll() {
+    const offset = scrollByMode[state.browserMode];
+    if (!resultsPanel.hidden) results.scrollTop = offset.list;
+    if (!feature.hidden) feature.scrollTop = offset.detail;
+  }
+
+  function holdSheetHeight() {
+    if (!usesSheet() || !state.sheetOpen || inspector.style.getPropertyValue("--sheet-hold")) return;
+    inspector.style.setProperty("--sheet-hold", inspector.offsetHeight + "px");
+  }
+
+  function releaseHiddenSheetHeight() {
+    if (usesSheet() && !state.sheetOpen && getComputedStyle(inspector).visibility === "hidden") {
+      inspector.style.removeProperty("--sheet-hold");
+    }
+  }
+
   function setMode(mode, openSheet = false) {
+    const previous = state.mode;
+    const animateSwitch = previous !== mode && (!usesSheet() || state.sheetOpen);
+    if (previous !== mode) holdSheetHeight();
+    if (openSheet) releaseHiddenSheetHeight();
+    rememberScroll();
     state.mode = mode;
     if (openSheet) state.sheetOpen = true;
     if (mode !== "legend" && state.browserMode !== mode) {
       state.browserMode = mode;
       renderInspector();
-      feature.scrollTop = 0;
       renderSelection();
     }
     renderShell();
+    restoreScroll();
+    if (animateSwitch) {
+      stopPaneMotions();
+      const crossesLegend = mode === "legend" || previous === "legend";
+      const target = mode === "legend" ? legendPanel : crossesLegend ? inspectorContent : panelBody;
+      movePane(target, modes.indexOf(mode) > modes.indexOf(previous) ? 9 : -9);
+    }
   }
 
   function renderShell() {
@@ -137,7 +217,8 @@
     inspector.inert = usesSheet() && !sheetVisible;
     inspectorContent.hidden = showsLegend;
     legendPanel.hidden = !showsLegend;
-    for (const mode of Object.keys(modeButtons)) {
+    modeBar.style.setProperty("--mode-index", modes.indexOf(state.mode));
+    for (const mode of modes) {
       const active = state.mode === mode;
       modeButtons[mode].setAttribute("aria-pressed", String(active));
       dockButtons[mode].setAttribute("aria-expanded", String(sheetVisible && active));
@@ -149,11 +230,13 @@
   }
 
   function closeSheet(restoreFocus = false) {
+    rememberScroll();
     state.sheetOpen = false;
-    renderShell();
     if (restoreFocus) {
       dockButtons[state.mode].focus({ preventScroll: true });
     }
+    stopPaneMotions();
+    renderShell();
   }
 
   function showSheet(mode) {
@@ -185,9 +268,17 @@
   function selectPoint(id, locate) {
     const point = pointsById.get(id);
     if (!point) return;
+    const previousMode = state.mode;
+    const alreadyDetailed = state.showPointDetail;
+    const previousSelection = state.selected;
+    let changedSlot = -1;
+    if (previousMode === "legend" || locate) holdSheetHeight();
+    releaseHiddenSheetHeight();
+    rememberScroll();
     if (state.mode === "legend") state.mode = state.browserMode;
     if (state.mode === "compare") {
       if (!state.pair.includes(id)) {
+        changedSlot = Math.min(state.pair.length, 1);
         state.pair = state.pair.length === 2 ? [state.pair[0], id] : [...state.pair, id];
       }
     } else {
@@ -196,7 +287,10 @@
     }
     if (locate) {
       chart.focus([id]);
-      if (usesSheet()) closeSheet();
+      if (usesSheet()) {
+        state.sheetOpen = false;
+        dockButtons[state.mode].focus({ preventScroll: true });
+      }
     } else if (state.mode === "explore" || state.pair.length === 2) {
       state.sheetOpen = true;
     }
@@ -204,10 +298,16 @@
     renderShell();
     renderSelection();
     feature.scrollTop = 0;
+    scrollByMode[state.browserMode].detail = 0;
+    if (!inspector.inert) {
+      if (previousMode === "legend") movePane(inspectorContent, -9);
+      if (state.mode === "explore" && (!alreadyDetailed || previousSelection !== id)) movePane(panelBody, 10);
+      if (changedSlot !== -1) highlightCompareSlot(changedSlot);
+    } else {
+      stopPaneMotions();
+    }
     announce(locate ? "pointLocated" : "pointSelected", { name: point.name });
-    if (locate && usesSheet()) {
-      dockButtons[state.mode].focus({ preventScroll: true });
-    } else if (locate) {
+    if (locate && !usesSheet()) {
       (feature.querySelector(".back-button") || search).focus({ preventScroll: true });
     }
   }
@@ -234,10 +334,14 @@
   }
 
   function changeFilters() {
+    const leavingDetail = state.mode === "explore" && state.showPointDetail;
+    if (leavingDetail) holdSheetHeight();
     state.showPointDetail = false;
     updateFilters();
     renderShell();
     results.scrollTop = 0;
+    scrollByMode[state.browserMode].list = 0;
+    if (leavingDetail && !inspector.inert) movePane(panelBody, -10);
   }
 
   function focusPoints(ids) {
@@ -254,6 +358,8 @@
     const nextSheet = compact.matches && (!shortLandscape.matches || keepPortrait);
     if (nextSheet === wasSheet) return;
     if (nextSheet && !wasSheet && inspector.contains(document.activeElement)) state.sheetOpen = true;
+    stopPaneMotions();
+    inspector.style.removeProperty("--sheet-hold");
     page.dataset.layout = nextSheet ? "sheet" : "side";
     renderShell();
     updateVisibleViewport();
@@ -341,6 +447,9 @@
     const comparing = state.browserMode === "compare";
     feature.hidden = !comparing && !showDetails;
     feature.dataset.kind = comparing ? "compare" : "detail";
+    for (const node of motionByElement.keys()) {
+      if (feature.contains(node)) stopMotion(node);
+    }
     feature.replaceChildren();
     if (comparing) renderCompare(feature);
     if (showDetails) renderDetail(feature, pointsById.get(state.selected));
@@ -368,12 +477,19 @@
   function renderDetail(root, point) {
     const detail = element("div", "point-detail");
     detail.append(button(copy.back, () => {
+      holdSheetHeight();
       state.selected = null;
       state.showPointDetail = false;
       renderInspector();
       renderShell();
       renderSelection();
-      search.focus();
+      restoreScroll();
+      movePane(panelBody, -10);
+      const row = results.querySelector('[data-point="' + CSS.escape(point.id) + '"]');
+      const bounds = results.getBoundingClientRect();
+      const rowBounds = row?.getBoundingClientRect();
+      const visibleRow = rowBounds && rowBounds.top >= bounds.top - 1 && rowBounds.bottom <= bounds.bottom + 1;
+      (visibleRow ? row : results).focus({ preventScroll: true });
     }, "text-button back-button", "left"));
 
     const title = element("div", "detail-title");
@@ -403,10 +519,13 @@
     controls.append(
       button(copy.magnify, () => focusPoints([point.id]), "control", "fit"),
       button(copy.addCompare, () => {
+        let changedSlot = -1;
         if (!state.pair.includes(point.id)) {
+          changedSlot = Math.min(state.pair.length, 1);
           state.pair = state.pair.length === 2 ? [state.pair[0], point.id] : [...state.pair, point.id];
         }
         setMode("compare");
+        if (changedSlot !== -1) highlightCompareSlot(changedSlot);
         (usesSheet() ? sheetClose : modeButtons.compare).focus({ preventScroll: true });
       }, "control primary", "plus")
     );
@@ -447,6 +566,7 @@
       renderInspector();
       renderShell();
       renderSelection();
+      highlightCompareSlot(index);
       search.focus();
     });
     row.append(pointText, remove);
@@ -478,6 +598,8 @@
         state.pair.reverse();
         renderInspector();
         renderSelection();
+        highlightCompareSlot(0);
+        highlightCompareSlot(1);
         feature.querySelector(".swap-button").focus();
       }, "text-button swap-button", "swap"));
 
@@ -499,6 +621,8 @@
           renderInspector();
           renderShell();
           renderSelection();
+          highlightCompareSlot(0);
+          highlightCompareSlot(1);
           search.focus();
         }, "text-button")
       );
@@ -575,17 +699,28 @@
       pay: payFormat.format(data.medians.pay)
     });
     for (const note of data.notes) byId("notes").append(element("li", null, note));
-    const dialog = byId("sources");
-    byId("sources-open").addEventListener("click", () => dialog.showModal());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
+    byId("sources-open").addEventListener("click", () => sourceDialog.showModal());
+    let backdropPressed = false;
+    const onBackdrop = (event) => {
+      const rect = sourceDialog.getBoundingClientRect();
+      return event.target === sourceDialog && (
+        event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom
+      );
+    };
+    sourceDialog.addEventListener("pointerdown", (event) => {
+      backdropPressed = onBackdrop(event);
+    });
+    sourceDialog.addEventListener("click", (event) => {
+      if (backdropPressed && onBackdrop(event)) sourceDialog.close();
+      backdropPressed = false;
     });
   }
 
-  function closePopovers(target) {
-    document.querySelectorAll("details.popover[open]").forEach((popover) => {
-      if (!popover.contains(target)) popover.open = false;
-    });
+  function closeLayers(restoreFocus) {
+    if (restoreFocus) layersMenu.querySelector("summary").focus({ preventScroll: true });
+    layersPanel.inert = true;
+    layersMenu.open = false;
   }
 
   setupGroupList();
@@ -601,10 +736,17 @@
   byId("reset-filter").addEventListener("click", clearFilters);
   geoFilter.addEventListener("change", changeFilters);
   jobFilter.addEventListener("change", changeFilters);
-  for (const mode of Object.keys(modeButtons)) {
+  for (const mode of modes) {
     modeButtons[mode].addEventListener("click", () => setMode(mode));
     dockButtons[mode].addEventListener("click", () => showSheet(mode));
   }
+  layersPanel.inert = true;
+  layersMenu.addEventListener("toggle", () => {
+    layersPanel.inert = !layersMenu.open;
+  });
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) stopPaneMotions();
+  });
   sheetClose.addEventListener("click", () => closeSheet(true));
   compact.addEventListener("change", updateLayout);
   shortLandscape.addEventListener("change", updateLayout);
@@ -617,10 +759,14 @@
   });
   search.addEventListener("blur", updateVisibleViewport);
   search.addEventListener("input", () => {
+    const leavingDetail = state.mode === "explore" && state.showPointDetail;
+    if (leavingDetail) holdSheetHeight();
     if (state.mode === "explore") state.showPointDetail = false;
     renderInspector();
     renderShell();
     results.scrollTop = 0;
+    scrollByMode[state.browserMode].list = 0;
+    if (leavingDetail) movePane(panelBody, -10);
   });
   search.addEventListener("keydown", (event) => {
     if (event.isComposing) return;
@@ -646,16 +792,19 @@
     if (event.key === "ArrowDown") row.nextElementSibling?.querySelector("button").focus();
     else (row.previousElementSibling?.querySelector("button") || search).focus();
   });
-  document.addEventListener("pointerdown", (event) => closePopovers(event.target));
+  document.addEventListener("pointerdown", (event) => {
+    if (layersMenu.open && !layersMenu.contains(event.target)) closeLayers(false);
+  });
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || byId("sources").open) return;
-    const popover = event.target.closest("details.popover[open]");
-    if (popover) {
-      popover.open = false;
-      popover.querySelector("summary").focus();
+    if (event.key !== "Escape" || sourceDialog.open) return;
+    if (layersMenu.open) {
+      event.preventDefault();
+      closeLayers(layersMenu.contains(document.activeElement));
     } else if (usesSheet() && state.sheetOpen) {
+      event.preventDefault();
       closeSheet(true);
     } else if (state.mode === "legend") {
+      event.preventDefault();
       setMode(state.browserMode);
       modeButtons[state.browserMode].focus({ preventScroll: true });
     }
