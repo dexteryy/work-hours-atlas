@@ -1,12 +1,392 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="app-build" content="33067da26c57e9d78bc6a8294bfee056bbf92160a1230ecda5b5df449a360241">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#f5f7fa">
-  <title>&#24037;&#26102;&#19982;&#34218;&#37228;&#20840;&#26223;</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2034%2034'%3E%3Crect%20width='34'%20height='34'%20rx='7'%20fill='%2317243a'/%3E%3Cpath%20d='M8%2024L17%2018L25.5%209.5'%20stroke='%23798cae'%20fill='none'/%3E%3Cg%20fill='white'%3E%3Ccircle%20cx='8'%20cy='24'%20r='2.8'/%3E%3Ccircle%20cx='17'%20cy='18'%20r='2.8'/%3E%3Ccircle%20cx='25.5'%20cy='9.5'%20r='2.8'/%3E%3C/g%3E%3C/svg%3E">
+  <title>Work Hours &amp; Pay Atlas</title>
+  <meta name="app-build" content="ad165764db2f8704161a99dc076d6923f927b4bd02d7b4fa6d4f95b84d256d64">
+  <meta name="description" content="Explore 65 comparisons of weekly hours and annual pre-tax pay in PPP dollars across countries, regions, occupations, and job levels.">
+  <meta name="apple-mobile-web-app-title" content="Hours &amp; Pay">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://workpay.dexmage.com/">
+  <meta property="og:site_name" content="Work Hours &amp; Pay Atlas">
+  <meta property="og:title" content="Work Hours &amp; Pay Atlas">
+  <meta property="og:description" content="Explore 65 comparisons of weekly hours and annual pre-tax pay in PPP dollars across countries, regions, occupations, and job levels.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://workpay.dexmage.com/assets/share-en-a7dbc63495d6eb81.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Work Hours &amp; Pay Atlas preview with a scatter plot of weekly work hours and annual pay in PPP dollars across 65 comparison points.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Work Hours &amp; Pay Atlas">
+  <meta name="twitter:description" content="Explore 65 comparisons of weekly hours and annual pre-tax pay in PPP dollars across countries, regions, occupations, and job levels.">
+  <meta name="twitter:image" content="https://workpay.dexmage.com/assets/share-en-a7dbc63495d6eb81.png">
+  <meta name="twitter:image:alt" content="Work Hours &amp; Pay Atlas preview with a scatter plot of weekly work hours and annual pay in PPP dollars across 65 comparison points.">
+  <link rel="canonical" href="https://workpay.dexmage.com/">
+  <link rel="alternate" hreflang="en" href="https://workpay.dexmage.com/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://workpay.dexmage.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://workpay.dexmage.com/">
+  <link rel="manifest" href="/assets/manifest-en-d82c1a689f69fbbe.webmanifest">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/assets/favicon-44672443af3663ce.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32-898e33ac37667d3d.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon-0adde867707a9c35.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-3554667ebed28fdb.png">
+  <script>
+window.PANORAMA_PAGE_META = {"mode": "root", "initial": "en", "canonicalRoot": "https://workpay.dexmage.com/", "languages": {"en": {"lang": "en", "url": "https://workpay.dexmage.com/en/", "locale": "en_US", "alternate": "zh_CN", "title": "Work Hours & Pay Atlas", "shortName": "Hours & Pay", "description": "Explore 65 comparisons of weekly hours and annual pre-tax pay in PPP dollars across countries, regions, occupations, and job levels.", "imageAlt": "Work Hours & Pay Atlas preview with a scatter plot of weekly work hours and annual pay in PPP dollars across 65 comparison points.", "image": "https://workpay.dexmage.com/assets/share-en-a7dbc63495d6eb81.png", "manifest": "/assets/manifest-en-d82c1a689f69fbbe.webmanifest"}, "zh": {"lang": "zh-CN", "url": "https://workpay.dexmage.com/zh/", "locale": "zh_CN", "alternate": "en_US", "title": "\u5de5\u65f6\u4e0e\u85aa\u916c\u5168\u666f", "shortName": "\u5de5\u65f6\u85aa\u916c", "description": "\u4ea4\u4e92\u6563\u70b9\u56fe\u5c55\u793a\u56fd\u5bb6\u3001\u5730\u533a\u3001\u804c\u4e1a\u4e0e\u804c\u7ea7\u7684 65 \u4e2a\u6bd4\u8f83\u70b9\uff0c\u6bd4\u8f83\u5468\u5de5\u65f6\u548c\u4ee5 PPP \u7f8e\u5143\u8868\u793a\u7684\u7a0e\u524d\u5e74\u6536\u5165\u3002", "imageAlt": "\u5de5\u65f6\u4e0e\u85aa\u916c\u5168\u666f\u9884\u89c8\u56fe\uff0c\u6563\u70b9\u56fe\u5bf9\u6bd4 65 \u4e2a\u6bd4\u8f83\u70b9\u7684\u5468\u5de5\u65f6\u548c PPP \u7f8e\u5143\u5e74\u6536\u5165\u3002", "image": "https://workpay.dexmage.com/assets/share-zh-fe88cf66b20287ef.png", "manifest": "/assets/manifest-zh-3ad6202818f8a43e.webmanifest"}}};
+window.PANORAMA_SET_PAGE_META = function (language) {
+  const config = window.PANORAMA_PAGE_META;
+  const meta = config.languages[language];
+  if (!meta) return;
+  const localizedRoute = /^\/(?:en|zh)(?:\/(?:index\.html)?)?$/.test(location.pathname);
+  const canonical = localizedRoute ? meta.url : config.canonicalRoot;
+  const update = (selector, attribute, value) => {
+    const element = document.querySelector(selector);
+    if (element && value != null) element.setAttribute(attribute, value);
+  };
+  const content = (name, value) => update('meta[name="' + name + '"]', 'content', value);
+  const og = (name, value) => update('meta[property="og:' + name + '"]', 'content', value);
+  const link = (rel, value) => update('link[rel="' + rel + '"]', 'href', value);
+  document.documentElement.lang = meta.lang;
+  document.title = meta.title;
+  content('description', meta.description);
+  content('apple-mobile-web-app-title', meta.shortName);
+  link('canonical', canonical);
+  link('manifest', meta.manifest);
+  og('title', meta.title);
+  og('site_name', meta.title);
+  og('description', meta.description);
+  og('url', canonical);
+  og('locale', meta.locale);
+  og('locale:alternate', meta.alternate);
+  og('image', meta.image);
+  og('image:alt', meta.imageAlt);
+  content('twitter:title', meta.title);
+  content('twitter:description', meta.description);
+  content('twitter:image', meta.image);
+  content('twitter:image:alt', meta.imageAlt);
+};
+  </script>
+  <script>
+window.PANORAMA_COPY = {
+  "zh": {
+    "title": "\u5de5\u65f6\u4e0e\u85aa\u916c\u5168\u666f",
+    "chart": "\u5468\u5de5\u65f6\u4e0e\u7a0e\u524d\u5e74\u6536\u5165\u6563\u70b9\u56fe",
+    "zoomOut": "\u7f29\u5c0f\u56fe\u8868",
+    "zoomIn": "\u653e\u5927\u56fe\u8868",
+    "fit": "\u5168\u666f",
+    "fitLabel": "\u56de\u5230\u5168\u666f",
+    "layers": "\u56fe\u8868\u663e\u793a\u9009\u9879",
+    "labels": "\u70b9\u6807\u7b7e",
+    "labelsAuto": "\u81ea\u52a8",
+    "labelsAll": "\u5c3d\u91cf\u663e\u793a\u5168\u90e8",
+    "labelsNone": "\u4ec5\u6240\u9009",
+    "modelRanges": "\u663e\u793a\u6a21\u578b\u654f\u611f\u6027\u8303\u56f4",
+    "reference": "\u4e2d\u4f4d\u53c2\u8003\u7ebf",
+    "filterGeo": "\u6309\u5730\u533a\u7b5b\u9009",
+    "filterJob": "\u6309\u804c\u4e1a\u7ec4\u7b5b\u9009",
+    "allGeo": "\u5168\u90e8\u5730\u533a",
+    "allJob": "\u5168\u90e8\u804c\u4e1a\u7ec4",
+    "explore": "\u63a2\u7d22",
+    "compare": "\u6bd4\u8f83",
+    "search": "\u641c\u7d22\u56fd\u5bb6\u6216\u5c97\u4f4d",
+    "inspector": "\u68c0\u7d22\u4e0e\u6bd4\u8f83",
+    "sources": "\u53e3\u5f84\u4e0e\u6765\u6e90",
+    "close": "\u5173\u95ed",
+    "loadError": "\u6570\u636e\u6216\u56fe\u8868\u7ec4\u4ef6\u672a\u80fd\u52a0\u8f7d\u3002",
+    "resetFilter": "\u6e05\u9664\u7b5b\u9009",
+    "noResults": "\u6ca1\u6709\u5339\u914d\u7684\u70b9\u3002\u8bd5\u8bd5\u5176\u4ed6\u540d\u79f0\u6216\u5206\u7ec4\u3002",
+    "matches": "{n} \u4e2a\u7ed3\u679c",
+    "fullView": "\u5168\u666f \u00b7 {n} \u4e2a\u70b9",
+    "filteredView": "\u7b5b\u9009\u540e \u00b7 {n} \u4e2a\u70b9",
+    "zoomedView": "\u5c40\u90e8 \u00b7 {visible} / {n} \u4e2a\u70b9\u53ef\u89c1",
+    "pointLocated": "\u5df2\u5b9a\u4f4d {name}",
+    "pointSelected": "\u5df2\u9009\u62e9 {name}",
+    "back": "\u8fd4\u56de\u5217\u8868",
+    "hours": "\u6bcf\u5468\u5de5\u65f6",
+    "income": "\u7a0e\u524d\u5e74\u6536\u5165",
+    "hourUnit": "\u5c0f\u65f6",
+    "payUnit": "PPP \u7f8e\u5143",
+    "range": "\u6a21\u578b\u654f\u611f\u6027\u8303\u56f4",
+    "pointRangeHint": "\u66f4\u6362\u6a21\u578b\u5047\u8bbe\u65f6\uff0c\u4f30\u8ba1\u503c\u53ef\u80fd\u843d\u5728\u8fd9\u4e2a\u8303\u56f4\u5185\u3002",
+    "magnify": "\u5c40\u90e8\u653e\u5927",
+    "addCompare": "\u52a0\u5165\u6bd4\u8f83",
+    "addFirst": "\u9009\u62e9\u7b2c\u4e00\u4e2a\u70b9",
+    "addSecond": "\u9009\u62e9\u7b2c\u4e8c\u4e2a\u70b9",
+    "clearSlot": "\u79fb\u9664\u6bd4\u8f83\u70b9 {slot}",
+    "compareHint": "\u4ece\u56fe\u4e2d\u6216\u4e0b\u65b9\u5217\u8868\u9009\u62e9\u4e24\u4e2a\u70b9\u3002",
+    "compareNext": "\u518d\u9009\u4e00\u4e2a\u70b9\u5b8c\u6210\u6bd4\u8f83\u3002",
+    "compareUpdate": "\u518d\u9009\u4e00\u4e2a\u70b9\u53ef\u66ff\u6362 B\u3002",
+    "difference": "\u5dee\u989d B \u2212 A",
+    "swap": "\u4ea4\u6362 A \u4e0e B",
+    "focusSelection": "\u5b9a\u4f4d\u6240\u9009",
+    "resetComparison": "\u6e05\u7a7a",
+    "outsideFilter": "\u5f53\u524d\u7b5b\u9009\u5916",
+    "incomeNote": "\u6536\u5165\u7528\u8d2d\u4e70\u529b\u5e73\u4ef7\u7f8e\u5143\u8868\u793a\uff0c\u53ef\u6bd4\u8f83\u5927\u81f4\u8d2d\u4e70\u529b\u3002\u56fd\u5bb6\u6216\u5730\u533a\u5de5\u8d44\u3001\u5c97\u4f4d\u5de5\u8d44\u548c\u603b\u5305\u5404\u6709\u53e3\u5f84\u3002\u6a21\u578b\u8303\u56f4\u8868\u793a\u6362\u4e00\u7ec4\u5408\u7406\u5047\u8bbe\u65f6\u4f30\u8ba1\u4f1a\u600e\u6837\u53d8\u5316\u3002",
+    "referenceNote": "\u53c2\u8003\u7ebf\u53d6\u81ea\u539f 24 \u56fd\u6837\u672c\u3002\u5468\u5de5\u65f6\u4e2d\u4f4d\u6570 {hours} \u5c0f\u65f6\uff0c\u7a0e\u524d\u5e74\u6536\u5165\u4e2d\u4f4d\u6570 {pay} PPP \u7f8e\u5143\u3002\u7b5b\u9009\u548c\u7f29\u653e\u4e0d\u4f1a\u6539\u53d8\u53c2\u8003\u7ebf\u3002",
+    "kind": {
+      "oecd": "\u56fd\u5bb6\u89c2\u6d4b",
+      "country": "\u56fd\u5bb6\u6216\u5730\u533a\u6570\u636e",
+      "national": "\u5168\u56fd\u4f30\u8ba1",
+      "domestic": "\u5730\u533a\u4f30\u8ba1",
+      "public": "\u516c\u5171\u90e8\u95e8\u4ee3\u7406",
+      "job": "\u804c\u4e1a\u6216\u804c\u7ea7"
+    },
+    "pointKinds": "\u70b9\u5f62",
+    "legend": "\u56fe\u4f8b",
+    "legendKinds": {
+      "oecd": "\u56fd\u5bb6\u7edf\u8ba1",
+      "national": "\u56fd\u5bb6\u6574\u4f53",
+      "domestic": "\u5730\u533a\u4f30\u8ba1",
+      "public": "\u516c\u5171\u5c97\u4f4d",
+      "job": "\u804c\u4e1a\u804c\u7ea7"
+    },
+    "viewPresets": "\u56fe\u8868\u89c6\u91ce",
+    "countryViewControl": "\u56fd\u5bb6\u5bc6\u96c6\u533a",
+    "countryView": "\u56fd\u5bb6\u5bc6\u96c6\u533a \u00b7 {visible} / {n} \u4e2a\u70b9\u53ef\u89c1",
+    "geoColors": "\u5730\u533a\u5206\u7ec4",
+    "jobColors": "\u804c\u4e1a\u5206\u7ec4",
+    "filterGroup": "\u7b5b\u9009 {group}",
+    "legendMedianHours": "\u5468\u5de5\u65f6\u4e2d\u4f4d\u6570 \u00b7 {value} \u5c0f\u65f6",
+    "legendMedianPay": "\u7a0e\u524d\u5e74\u6536\u5165\u4e2d\u4f4d\u6570 \u00b7 {value} PPP \u7f8e\u5143",
+    "legendReferences": "\u4e24\u6761\u865a\u7ebf\u53d6\u81ea\u539f 24 \u56fd\u6837\u672c\uff0c\u7b5b\u9009\u548c\u7f29\u653e\u65f6\u56fa\u5b9a\u3002\u5e26\u7aef\u5e3d\u7684\u7ebf\u6bb5\u8868\u793a\u6539\u53d8\u6a21\u578b\u5047\u8bbe\u540e\u4f30\u8ba1\u503c\u7684\u53d8\u5316\u8303\u56f4\u3002",
+    "legendHelp": "\u62d6\u52a8\u5e73\u79fb\uff0c\u6eda\u8f6e\u6216\u53cc\u6307\u7f29\u653e\u3002\u952e\u76d8\u65b9\u5411\u952e\u67e5\u627e\u9644\u8fd1\u7684\u70b9\uff0cEnter \u9009\u4e2d\u3002",
+    "shortTitle": "\u5de5\u65f6\u85aa\u916c",
+    "shortZoomOut": "\u7f29\u5c0f",
+    "shortZoomIn": "\u653e\u5927",
+    "sourcesShort": "\u53e3\u5f84\u4e0e\u6765\u6e90",
+    "languageOptions": "\u754c\u9762\u8bed\u8a00",
+    "languageSummary": "\u754c\u9762\u8bed\u8a00\uff1a{language}",
+    "followSystem": "\u8ddf\u968f\u7cfb\u7edf",
+    "fitShort": "\u5168\u666f",
+    "countryViewShort": "\u56fd\u5bb6\u5bc6\u96c6\u533a"
+  },
+  "en": {
+    "title": "Work Hours & Pay Atlas",
+    "shortTitle": "Work & Pay",
+    "chart": "Weekly work hours and annual pre-tax pay scatter plot",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fit": "Full view",
+    "fitLabel": "Return to the full view",
+    "layers": "Chart display options",
+    "labels": "Point labels",
+    "labelsAuto": "Automatic",
+    "labelsAll": "As many as fit",
+    "labelsNone": "Selected only",
+    "modelRanges": "Show model sensitivity ranges",
+    "reference": "Median reference lines",
+    "filterGeo": "Filter by region",
+    "filterJob": "Filter by job group",
+    "allGeo": "All regions",
+    "allJob": "All job groups",
+    "explore": "Explore",
+    "compare": "Compare",
+    "search": "Search countries or jobs",
+    "inspector": "Explore and compare data",
+    "sources": "Methods & sources",
+    "sourcesShort": "Sources",
+    "close": "Close",
+    "loadError": "The chart or its data could not load.",
+    "resetFilter": "Clear filters",
+    "noResults": "No matching points. Try another name or group.",
+    "matches": {
+      "one": "{n} result",
+      "other": "{n} results"
+    },
+    "fullView": {
+      "one": "Full view \u00b7 {n} point",
+      "other": "Full view \u00b7 {n} points"
+    },
+    "filteredView": {
+      "one": "Filtered \u00b7 {n} point",
+      "other": "Filtered \u00b7 {n} points"
+    },
+    "zoomedView": {
+      "one": "Detail \u00b7 {visible} of {n} point visible",
+      "other": "Detail \u00b7 {visible} of {n} points visible"
+    },
+    "pointLocated": "Focused on {name}",
+    "pointSelected": "Selected {name}",
+    "back": "Back to results",
+    "hours": "Weekly hours",
+    "income": "Annual pre-tax pay",
+    "hourUnit": "h",
+    "payUnit": "PPP USD",
+    "range": "Model sensitivity ranges",
+    "pointRangeHint": "These ranges show how the estimate can change under different model assumptions.",
+    "magnify": "Zoom to point",
+    "addCompare": "Add to comparison",
+    "addFirst": "Choose the first point",
+    "addSecond": "Choose the second point",
+    "clearSlot": "Remove point {slot}",
+    "compareHint": "Choose two points from the chart or the results below.",
+    "compareNext": "Choose a second point to compare.",
+    "compareUpdate": "Choose another point to replace B.",
+    "difference": "Difference (B \u2212 A)",
+    "swap": "Swap A and B",
+    "focusSelection": "Zoom to selection",
+    "resetComparison": "Clear comparison",
+    "outsideFilter": "Outside the current filter",
+    "incomeNote": "Pay is shown in purchasing power parity dollars to compare approximate purchasing power. National and regional wages, individual job wages, and total compensation use different definitions. Model ranges show how estimates change under other reasonable assumptions.",
+    "referenceNote": "The reference lines use the original 24-country sample. Median weekly work time is {hours} hours and median annual pre-tax pay is {pay} PPP USD. The lines stay fixed when you filter or zoom.",
+    "kind": {
+      "oecd": "Country observation",
+      "country": "Country or regional data",
+      "national": "National estimate",
+      "domestic": "Regional estimate",
+      "public": "Public-sector proxy",
+      "job": "Occupation or job level"
+    },
+    "pointKinds": "Marker shapes",
+    "legend": "Legend",
+    "legendKinds": {
+      "oecd": "Country data",
+      "national": "National estimate",
+      "domestic": "Regional estimate",
+      "public": "Public-sector job",
+      "job": "Occupation or level"
+    },
+    "viewPresets": "Chart views",
+    "countryViewControl": "Country view",
+    "countryView": {
+      "one": "Country view \u00b7 {visible} of {n} point visible",
+      "other": "Country view \u00b7 {visible} of {n} points visible"
+    },
+    "geoColors": "Regions",
+    "jobColors": "Job groups",
+    "filterGroup": "Filter to {group}",
+    "legendMedianHours": "Median weekly hours \u00b7 {value} h",
+    "legendMedianPay": "Median annual pre-tax pay \u00b7 {value} PPP USD",
+    "legendReferences": "Dashed lines mark the original 24-country medians and stay fixed as you filter or zoom. Capped line segments show how estimates change under different model assumptions.",
+    "legendHelp": "Drag to pan, and scroll or pinch to zoom. Use the arrow keys to find nearby points and Enter to select.",
+    "shortZoomOut": "Zoom out",
+    "shortZoomIn": "Zoom in",
+    "languageOptions": "Interface language",
+    "languageSummary": "Interface language: {language}",
+    "followSystem": "Follow system",
+    "fitShort": "Full",
+    "countryViewShort": "Country"
+  },
+  "aliases": {
+    "usa": "US USA America United States",
+    "china": "CN China PRC",
+    "india": "IN India",
+    "germany": "DE Germany",
+    "japan": "JP Japan",
+    "korea": "KR Korea",
+    "canada": "CA Canada",
+    "uk": "GB UK United Kingdom",
+    "france": "FR France",
+    "singapore": "SG Singapore",
+    "public": "civil service government \u516c\u52a1\u5458 \u516c\u804c \u7f16\u5236",
+    "deu": "DE Germany",
+    "jpn": "JP Japan",
+    "kor": "KR Korea",
+    "can": "CA Canada",
+    "gbr": "GB UK United Kingdom",
+    "fra": "FR France",
+    "chn": "CN China PRC",
+    "ind": "IN India",
+    "sgp": "SG Singapore",
+    "cn_tech": "\u4e92\u8054\u7f51 \u5927\u5382 \u963f\u91cc \u7f51\u7edc",
+    "us_tech": "software tech \u5de5\u7a0b\u5e08 \u5927\u5382 \u8f6f\u4ef6"
+  }
+};
+</script>
+  <script>
+(() => {
+  "use strict";
+
+  const storageKey = "work-hours-atlas.language";
+  const supported = /^(en|zh)(?:[-_]|$)/i;
+  const canSetPath = location.protocol === "http:" || location.protocol === "https:";
+  const listeners = new Set();
+  let preference = readPreference();
+  let routeLanguage = readRoute();
+  let language;
+
+  function normalizePreference(value) {
+    return value === "en" || value === "zh" ? value : "auto";
+  }
+
+  function readPreference() {
+    try {
+      return normalizePreference(localStorage.getItem(storageKey));
+    } catch {
+      return "auto";
+    }
+  }
+
+  function readRoute() {
+    if (!canSetPath) return null;
+    return /^\/(en|zh)(?:\/(?:index\.html)?)?$/.exec(location.pathname)?.[1] ?? null;
+  }
+
+  function systemLanguage() {
+    for (const locale of navigator.languages || []) {
+      const match = supported.exec(locale);
+      if (match) return match[1].toLowerCase();
+    }
+    return "en";
+  }
+
+  function publish() {
+    language = routeLanguage || (preference === "auto" ? systemLanguage() : preference);
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+    document.title = window.PANORAMA_COPY[language].title;
+    window.PANORAMA_SET_PAGE_META?.(language);
+    for (const notify of listeners) notify(language);
+  }
+
+  function choose(value) {
+    if (value !== "auto" && value !== "en" && value !== "zh") return;
+    preference = value;
+    routeLanguage = canSetPath && value !== "auto" ? value : null;
+    try {
+      localStorage.setItem(storageKey, value);
+    } catch {
+      // The in-memory preference still works without storage.
+    }
+    if (canSetPath) {
+      const next = routeLanguage ? "/" + routeLanguage + "/" : "/";
+      if (location.pathname !== next) {
+        try {
+          history.replaceState(history.state, "", next + location.search + location.hash);
+        } catch {
+          // The view can switch even in a context that restricts history changes.
+        }
+      }
+    }
+    publish();
+  }
+
+  window.PANORAMA_LOCALE = {
+    get language() { return language; },
+    get choice() { return routeLanguage || preference; },
+    choose,
+    subscribe(notify) { listeners.add(notify); }
+  };
+
+  window.addEventListener("languagechange", () => {
+    if (!routeLanguage && preference === "auto") publish();
+  });
+  window.addEventListener("popstate", () => {
+    routeLanguage = readRoute();
+    publish();
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey || event.key === null) {
+      preference = readPreference();
+      if (!routeLanguage) publish();
+    }
+  });
+
+  publish();
+})();
+</script>
   <style>
 :root {
   color-scheme: light;
@@ -110,7 +490,10 @@ ul { padding: 0; list-style: none; }
 .brand-mark circle { fill: white; }
 .view-readout {
   margin-left: auto;
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--muted);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
@@ -173,6 +556,7 @@ ul { padding: 0; list-style: none; }
 
 .view-button:hover { color: var(--accent-deep); background: #e9effc; }
 .view-button[aria-pressed="true"] { border-color: #d5e0fa; background: var(--paper); color: var(--accent-deep); }
+.view-name-short { display: none; }
 
 .popover { position: relative; }
 .popover-body {
@@ -207,6 +591,28 @@ ul { padding: 0; list-style: none; }
   .popover[open] > .popover-body { opacity: 0; transform: translateY(-4px) scale(.985); }
 }
 .layers { min-width: 184px; padding: 12px; }
+.language-menu { flex: none; }
+.language-trigger { gap: 5px; min-width: 53px; padding: 0 8px; color: #354864; }
+.language-options { min-width: 150px; padding: 4px; }
+.language-option {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.language-option:hover, .language-option[aria-pressed="true"] { background: var(--soft); }
+.language-option .icon { width: 14px; height: 14px; color: var(--accent-deep); visibility: hidden; }
+.language-option[aria-pressed="true"] .icon { visibility: visible; }
 .menu-zoom { display: none; }
 .layer-label { display: grid; gap: 5px; color: var(--muted); font-size: 12px; }
 .layer-label select { width: 100%; padding: 6px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); }
@@ -335,7 +741,7 @@ ul { padding: 0; list-style: none; }
 .result-button[aria-pressed="true"] .icon { color: var(--accent); }
 .result-info { display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; gap: 2px 8px; }
 .result-name { font-size: 13px; font-weight: 670; line-height: 1.3; overflow-wrap: anywhere; }
-.result-category { max-width: 100%; color: var(--muted); font-size: 10px; line-height: 1.35; white-space: nowrap; }
+.result-category { max-width: 100%; color: var(--muted); font-size: 10px; line-height: 1.35; overflow-wrap: anywhere; }
 .empty-results { padding: 12px 11px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 
 .marker { display: inline-block; width: 9px; height: 9px; flex: none; border: 1.5px solid currentColor; color: #566a87; }
@@ -452,6 +858,8 @@ ul { padding: 0; list-style: none; }
   .brand h1 { font-size: 14px; }
   .brand-mark { width: 23px; height: 23px; }
   .source-button, .chart-tools .control { min-height: 42px; min-width: 42px; }
+  .language-trigger { min-height: 42px; }
+  .language-option { min-height: 42px; }
   .source-button .icon { width: 17px; height: 17px; }
   .view-button { min-height: 36px; padding-inline: 7px; }
   .chart-actions { gap: 6px; }
@@ -538,13 +946,27 @@ ul { padding: 0; list-style: none; }
   .view-button { padding-inline: 6px; }
   .source-button { min-height: 42px; min-width: 40px; padding: 0 5px; border-color: transparent; }
   .source-button span { display: none; }
+  .language-trigger { min-width: 40px; padding-inline: 5px; }
+  .language-trigger .icon { display: none; }
   .menu-zoom { display: flex; gap: 5px; margin-bottom: 9px; }
   .menu-zoom .control { flex: 1 1 0; min-height: 38px; }
 }
 
-@media (max-width: 340px) {
-  .brand-mark { width: 20px; height: 20px; }
+@media (max-width: 430px) {
+  .view-name { display: none; }
+  .view-name-short { display: inline; }
   .view-button { padding-inline: 5px; }
+  .chart-tools .control { min-width: 36px; width: 36px; }
+  .source-button { min-width: 34px; }
+}
+
+@media (max-width: 340px) {
+  .brand-mark { display: none; }
+  .brand h1 { font-size: 13px; }
+  .view-button { padding-inline: 5px; }
+  .page[data-layout="sheet"] .dock button { gap: 4px; }
+  .page[data-layout="sheet"] .dock .icon { width: 16px; height: 16px; }
+  .page[data-layout="sheet"] .dock-count { min-width: 18px; font-size: 9px; }
 }
 
 @media (min-width: 720px) and (max-height: 520px) and (orientation: landscape) {
@@ -604,6 +1026,7 @@ ul { padding: 0; list-style: none; }
     <symbol id="icon-layer" viewBox="0 0 24 24"><path d="m12 4-8 5 8 5 8-5-8-5Zm-8 9 8 5 8-5M4 17l8 5 8-5"/></symbol>
     <symbol id="icon-legend" viewBox="0 0 24 24"><circle cx="5.5" cy="6.5" r="1.6"/><path d="M11 6.5h8.5M11 12h8.5M11 17.5h8.5m-15.5-7h3v3h-3zM5.5 15.8l1.9 3.2H3.6z"/></symbol>
     <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5m0-8v0"/></symbol>
+    <symbol id="icon-language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.5" ry="8.5"/><path d="M3.5 12h17"/></symbol>
     <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M4 8h16m-4-4 4 4-4 4m4 4H4m4-4-4 4 4 4"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
   </svg>
@@ -615,8 +1038,12 @@ ul { padding: 0; list-style: none; }
       </div>
       <div class="chart-actions" role="group" data-label="viewPresets">
         <div class="view-presets">
-          <button type="button" class="view-button" id="fit" data-label="fitLabel" data-t="fit" aria-pressed="true"></button>
-          <button type="button" class="view-button" id="country-view" data-t="countryViewControl" aria-pressed="false"></button>
+          <button type="button" class="view-button" id="fit" data-label="fitLabel" aria-pressed="true">
+            <span class="view-name" data-t="fit"></span><span class="view-name-short" data-t="fitShort"></span>
+          </button>
+          <button type="button" class="view-button" id="country-view" data-label="countryViewControl" aria-pressed="false">
+            <span class="view-name" data-t="countryViewControl"></span><span class="view-name-short" data-t="countryViewShort"></span>
+          </button>
         </div>
         <div class="chart-tools">
           <button type="button" class="control square zoom-direct" id="zoom-out" data-label="zoomOut"><svg class="icon" aria-hidden="true"><use href="#icon-minus"/></svg></button>
@@ -646,8 +1073,24 @@ ul { padding: 0; list-style: none; }
       <div class="view-readout">
         <span class="view-status" id="view-status"></span>
       </div>
+      <details id="language-menu" class="popover language-menu">
+        <summary class="control language-trigger" id="language-control" data-label="languageOptions">
+          <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg><span id="language-code" aria-hidden="true"></span>
+        </summary>
+        <div class="popover-body language-options" role="group" data-label="languageOptions">
+          <button type="button" class="language-option" data-language="en" aria-pressed="false">
+            <span lang="en">English</span><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+          </button>
+          <button type="button" class="language-option" data-language="zh" aria-pressed="false">
+            <span lang="zh-Hans">&#20013;&#25991;</span><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+          </button>
+          <button type="button" class="language-option" data-language="auto" aria-pressed="false">
+            <span data-t="followSystem"></span><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+          </button>
+        </div>
+      </details>
       <button class="control source-button" type="button" id="sources-open" data-label="sources">
-        <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><span data-t="sources"></span>
+        <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><span data-t="sourcesShort"></span>
       </button>
     </header>
 
@@ -733,208 +1176,96 @@ ul { padding: 0; list-style: none; }
 
   <div id="announcer" class="visually-hidden" aria-live="polite"></div>
   <script>
-window.PANORAMA_COPY = {
-  "title": "\u5de5\u65f6\u4e0e\u85aa\u916c\u5168\u666f",
-  "chart": "\u5468\u5de5\u65f6\u4e0e\u7a0e\u524d\u5e74\u6536\u5165\u6563\u70b9\u56fe",
-  "zoomOut": "\u7f29\u5c0f\u56fe\u8868",
-  "zoomIn": "\u653e\u5927\u56fe\u8868",
-  "fit": "\u5168\u666f",
-  "fitLabel": "\u56de\u5230\u5168\u666f",
-  "layers": "\u56fe\u8868\u663e\u793a\u9009\u9879",
-  "labels": "\u70b9\u6807\u7b7e",
-  "labelsAuto": "\u81ea\u52a8",
-  "labelsAll": "\u5c3d\u91cf\u663e\u793a\u5168\u90e8",
-  "labelsNone": "\u4ec5\u6240\u9009",
-  "modelRanges": "\u663e\u793a\u6a21\u578b\u654f\u611f\u6027\u8303\u56f4",
-  "reference": "\u4e2d\u4f4d\u53c2\u8003\u7ebf",
-  "filterGeo": "\u6309\u5730\u533a\u7b5b\u9009",
-  "filterJob": "\u6309\u804c\u4e1a\u7ec4\u7b5b\u9009",
-  "allGeo": "\u5168\u90e8\u5730\u533a",
-  "allJob": "\u5168\u90e8\u804c\u4e1a\u7ec4",
-  "explore": "\u63a2\u7d22",
-  "compare": "\u6bd4\u8f83",
-  "search": "\u641c\u7d22\u56fd\u5bb6\u6216\u5c97\u4f4d",
-  "inspector": "\u68c0\u7d22\u4e0e\u6bd4\u8f83",
-  "sources": "\u53e3\u5f84\u4e0e\u6765\u6e90",
-  "close": "\u5173\u95ed",
-  "loadError": "\u6570\u636e\u6216\u56fe\u8868\u7ec4\u4ef6\u672a\u80fd\u52a0\u8f7d\u3002",
-  "resetFilter": "\u6e05\u9664\u7b5b\u9009",
-  "noResults": "\u6ca1\u6709\u5339\u914d\u7684\u70b9\u3002\u8bd5\u8bd5\u5176\u4ed6\u540d\u79f0\u6216\u5206\u7ec4\u3002",
-  "matches": "{n} \u4e2a\u7ed3\u679c",
-  "fullView": "\u5168\u666f \u00b7 {n} \u4e2a\u70b9",
-  "filteredView": "\u7b5b\u9009\u540e \u00b7 {n} \u4e2a\u70b9",
-  "zoomedView": "\u5c40\u90e8 \u00b7 {visible} / {n} \u4e2a\u70b9\u53ef\u89c1",
-  "pointLocated": "\u5df2\u5b9a\u4f4d {name}",
-  "pointSelected": "\u5df2\u9009\u62e9 {name}",
-  "back": "\u8fd4\u56de\u5217\u8868",
-  "hours": "\u6bcf\u5468\u5de5\u65f6",
-  "income": "\u7a0e\u524d\u5e74\u6536\u5165",
-  "hourUnit": "\u5c0f\u65f6",
-  "payUnit": "PPP \u7f8e\u5143",
-  "range": "\u6a21\u578b\u654f\u611f\u6027\u8303\u56f4",
-  "pointRangeHint": "\u66f4\u6362\u6a21\u578b\u5047\u8bbe\u65f6\uff0c\u4f30\u8ba1\u503c\u53ef\u80fd\u843d\u5728\u8fd9\u4e2a\u8303\u56f4\u5185\u3002",
-  "magnify": "\u5c40\u90e8\u653e\u5927",
-  "addCompare": "\u52a0\u5165\u6bd4\u8f83",
-  "addFirst": "\u9009\u62e9\u7b2c\u4e00\u4e2a\u70b9",
-  "addSecond": "\u9009\u62e9\u7b2c\u4e8c\u4e2a\u70b9",
-  "clearSlot": "\u79fb\u9664\u6bd4\u8f83\u70b9 {slot}",
-  "compareHint": "\u4ece\u56fe\u4e2d\u6216\u4e0b\u65b9\u5217\u8868\u9009\u62e9\u4e24\u4e2a\u70b9\u3002",
-  "compareNext": "\u518d\u9009\u4e00\u4e2a\u70b9\u5b8c\u6210\u6bd4\u8f83\u3002",
-  "compareUpdate": "\u518d\u9009\u4e00\u4e2a\u70b9\u53ef\u66ff\u6362 B\u3002",
-  "difference": "\u5dee\u989d B \u2212 A",
-  "swap": "\u4ea4\u6362 A \u4e0e B",
-  "focusSelection": "\u5b9a\u4f4d\u6240\u9009",
-  "resetComparison": "\u6e05\u7a7a",
-  "outsideFilter": "\u5f53\u524d\u7b5b\u9009\u5916",
-  "incomeNote": "\u6536\u5165\u7528\u8d2d\u4e70\u529b\u5e73\u4ef7\u7f8e\u5143\u8868\u793a\uff0c\u53ef\u6bd4\u8f83\u5927\u81f4\u8d2d\u4e70\u529b\u3002\u56fd\u5bb6\u6216\u5730\u533a\u5de5\u8d44\u3001\u5c97\u4f4d\u5de5\u8d44\u548c\u603b\u5305\u5404\u6709\u53e3\u5f84\u3002\u6a21\u578b\u8303\u56f4\u8868\u793a\u6362\u4e00\u7ec4\u5408\u7406\u5047\u8bbe\u65f6\u4f30\u8ba1\u4f1a\u600e\u6837\u53d8\u5316\u3002",
-  "referenceNote": "\u53c2\u8003\u7ebf\u53d6\u81ea\u539f 24 \u56fd\u6837\u672c\u3002\u5468\u5de5\u65f6\u4e2d\u4f4d\u6570 {hours} \u5c0f\u65f6\uff0c\u7a0e\u524d\u5e74\u6536\u5165\u4e2d\u4f4d\u6570 {pay} PPP \u7f8e\u5143\u3002\u7b5b\u9009\u548c\u7f29\u653e\u4e0d\u4f1a\u6539\u53d8\u53c2\u8003\u7ebf\u3002",
-  "kind": {
-    "oecd": "\u56fd\u5bb6\u89c2\u6d4b",
-    "country": "\u56fd\u5bb6\u6216\u5730\u533a\u6570\u636e",
-    "national": "\u5168\u56fd\u4f30\u8ba1",
-    "domestic": "\u5730\u533a\u4f30\u8ba1",
-    "public": "\u516c\u5171\u90e8\u95e8\u4ee3\u7406",
-    "job": "\u804c\u4e1a\u6216\u804c\u7ea7"
-  },
-  "aliases": {
-    "usa": "US USA America United States",
-    "china": "CN China PRC",
-    "india": "IN India",
-    "germany": "DE Germany",
-    "japan": "JP Japan",
-    "korea": "KR Korea",
-    "canada": "CA Canada",
-    "uk": "GB UK United Kingdom",
-    "france": "FR France",
-    "singapore": "SG Singapore",
-    "public": "civil service government \u516c\u52a1\u5458 \u516c\u804c \u7f16\u5236",
-    "deu": "DE Germany",
-    "jpn": "JP Japan",
-    "kor": "KR Korea",
-    "can": "CA Canada",
-    "gbr": "GB UK United Kingdom",
-    "fra": "FR France",
-    "chn": "CN China PRC",
-    "ind": "IN India",
-    "sgp": "SG Singapore",
-    "cn_tech": "\u4e92\u8054\u7f51 \u5927\u5382 \u963f\u91cc \u7f51\u7edc",
-    "us_tech": "software tech \u5de5\u7a0b\u5e08 \u5927\u5382 \u8f6f\u4ef6"
-  },
-  "pointKinds": "\u70b9\u5f62",
-  "legend": "\u56fe\u4f8b",
-  "legendKinds": {
-    "oecd": "\u56fd\u5bb6\u7edf\u8ba1",
-    "national": "\u56fd\u5bb6\u6574\u4f53",
-    "domestic": "\u5730\u533a\u4f30\u8ba1",
-    "public": "\u516c\u5171\u5c97\u4f4d",
-    "job": "\u804c\u4e1a\u804c\u7ea7"
-  },
-  "viewPresets": "\u56fe\u8868\u89c6\u91ce",
-  "countryViewControl": "\u56fd\u5bb6\u5bc6\u96c6\u533a",
-  "countryView": "\u56fd\u5bb6\u5bc6\u96c6\u533a \u00b7 {visible} / {n} \u4e2a\u70b9\u53ef\u89c1",
-  "geoColors": "\u5730\u533a\u5206\u7ec4",
-  "jobColors": "\u804c\u4e1a\u5206\u7ec4",
-  "filterGroup": "\u7b5b\u9009 {group}",
-  "legendMedianHours": "\u5468\u5de5\u65f6\u4e2d\u4f4d\u6570 \u00b7 {value} \u5c0f\u65f6",
-  "legendMedianPay": "\u7a0e\u524d\u5e74\u6536\u5165\u4e2d\u4f4d\u6570 \u00b7 {value} PPP \u7f8e\u5143",
-  "legendReferences": "\u4e24\u6761\u865a\u7ebf\u53d6\u81ea\u539f 24 \u56fd\u6837\u672c\uff0c\u7b5b\u9009\u548c\u7f29\u653e\u65f6\u56fa\u5b9a\u3002\u5e26\u7aef\u5e3d\u7684\u7ebf\u6bb5\u8868\u793a\u6539\u53d8\u6a21\u578b\u5047\u8bbe\u540e\u4f30\u8ba1\u503c\u7684\u53d8\u5316\u8303\u56f4\u3002",
-  "legendHelp": "\u62d6\u52a8\u5e73\u79fb\uff0c\u6eda\u8f6e\u6216\u53cc\u6307\u7f29\u653e\u3002\u952e\u76d8\u65b9\u5411\u952e\u67e5\u627e\u9644\u8fd1\u7684\u70b9\uff0cEnter \u9009\u4e2d\u3002",
-  "shortTitle": "\u5de5\u65f6\u85aa\u916c",
-  "shortZoomOut": "\u7f29\u5c0f",
-  "shortZoomIn": "\u653e\u5927"
-};
-</script>
-  <script>
 // Pay values are annual PPP dollars. A null bound indicates missing range data.
 window.PANORAMA_DATA = {
   points: [
-    { id: "LUX", name: "\u5362\u68ee\u5821", group: "west", kind: "oecd", hours: 37.658, pay: 98529.748, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "CHE", name: "\u745e\u58eb", group: "central", kind: "oecd", hours: 35.708, pay: 92285.059, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "NLD", name: "\u8377\u5170", group: "west", kind: "oecd", hours: 31.301, pay: 80136.33, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "BEL", name: "\u6bd4\u5229\u65f6", group: "west", kind: "oecd", hours: 35.995, pay: 80008.652, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "AUT", name: "\u5965\u5730\u5229", group: "central", kind: "oecd", hours: 35.64, pay: 78301.337, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "DNK", name: "\u4e39\u9ea6", group: "nordic", kind: "oecd", hours: 33.34, pay: 78090.445, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "DEU", name: "\u5fb7\u56fd", group: "central", kind: "oecd", hours: 34.482, pay: 76284.517, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "NOR", name: "\u632a\u5a01", group: "nordic", kind: "oecd", hours: 34.558, pay: 73461.545, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "AUS", name: "\u6fb3\u5927\u5229\u4e9a", group: "oceania", kind: "oecd", hours: 35.449, pay: 72018.439, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "IRL", name: "\u7231\u5c14\u5170", group: "west", kind: "oecd", hours: 36.001, pay: 70112.825, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "GBR", name: "\u82f1\u56fd", group: "west", kind: "oecd", hours: 36.264, pay: 66299.139, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "FIN", name: "\u82ac\u5170", group: "nordic", kind: "oecd", hours: 35.645, pay: 63053.422, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "FRA", name: "\u6cd5\u56fd", group: "west", kind: "oecd", hours: 36.919, pay: 60483.173, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "SWE", name: "\u745e\u5178", group: "nordic", kind: "oecd", hours: 37.34, pay: 61443.422, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "ESP", name: "\u897f\u73ed\u7259", group: "south", kind: "oecd", hours: 37.479, pay: 57778.662, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "KOR", name: "\u97e9\u56fd", group: "east_asia", kind: "oecd", hours: 39.424, pay: 61259.161, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "ISR", name: "\u4ee5\u8272\u5217", group: "west_asia", kind: "oecd", hours: 40.156, pay: 57425.877, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "ITA", name: "\u610f\u5927\u5229", group: "south", kind: "oecd", hours: 37.203, pay: 53864.157, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "JPN", name: "\u65e5\u672c", group: "east_asia", kind: "oecd", hours: 37.471, pay: 50182.646, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "POL", name: "\u6ce2\u5170", group: "central", kind: "oecd", hours: 39.919, pay: 49074.08, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "PRT", name: "\u8461\u8404\u7259", group: "south", kind: "oecd", hours: 39.963, pay: 44937.011, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "CZE", name: "\u6377\u514b", group: "central", kind: "oecd", hours: 39.2, pay: 43607.144, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "GRC", name: "\u5e0c\u814a", group: "south", kind: "oecd", hours: 40.957, pay: 32412.152, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "MEX", name: "\u58a8\u897f\u54e5", group: "latam", kind: "oecd", hours: 42.6, pay: 24463.122, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "CHN", name: "\u4e2d\u56fd\u6574\u4f53", group: "china", kind: "national", hours: 45.9, pay: 21800, hoursLow: 44, hoursHigh: 49, payLow: 20000, payHigh: 26000 },
-    { id: "CHN_BSS", name: "\u5317\u4e0a\u6df1", group: "china", kind: "domestic", hours: 49.3, pay: 36300, hoursLow: 46, hoursHigh: 53, payLow: 30000, payHigh: 44000 },
-    { id: "CHN_TIER", name: "\u5176\u4ed6\u4e00\u7ebf\uff08\u516d\u57ce\uff09", group: "china", kind: "domestic", hours: 48, pay: 32700, hoursLow: 44, hoursHigh: 53, payLow: 26000, payHigh: 41000 },
-    { id: "CHN_COUNTY", name: "\u53bf\u57ce\u9547\u533a", group: "china", kind: "domestic", hours: 50, pay: 20100, hoursLow: 45, hoursHigh: 54, payLow: 16000, payHigh: 26000 },
-    { id: "CHN_RURAL", name: "\u4e2d\u56fd\u519c\u6751", group: "china", kind: "domestic", hours: 38.1, pay: 14000, hoursLow: 33, hoursHigh: 44, payLow: 11000, payHigh: 18000 },
-    { id: "USA", name: "\u7f8e\u56fd\u6574\u4f53", group: "usa", kind: "national", hours: 38.2, pay: 86977.138, hoursLow: 37.9, hoursHigh: 38.5, payLow: null, payHigh: null },
-    { id: "USA_CA", name: "\u52a0\u5dde", group: "usa", kind: "domestic", hours: 37.6, pay: 107200, hoursLow: 37.1, hoursHigh: 38.1, payLow: 102000, payHigh: 113000 },
-    { id: "USA_TX", name: "\u5f97\u5dde", group: "usa", kind: "domestic", hours: 39.3, pay: 84000, hoursLow: 38.8, hoursHigh: 39.8, payLow: 80000, payHigh: 88000 },
-    { id: "USA_NE", name: "\u4e1c\u5317\u90e8\u6cbf\u6d77", group: "usa", kind: "domestic", hours: 37.8, pay: 102700, hoursLow: 37.3, hoursHigh: 38.3, payLow: 98000, payHigh: 108000 },
-    { id: "USA_OTHER", name: "\u7f8e\u56fd\u5176\u4ed6\u5730\u533a", group: "usa", kind: "domestic", hours: 38.2, pay: 80500, hoursLow: 37.7, hoursHigh: 38.7, payLow: 76000, payHigh: 85000 },
-    { id: "IND", name: "\u5370\u5ea6\u6574\u4f53", group: "india", kind: "national", hours: 43.4, pay: 11500, hoursLow: 41, hoursHigh: 47, payLow: 10000, payHigh: 13000 },
-    { id: "IND_METRO", name: "\u5370\u5ea6\u5168\u7403\u5316\u6838\u5fc3\u90fd\u5e02\uff08\u56db\u57ce\uff09", group: "india", kind: "domestic", hours: 52.3, pay: 20500, hoursLow: 49, hoursHigh: 55, payLow: 18000, payHigh: 24000 },
-    { id: "SGP", name: "\u65b0\u52a0\u5761\u5c45\u6c11\u96c7\u5458", group: "southeast", kind: "domestic", hours: 41.4, pay: 89591, hoursLow: null, hoursHigh: null, payLow: 84000, payHigh: 96000 },
-    { id: "CAN", name: "\u52a0\u62ff\u5927", group: "north_america", kind: "country", hours: 35.5, pay: 67900.601, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "HUN", name: "\u5308\u7259\u5229", group: "central", kind: "oecd", hours: 39.372, pay: 39144.852, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "US_L3", name: "\u7f8e\u56fd\u79d1\u6280 L3", group: "us_tech", kind: "job", hours: 41.1, pay: 155000, hoursLow: 40, hoursHigh: 50, payLow: null, payHigh: null },
-    { id: "US_L4", name: "\u7f8e\u56fd\u79d1\u6280 L4", group: "us_tech", kind: "job", hours: 41.1, pay: 226000, hoursLow: 40, hoursHigh: 50, payLow: null, payHigh: null },
-    { id: "US_L5", name: "\u7f8e\u56fd\u79d1\u6280 L5", group: "us_tech", kind: "job", hours: 41.1, pay: 312000, hoursLow: 40, hoursHigh: 50, payLow: null, payHigh: null },
-    { id: "US_L6", name: "\u7f8e\u56fd\u79d1\u6280 L6", group: "us_tech", kind: "job", hours: 41.1, pay: 457000, hoursLow: 40, hoursHigh: 50, payLow: null, payHigh: null },
-    { id: "US_L7", name: "\u7f8e\u56fd\u79d1\u6280 L7", group: "us_tech", kind: "job", hours: 41.1, pay: 551000, hoursLow: 40, hoursHigh: 50, payLow: null, payHigh: null },
-    { id: "CN_P6", name: "\u4e2d\u56fd\u79d1\u6280 P6", group: "cn_tech", kind: "job", hours: 50, pay: 199400, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null },
-    { id: "CN_P7", name: "\u4e2d\u56fd\u79d1\u6280 P7", group: "cn_tech", kind: "job", hours: 50, pay: 264500, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null },
-    { id: "CN_P8", name: "\u4e2d\u56fd\u79d1\u6280 P8", group: "cn_tech", kind: "job", hours: 50, pay: 426300, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null },
-    { id: "CN_P9", name: "\u4e2d\u56fd\u79d1\u6280 P9", group: "cn_tech", kind: "job", hours: 50, pay: 549100, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null },
-    { id: "PUB_CN", name: "\u5168\u56fd\u516c\u5171\u7ba1\u7406\u884c\u4e1a", group: "public", kind: "public", hours: 44.2, pay: 34527.456647, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "PUB_BSS", name: "\u5317\u4e0a\u6df1\u884c\u653f\u5c97\u4f4d", group: "public", kind: "public", hours: 44.2, pay: 65100, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "PUB_CITY", name: "\u516d\u57ce\u884c\u653f\u5c97\u4f4d", group: "public", kind: "public", hours: 44.2, pay: 55700, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "PUB_COUNTY", name: "\u53bf\u57ce\u673a\u5173\u4e8b\u4e1a\u5c97\u4f4d\uff08\u9884\u7b97\u6848\u4f8b\uff09", group: "public", kind: "public", hours: 44.2, pay: 31794.508671, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "PUB_TOWN", name: "\u4e61\u9547\u673a\u5173\u4e8b\u4e1a\u5c97\u4f4d\uff08\u9884\u7b97\u6848\u4f8b\uff09", group: "public", kind: "public", hours: 44.2, pay: 32619.075145, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "PGY1", name: "\u7b2c\u4e00\u5e74\u4f4f\u9662\u533b\uff08PGY-1\uff09", group: "medical", kind: "job", hours: 64.4, pay: 70684, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "INTERNIST", name: "\u53d7\u96c7\u666e\u901a\u5185\u79d1\u533b\u751f", group: "medical", kind: "job", hours: 49.4, pay: 267200, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "SURGEON", name: "\u53d7\u96c7\u5176\u4ed6\u5916\u79d1\u533b\u751f", group: "medical", kind: "job", hours: 56.5, pay: 373900, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "LAWYER", name: "\u53d7\u96c7\u5f8b\u5e08\u6574\u4f53", group: "legal", kind: "job", hours: 44.9, pay: 185800, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "BIGLAW_1", name: "\u9876\u85aa\u5927\u578b\u5f8b\u6240\u521d\u5e74\u5f8b\u5e08", group: "legal", kind: "job", hours: 49, pay: 251000, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null },
-    { id: "BIGLAW_7", name: "\u9876\u85aa\u5927\u578b\u5f8b\u6240\u7b2c\u4e03\u5e74\u5f8b\u5e08", group: "legal", kind: "job", hours: 49, pay: 560000, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null },
-    { id: "NY_SEC", name: "\u7ebd\u7ea6\u5e02\u8bc1\u5238\u4e1a\u6574\u4f53", group: "finance", kind: "job", hours: 44.8, pay: 568905, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "IB_1", name: "\u6295\u884c\u7b2c\u4e00\u5e74\u5206\u6790\u5e08", group: "finance", kind: "job", hours: 78, pay: 160000, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "IB_VP", name: "\u5927\u578b\u6295\u884c VP\uff08\u7b2c\u4e8c\u5e74\uff09", group: "finance", kind: "job", hours: 65, pay: 568300, hoursLow: 55, hoursHigh: 78, payLow: null, payHigh: null },
-    { id: "TRUCK", name: "\u963f\u80af\u8272\u5dde\u53f2\u5bc6\u65af\u5821\u91cd\u578b\u8d27\u8f66\u53f8\u673a", group: "local", kind: "job", hours: 45.4, pay: 51800, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "RETAIL", name: "\u4f5b\u5dde\u83b1\u514b\u5170\u2013\u6e29\u7279\u9ed1\u6587\u96f6\u552e\u9500\u552e\u5458", group: "local", kind: "job", hours: 41.3, pay: 34700, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
-    { id: "FACTORY", name: "\u4fc4\u4ea5\u4fc4\u5dde\u626c\u65af\u6566\u2013\u6c83\u4f26\u751f\u4ea7\u5c97\u4f4d", group: "local", kind: "job", hours: 41.7, pay: 46800, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null },
+    { id: "LUX", name: "\u5362\u68ee\u5821", group: "west", kind: "oecd", hours: 37.658, pay: 98529.748, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Luxembourg", shortName: "\u5362\u68ee\u5821", shortNameEn: "Luxembourg", aliases: ["LU"] },
+    { id: "CHE", name: "\u745e\u58eb", group: "central", kind: "oecd", hours: 35.708, pay: 92285.059, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Switzerland", shortName: "\u745e\u58eb", shortNameEn: "Switzerland", aliases: ["CH", "Swiss"] },
+    { id: "NLD", name: "\u8377\u5170", group: "west", kind: "oecd", hours: 31.301, pay: 80136.33, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Netherlands", shortName: "\u8377\u5170", shortNameEn: "Netherlands", aliases: ["NL", "Holland", "\u5c3c\u5fb7\u5170"] },
+    { id: "BEL", name: "\u6bd4\u5229\u65f6", group: "west", kind: "oecd", hours: 35.995, pay: 80008.652, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Belgium", shortName: "\u6bd4\u5229\u65f6", shortNameEn: "Belgium", aliases: ["BE"] },
+    { id: "AUT", name: "\u5965\u5730\u5229", group: "central", kind: "oecd", hours: 35.64, pay: 78301.337, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Austria", shortName: "\u5965\u5730\u5229", shortNameEn: "Austria", aliases: ["AT"] },
+    { id: "DNK", name: "\u4e39\u9ea6", group: "nordic", kind: "oecd", hours: 33.34, pay: 78090.445, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Denmark", shortName: "\u4e39\u9ea6", shortNameEn: "Denmark", aliases: ["DK"] },
+    { id: "DEU", name: "\u5fb7\u56fd", group: "central", kind: "oecd", hours: 34.482, pay: 76284.517, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Germany", shortName: "\u5fb7\u56fd", shortNameEn: "Germany", aliases: ["DE", "Deutschland"] },
+    { id: "NOR", name: "\u632a\u5a01", group: "nordic", kind: "oecd", hours: 34.558, pay: 73461.545, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Norway", shortName: "\u632a\u5a01", shortNameEn: "Norway", aliases: ["NO"] },
+    { id: "AUS", name: "\u6fb3\u5927\u5229\u4e9a", group: "oceania", kind: "oecd", hours: 35.449, pay: 72018.439, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Australia", shortName: "\u6fb3\u5927\u5229\u4e9a", shortNameEn: "Australia", aliases: ["AU", "\u6fb3\u6d32"] },
+    { id: "IRL", name: "\u7231\u5c14\u5170", group: "west", kind: "oecd", hours: 36.001, pay: 70112.825, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Ireland", shortName: "\u7231\u5c14\u5170", shortNameEn: "Ireland", aliases: ["IE"] },
+    { id: "GBR", name: "\u82f1\u56fd", group: "west", kind: "oecd", hours: 36.264, pay: 66299.139, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "United Kingdom", shortName: "\u82f1\u56fd", shortNameEn: "UK", aliases: ["GB", "Britain", "Great Britain"] },
+    { id: "FIN", name: "\u82ac\u5170", group: "nordic", kind: "oecd", hours: 35.645, pay: 63053.422, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Finland", shortName: "\u82ac\u5170", shortNameEn: "Finland", aliases: ["FI"] },
+    { id: "FRA", name: "\u6cd5\u56fd", group: "west", kind: "oecd", hours: 36.919, pay: 60483.173, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "France", shortName: "\u6cd5\u56fd", shortNameEn: "France", aliases: ["FR"] },
+    { id: "SWE", name: "\u745e\u5178", group: "nordic", kind: "oecd", hours: 37.34, pay: 61443.422, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Sweden", shortName: "\u745e\u5178", shortNameEn: "Sweden", aliases: ["SE"] },
+    { id: "ESP", name: "\u897f\u73ed\u7259", group: "south", kind: "oecd", hours: 37.479, pay: 57778.662, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Spain", shortName: "\u897f\u73ed\u7259", shortNameEn: "Spain", aliases: ["ES", "Espana"] },
+    { id: "KOR", name: "\u97e9\u56fd", group: "east_asia", kind: "oecd", hours: 39.424, pay: 61259.161, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "South Korea", shortName: "\u97e9\u56fd", shortNameEn: "S. Korea", aliases: ["KR", "Korea", "Republic of Korea"] },
+    { id: "ISR", name: "\u4ee5\u8272\u5217", group: "west_asia", kind: "oecd", hours: 40.156, pay: 57425.877, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Israel", shortName: "\u4ee5\u8272\u5217", shortNameEn: "Israel", aliases: ["IL"] },
+    { id: "ITA", name: "\u610f\u5927\u5229", group: "south", kind: "oecd", hours: 37.203, pay: 53864.157, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Italy", shortName: "\u610f\u5927\u5229", shortNameEn: "Italy", aliases: ["IT", "Italia"] },
+    { id: "JPN", name: "\u65e5\u672c", group: "east_asia", kind: "oecd", hours: 37.471, pay: 50182.646, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Japan", shortName: "\u65e5\u672c", shortNameEn: "Japan", aliases: ["JP", "Nippon"] },
+    { id: "POL", name: "\u6ce2\u5170", group: "central", kind: "oecd", hours: 39.919, pay: 49074.08, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Poland", shortName: "\u6ce2\u5170", shortNameEn: "Poland", aliases: ["PL", "Polska"] },
+    { id: "PRT", name: "\u8461\u8404\u7259", group: "south", kind: "oecd", hours: 39.963, pay: 44937.011, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Portugal", shortName: "\u8461\u8404\u7259", shortNameEn: "Portugal", aliases: ["PT"] },
+    { id: "CZE", name: "\u6377\u514b", group: "central", kind: "oecd", hours: 39.2, pay: 43607.144, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Czechia", shortName: "\u6377\u514b", shortNameEn: "Czechia", aliases: ["CZ", "Czech Republic"] },
+    { id: "GRC", name: "\u5e0c\u814a", group: "south", kind: "oecd", hours: 40.957, pay: 32412.152, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Greece", shortName: "\u5e0c\u814a", shortNameEn: "Greece", aliases: ["GR", "Hellas"] },
+    { id: "MEX", name: "\u58a8\u897f\u54e5", group: "latam", kind: "oecd", hours: 42.6, pay: 24463.122, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Mexico", shortName: "\u58a8\u897f\u54e5", shortNameEn: "Mexico", aliases: ["MX"] },
+    { id: "CHN", name: "\u4e2d\u56fd\u6574\u4f53", group: "china", kind: "national", hours: 45.9, pay: 21800, hoursLow: 44, hoursHigh: 49, payLow: 20000, payHigh: 26000, nameEn: "China (overall)", shortName: "\u4e2d\u56fd\u6574\u4f53", shortNameEn: "China overall", aliases: ["CN", "PRC", "\u5168\u56fd"] },
+    { id: "CHN_BSS", name: "\u5317\u4e0a\u6df1", group: "china", kind: "domestic", hours: 49.3, pay: 36300, hoursLow: 46, hoursHigh: 53, payLow: 30000, payHigh: 44000, nameEn: "Beijing, Shanghai and Shenzhen", shortName: "\u5317\u4e0a\u6df1", shortNameEn: "Beijing/Shanghai/Shenzhen", aliases: ["Beijing", "Shanghai", "Shenzhen", "\u5317\u4eac", "\u4e0a\u6d77", "\u6df1\u5733"] },
+    { id: "CHN_TIER", name: "\u5176\u4ed6\u4e00\u7ebf\uff08\u516d\u57ce\uff09", group: "china", kind: "domestic", hours: 48, pay: 32700, hoursLow: 44, hoursHigh: 53, payLow: 26000, payHigh: 41000, nameEn: "Other first-tier cities in China (six cities)", shortName: "\u5176\u4ed6\u4e00\u7ebf\uff08\u516d\u57ce\uff09", shortNameEn: "Other first-tier cities", aliases: ["Guangzhou", "Hangzhou", "Nanjing", "Chengdu", "Suzhou", "Wuhan", "\u5e7f\u5dde", "\u676d\u5dde", "\u5357\u4eac", "\u6210\u90fd", "\u82cf\u5dde", "\u6b66\u6c49"] },
+    { id: "CHN_COUNTY", name: "\u53bf\u57ce\u9547\u533a", group: "china", kind: "domestic", hours: 50, pay: 20100, hoursLow: 45, hoursHigh: 54, payLow: 16000, payHigh: 26000, nameEn: "Urban areas of Chinese county seats", shortName: "\u53bf\u57ce\u9547\u533a", shortNameEn: "China county seats", aliases: ["county towns", "\u53bf\u57ce", "\u9547\u533a"] },
+    { id: "CHN_RURAL", name: "\u4e2d\u56fd\u519c\u6751", group: "china", kind: "domestic", hours: 38.1, pay: 14000, hoursLow: 33, hoursHigh: 44, payLow: 11000, payHigh: 18000, nameEn: "Rural China", shortName: "\u4e2d\u56fd\u519c\u6751", shortNameEn: "Rural China", aliases: ["China countryside", "\u4e61\u6751"] },
+    { id: "USA", name: "\u7f8e\u56fd\u6574\u4f53", group: "usa", kind: "national", hours: 38.2, pay: 86977.138, hoursLow: 37.9, hoursHigh: 38.5, payLow: null, payHigh: null, nameEn: "United States (overall)", shortName: "\u7f8e\u56fd\u6574\u4f53", shortNameEn: "U.S. overall", aliases: ["US", "USA", "America", "\u5168\u7f8e"] },
+    { id: "USA_CA", name: "\u52a0\u5dde", group: "usa", kind: "domestic", hours: 37.6, pay: 107200, hoursLow: 37.1, hoursHigh: 38.1, payLow: 102000, payHigh: 113000, nameEn: "California", shortName: "\u52a0\u5dde", shortNameEn: "California", aliases: ["CA", "\u52a0\u5229\u798f\u5c3c\u4e9a"] },
+    { id: "USA_TX", name: "\u5f97\u5dde", group: "usa", kind: "domestic", hours: 39.3, pay: 84000, hoursLow: 38.8, hoursHigh: 39.8, payLow: 80000, payHigh: 88000, nameEn: "Texas", shortName: "\u5f97\u5dde", shortNameEn: "Texas", aliases: ["TX", "\u5fb7\u514b\u8428\u65af"] },
+    { id: "USA_NE", name: "\u4e1c\u5317\u90e8\u6cbf\u6d77", group: "usa", kind: "domestic", hours: 37.8, pay: 102700, hoursLow: 37.3, hoursHigh: 38.3, payLow: 98000, payHigh: 108000, nameEn: "Coastal northeastern United States", shortName: "\u4e1c\u5317\u90e8\u6cbf\u6d77", shortNameEn: "Coastal Northeast", aliases: ["Northeast coast", "Northeastern U.S.", "\u7f8e\u56fd\u4e1c\u5317\u90e8"] },
+    { id: "USA_OTHER", name: "\u7f8e\u56fd\u5176\u4ed6\u5730\u533a", group: "usa", kind: "domestic", hours: 38.2, pay: 80500, hoursLow: 37.7, hoursHigh: 38.7, payLow: 76000, payHigh: 85000, nameEn: "Other U.S. regions", shortName: "\u7f8e\u56fd\u5176\u4ed6\u5730\u533a", shortNameEn: "Other U.S. regions", aliases: ["rest of the United States", "rest of US"] },
+    { id: "IND", name: "\u5370\u5ea6\u6574\u4f53", group: "india", kind: "national", hours: 43.4, pay: 11500, hoursLow: 41, hoursHigh: 47, payLow: 10000, payHigh: 13000, nameEn: "India (overall)", shortName: "\u5370\u5ea6\u6574\u4f53", shortNameEn: "India overall", aliases: ["IN", "Bharat", "\u5168\u5370\u5ea6"] },
+    { id: "IND_METRO", name: "\u5370\u5ea6\u5168\u7403\u5316\u6838\u5fc3\u90fd\u5e02\uff08\u56db\u57ce\uff09", group: "india", kind: "domestic", hours: 52.3, pay: 20500, hoursLow: 49, hoursHigh: 55, payLow: 18000, payHigh: 24000, nameEn: "India's globally connected metros (four cities)", shortName: "\u5370\u5ea6\u6838\u5fc3\u90fd\u5e02", shortNameEn: "India's global metros", aliases: ["Delhi", "Bengaluru", "Bangalore", "Mumbai", "Hyderabad", "\u5fb7\u91cc", "\u73ed\u52a0\u7f57\u5c14", "\u5927\u5b5f\u4e70", "\u5927\u6d77\u5f97\u62c9\u5df4"] },
+    { id: "SGP", name: "\u65b0\u52a0\u5761\u5c45\u6c11\u96c7\u5458", group: "southeast", kind: "domestic", hours: 41.4, pay: 89591, hoursLow: null, hoursHigh: null, payLow: 84000, payHigh: 96000, nameEn: "Singapore resident employees", shortName: "\u65b0\u52a0\u5761\u5c45\u6c11\u96c7\u5458", shortNameEn: "Singapore resident staff", aliases: ["SG", "\u65b0\u52a0\u5761", "\u661f\u56fd"] },
+    { id: "CAN", name: "\u52a0\u62ff\u5927", group: "north_america", kind: "country", hours: 35.5, pay: 67900.601, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Canada", shortName: "\u52a0\u62ff\u5927", shortNameEn: "Canada", aliases: ["CA"] },
+    { id: "HUN", name: "\u5308\u7259\u5229", group: "central", kind: "oecd", hours: 39.372, pay: 39144.852, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Hungary", shortName: "\u5308\u7259\u5229", shortNameEn: "Hungary", aliases: ["HU", "Magyarorszag"] },
+    { id: "US_L3", name: "\u7f8e\u56fd\u79d1\u6280 L3", group: "us_tech", kind: "job", hours: 41.1, pay: 155000, hoursLow: 40, hoursHigh: 50, payLow: null, payHigh: null, nameEn: "U.S. tech L3", shortName: "\u7f8e\u56fd\u79d1\u6280 L3", shortNameEn: "U.S. tech L3", aliases: ["US L3", "US tech level 3", "Levels.fyi L3"] },
+    { id: "US_L4", name: "\u7f8e\u56fd\u79d1\u6280 L4", group: "us_tech", kind: "job", hours: 41.1, pay: 226000, hoursLow: 40, hoursHigh: 50, payLow: null, payHigh: null, nameEn: "U.S. tech L4", shortName: "\u7f8e\u56fd\u79d1\u6280 L4", shortNameEn: "U.S. tech L4", aliases: ["US L4", "US tech level 4", "Levels.fyi L4"] },
+    { id: "US_L5", name: "\u7f8e\u56fd\u79d1\u6280 L5", group: "us_tech", kind: "job", hours: 41.1, pay: 312000, hoursLow: 40, hoursHigh: 50, payLow: null, payHigh: null, nameEn: "U.S. tech L5", shortName: "\u7f8e\u56fd\u79d1\u6280 L5", shortNameEn: "U.S. tech L5", aliases: ["US L5", "US tech level 5", "Levels.fyi L5"] },
+    { id: "US_L6", name: "\u7f8e\u56fd\u79d1\u6280 L6", group: "us_tech", kind: "job", hours: 41.1, pay: 457000, hoursLow: 40, hoursHigh: 50, payLow: null, payHigh: null, nameEn: "U.S. tech L6", shortName: "\u7f8e\u56fd\u79d1\u6280 L6", shortNameEn: "U.S. tech L6", aliases: ["US L6", "US tech level 6", "Levels.fyi L6"] },
+    { id: "US_L7", name: "\u7f8e\u56fd\u79d1\u6280 L7", group: "us_tech", kind: "job", hours: 41.1, pay: 551000, hoursLow: 40, hoursHigh: 50, payLow: null, payHigh: null, nameEn: "U.S. tech L7", shortName: "\u7f8e\u56fd\u79d1\u6280 L7", shortNameEn: "U.S. tech L7", aliases: ["US L7", "US tech level 7", "Levels.fyi L7"] },
+    { id: "CN_P6", name: "\u4e2d\u56fd\u79d1\u6280 P6", group: "cn_tech", kind: "job", hours: 50, pay: 199400, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null, nameEn: "China tech P6", shortName: "\u4e2d\u56fd\u79d1\u6280 P6", shortNameEn: "China tech P6", aliases: ["Chinese tech P6", "Alibaba P6", "\u963f\u91cc P6"] },
+    { id: "CN_P7", name: "\u4e2d\u56fd\u79d1\u6280 P7", group: "cn_tech", kind: "job", hours: 50, pay: 264500, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null, nameEn: "China tech P7", shortName: "\u4e2d\u56fd\u79d1\u6280 P7", shortNameEn: "China tech P7", aliases: ["Chinese tech P7", "Alibaba P7", "\u963f\u91cc P7"] },
+    { id: "CN_P8", name: "\u4e2d\u56fd\u79d1\u6280 P8", group: "cn_tech", kind: "job", hours: 50, pay: 426300, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null, nameEn: "China tech P8", shortName: "\u4e2d\u56fd\u79d1\u6280 P8", shortNameEn: "China tech P8", aliases: ["Chinese tech P8", "Alibaba P8", "\u963f\u91cc P8"] },
+    { id: "CN_P9", name: "\u4e2d\u56fd\u79d1\u6280 P9", group: "cn_tech", kind: "job", hours: 50, pay: 549100, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null, nameEn: "China tech P9", shortName: "\u4e2d\u56fd\u79d1\u6280 P9", shortNameEn: "China tech P9", aliases: ["Chinese tech P9", "Alibaba P9", "\u963f\u91cc P9"] },
+    { id: "PUB_CN", name: "\u5168\u56fd\u516c\u5171\u7ba1\u7406\u884c\u4e1a", group: "public", kind: "public", hours: 44.2, pay: 34527.456647, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Public administration sector (China)", shortName: "\u5168\u56fd\u516c\u5171\u7ba1\u7406\u884c\u4e1a", shortNameEn: "China public administration", aliases: ["Chinese government", "public administration industry", "\u516c\u5171\u7ba1\u7406"] },
+    { id: "PUB_BSS", name: "\u5317\u4e0a\u6df1\u884c\u653f\u5c97\u4f4d", group: "public", kind: "public", hours: 44.2, pay: 65100, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Administrative posts in Beijing, Shanghai and Shenzhen", shortName: "\u5317\u4e0a\u6df1\u884c\u653f\u5c97\u4f4d", shortNameEn: "Three-city admin posts", aliases: ["Beijing", "Shanghai", "Shenzhen", "\u5317\u4eac", "\u4e0a\u6d77", "\u6df1\u5733"] },
+    { id: "PUB_CITY", name: "\u516d\u57ce\u884c\u653f\u5c97\u4f4d", group: "public", kind: "public", hours: 44.2, pay: 55700, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Administrative posts in six Chinese cities", shortName: "\u516d\u57ce\u884c\u653f\u5c97\u4f4d", shortNameEn: "Six-city admin posts", aliases: ["Guangzhou", "Hangzhou", "Nanjing", "Chengdu", "Suzhou", "Wuhan", "\u5e7f\u5dde", "\u676d\u5dde", "\u5357\u4eac", "\u6210\u90fd", "\u82cf\u5dde", "\u6b66\u6c49"] },
+    { id: "PUB_COUNTY", name: "\u53bf\u57ce\u673a\u5173\u4e8b\u4e1a\u5c97\u4f4d\uff08\u9884\u7b97\u6848\u4f8b\uff09", group: "public", kind: "public", hours: 44.2, pay: 31794.508671, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "County-seat government and public institution posts (budget case)", shortName: "\u53bf\u57ce\u673a\u5173\u4e8b\u4e1a\u5c97\u4f4d", shortNameEn: "County-seat public posts", aliases: ["county government", "\u53bf\u57ce", "\u4e8b\u4e1a\u5355\u4f4d"] },
+    { id: "PUB_TOWN", name: "\u4e61\u9547\u673a\u5173\u4e8b\u4e1a\u5c97\u4f4d\uff08\u9884\u7b97\u6848\u4f8b\uff09", group: "public", kind: "public", hours: 44.2, pay: 32619.075145, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Township government and public institution posts (budget case)", shortName: "\u4e61\u9547\u673a\u5173\u4e8b\u4e1a\u5c97\u4f4d", shortNameEn: "Township public posts", aliases: ["township government", "\u4e61\u9547", "\u4e8b\u4e1a\u5355\u4f4d"] },
+    { id: "PGY1", name: "\u7b2c\u4e00\u5e74\u4f4f\u9662\u533b\uff08PGY-1\uff09", group: "medical", kind: "job", hours: 64.4, pay: 70684, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "First-year resident physician (PGY-1)", shortName: "\u7b2c\u4e00\u5e74\u4f4f\u9662\u533b", shortNameEn: "PGY-1 resident", aliases: ["PGY1", "first-year resident", "\u4f4f\u9662\u533b", "\u4f4f\u9662\u533b\u5e08"] },
+    { id: "INTERNIST", name: "\u53d7\u96c7\u666e\u901a\u5185\u79d1\u533b\u751f", group: "medical", kind: "job", hours: 49.4, pay: 267200, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Employed general internists", shortName: "\u53d7\u96c7\u666e\u901a\u5185\u79d1\u533b\u751f", shortNameEn: "Employed internists", aliases: ["internal medicine", "general internal medicine", "\u5185\u79d1\u533b\u5e08"] },
+    { id: "SURGEON", name: "\u53d7\u96c7\u5176\u4ed6\u5916\u79d1\u533b\u751f", group: "medical", kind: "job", hours: 56.5, pay: 373900, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Employed surgeons (other specialties)", shortName: "\u53d7\u96c7\u5176\u4ed6\u5916\u79d1\u533b\u751f", shortNameEn: "Other employed surgeons", aliases: ["surgeon", "other surgeons", "\u5916\u79d1\u533b\u5e08"] },
+    { id: "LAWYER", name: "\u53d7\u96c7\u5f8b\u5e08\u6574\u4f53", group: "legal", kind: "job", hours: 44.9, pay: 185800, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Employed lawyers (overall)", shortName: "\u53d7\u96c7\u5f8b\u5e08\u6574\u4f53", shortNameEn: "Employed lawyers", aliases: ["attorneys", "legal", "\u5f8b\u5e08"] },
+    { id: "BIGLAW_1", name: "\u9876\u85aa\u5927\u578b\u5f8b\u6240\u521d\u5e74\u5f8b\u5e08", group: "legal", kind: "job", hours: 49, pay: 251000, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null, nameEn: "First-year lawyer at a top-paying large law firm", shortName: "\u5927\u578b\u5f8b\u6240\u521d\u5e74\u5f8b\u5e08", shortNameEn: "BigLaw year 1", aliases: ["Big Law", "first-year associate", "\u5927\u578b\u5f8b\u6240", "\u5f8b\u6240\u65b0\u4eba"] },
+    { id: "BIGLAW_7", name: "\u9876\u85aa\u5927\u578b\u5f8b\u6240\u7b2c\u4e03\u5e74\u5f8b\u5e08", group: "legal", kind: "job", hours: 49, pay: 560000, hoursLow: 45, hoursHigh: 60, payLow: null, payHigh: null, nameEn: "Seventh-year lawyer at a top-paying large law firm", shortName: "\u5927\u578b\u5f8b\u6240\u7b2c\u4e03\u5e74\u5f8b\u5e08", shortNameEn: "BigLaw year 7", aliases: ["Big Law", "seventh-year associate", "\u5927\u578b\u5f8b\u6240"] },
+    { id: "NY_SEC", name: "\u7ebd\u7ea6\u5e02\u8bc1\u5238\u4e1a\u6574\u4f53", group: "finance", kind: "job", hours: 44.8, pay: 568905, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "New York City securities industry (overall)", shortName: "\u7ebd\u7ea6\u5e02\u8bc1\u5238\u4e1a\u6574\u4f53", shortNameEn: "NYC securities", aliases: ["New York securities", "Wall Street", "\u7ebd\u7ea6\u8bc1\u5238", "\u534e\u5c14\u8857"] },
+    { id: "IB_1", name: "\u6295\u884c\u7b2c\u4e00\u5e74\u5206\u6790\u5e08", group: "finance", kind: "job", hours: 78, pay: 160000, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "First-year investment banking analyst", shortName: "\u6295\u884c\u7b2c\u4e00\u5e74\u5206\u6790\u5e08", shortNameEn: "IB analyst, year 1", aliases: ["IB analyst", "investment bank analyst", "\u6295\u884c\u5206\u6790\u5e08"] },
+    { id: "IB_VP", name: "\u5927\u578b\u6295\u884c VP\uff08\u7b2c\u4e8c\u5e74\uff09", group: "finance", kind: "job", hours: 65, pay: 568300, hoursLow: 55, hoursHigh: 78, payLow: null, payHigh: null, nameEn: "Vice president at a major investment bank (year 2)", shortName: "\u5927\u578b\u6295\u884c VP\uff08\u7b2c\u4e8c\u5e74\uff09", shortNameEn: "IB VP, year 2", aliases: ["investment banking VP", "investment bank VP", "\u6295\u884c VP"] },
+    { id: "TRUCK", name: "\u963f\u80af\u8272\u5dde\u53f2\u5bc6\u65af\u5821\u91cd\u578b\u8d27\u8f66\u53f8\u673a", group: "local", kind: "job", hours: 45.4, pay: 51800, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Heavy truck drivers in Fort Smith, Arkansas", shortName: "\u963f\u80af\u8272\u5dde\u91cd\u5361\u53f8\u673a", shortNameEn: "Arkansas truck drivers", aliases: ["Fort Smith", "heavy truck", "\u91cd\u5361", "\u5361\u8f66\u53f8\u673a"] },
+    { id: "RETAIL", name: "\u4f5b\u5dde\u83b1\u514b\u5170\u2013\u6e29\u7279\u9ed1\u6587\u96f6\u552e\u9500\u552e\u5458", group: "local", kind: "job", hours: 41.3, pay: 34700, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Retail salespersons in Lakeland-Winter Haven, Florida", shortName: "\u4f5b\u5dde\u96f6\u552e\u9500\u552e\u5458", shortNameEn: "Florida retail sales", aliases: ["Lakeland", "Winter Haven", "retail salesperson", "\u96f6\u552e\u9500\u552e\u5458"] },
+    { id: "FACTORY", name: "\u4fc4\u4ea5\u4fc4\u5dde\u626c\u65af\u6566\u2013\u6c83\u4f26\u751f\u4ea7\u5c97\u4f4d", group: "local", kind: "job", hours: 41.7, pay: 46800, hoursLow: null, hoursHigh: null, payLow: null, payHigh: null, nameEn: "Production occupations in Youngstown-Warren, Ohio", shortName: "\u4fc4\u4ea5\u4fc4\u5dde\u751f\u4ea7\u5c97\u4f4d", shortNameEn: "Ohio production jobs", aliases: ["Youngstown", "Warren", "production workers", "\u751f\u4ea7\u5c97\u4f4d"] },
   ],
   groups: [
-    { id: "usa", label: "\u7f8e\u56fd", color: "#1563AF", family: "geo" },
-    { id: "china", label: "\u4e2d\u56fd", color: "#BB4038", family: "geo" },
-    { id: "india", label: "\u5370\u5ea6", color: "#926000", family: "geo" },
-    { id: "west", label: "\u897f\u6b27", color: "#147563", family: "geo" },
-    { id: "central", label: "\u4e2d\u6b27", color: "#8D4726", family: "geo" },
-    { id: "nordic", label: "\u5317\u6b27", color: "#6951AF", family: "geo" },
-    { id: "south", label: "\u5357\u6b27", color: "#56711E", family: "geo" },
-    { id: "east_asia", label: "\u4e1c\u4e9a", color: "#9D3F77", family: "geo" },
-    { id: "west_asia", label: "\u897f\u4e9a", color: "#565B71", family: "geo" },
-    { id: "southeast", label: "\u4e1c\u5357\u4e9a", color: "#97591E", family: "geo" },
-    { id: "north_america", label: "\u52a0\u62ff\u5927", color: "#326A76", family: "geo" },
-    { id: "oceania", label: "\u5927\u6d0b\u6d32", color: "#097E9D", family: "geo" },
-    { id: "latam", label: "\u62c9\u4e01\u7f8e\u6d32", color: "#384753", family: "geo" },
-    { id: "us_tech", label: "\u7f8e\u56fd\u79d1\u6280\u804c\u7ea7", color: "#245BB6", family: "job" },
-    { id: "cn_tech", label: "\u4e2d\u56fd\u79d1\u6280\u804c\u7ea7", color: "#B63258", family: "job" },
-    { id: "public", label: "\u4e2d\u56fd\u4f53\u5236\u5185", color: "#762B9D", family: "job" },
-    { id: "medical", label: "\u7f8e\u56fd\u533b\u751f", color: "#008069", family: "job" },
-    { id: "legal", label: "\u7f8e\u56fd\u5f8b\u5e08", color: "#6A478F", family: "job" },
-    { id: "finance", label: "\u7f8e\u56fd\u91d1\u878d", color: "#156B88", family: "job" },
-    { id: "local", label: "\u7f8e\u56fd\u5730\u65b9\u804c\u4e1a", color: "#735422", family: "job" },
+    { id: "usa", label: "\u7f8e\u56fd", color: "#1563AF", family: "geo", labelEn: "United States", aliases: ["US", "USA", "U.S.", "America"] },
+    { id: "china", label: "\u4e2d\u56fd", color: "#BB4038", family: "geo", labelEn: "China", aliases: ["CN", "PRC"] },
+    { id: "india", label: "\u5370\u5ea6", color: "#926000", family: "geo", labelEn: "India", aliases: ["IN", "Bharat"] },
+    { id: "west", label: "\u897f\u6b27", color: "#147563", family: "geo", labelEn: "Western Europe", aliases: ["West Europe"] },
+    { id: "central", label: "\u4e2d\u6b27", color: "#8D4726", family: "geo", labelEn: "Central Europe", aliases: ["Central European"] },
+    { id: "nordic", label: "\u5317\u6b27", color: "#6951AF", family: "geo", labelEn: "Nordic countries", aliases: ["Northern Europe", "Nordics"] },
+    { id: "south", label: "\u5357\u6b27", color: "#56711E", family: "geo", labelEn: "Southern Europe", aliases: ["South Europe"] },
+    { id: "east_asia", label: "\u4e1c\u4e9a", color: "#9D3F77", family: "geo", labelEn: "East Asia", aliases: ["Eastern Asia"] },
+    { id: "west_asia", label: "\u897f\u4e9a", color: "#565B71", family: "geo", labelEn: "West Asia", aliases: ["Western Asia"] },
+    { id: "southeast", label: "\u4e1c\u5357\u4e9a", color: "#97591E", family: "geo", labelEn: "Southeast Asia", aliases: ["South-East Asia", "SEA"] },
+    { id: "north_america", label: "\u52a0\u62ff\u5927", color: "#326A76", family: "geo", labelEn: "Canada", aliases: ["CA", "Canadian"] },
+    { id: "oceania", label: "\u5927\u6d0b\u6d32", color: "#097E9D", family: "geo", labelEn: "Oceania", aliases: ["Australia and Oceania"] },
+    { id: "latam", label: "\u62c9\u4e01\u7f8e\u6d32", color: "#384753", family: "geo", labelEn: "Latin America", aliases: ["LatAm"] },
+    { id: "us_tech", label: "\u7f8e\u56fd\u79d1\u6280\u804c\u7ea7", color: "#245BB6", family: "job", labelEn: "U.S. tech levels", aliases: ["US tech", "software", "Levels.fyi", "\u8f6f\u4ef6", "\u5de5\u7a0b\u5e08"] },
+    { id: "cn_tech", label: "\u4e2d\u56fd\u79d1\u6280\u804c\u7ea7", color: "#B63258", family: "job", labelEn: "China tech levels", aliases: ["Chinese tech", "Alibaba", "\u4e92\u8054\u7f51", "\u963f\u91cc", "\u5927\u5382"] },
+    { id: "public", label: "\u4e2d\u56fd\u4f53\u5236\u5185", color: "#762B9D", family: "job", labelEn: "China's public sector", aliases: ["civil service", "government", "\u516c\u52a1\u5458", "\u516c\u804c", "\u7f16\u5236"] },
+    { id: "medical", label: "\u7f8e\u56fd\u533b\u751f", color: "#008069", family: "job", labelEn: "U.S. physicians", aliases: ["US doctors", "medical", "\u533b\u5e08"] },
+    { id: "legal", label: "\u7f8e\u56fd\u5f8b\u5e08", color: "#6A478F", family: "job", labelEn: "U.S. lawyers", aliases: ["US attorneys", "law firms", "\u5f8b\u6240"] },
+    { id: "finance", label: "\u7f8e\u56fd\u91d1\u878d", color: "#156B88", family: "job", labelEn: "U.S. finance", aliases: ["US finance", "banking", "securities", "\u6295\u884c"] },
+    { id: "local", label: "\u7f8e\u56fd\u5730\u65b9\u804c\u4e1a", color: "#735422", family: "job", labelEn: "Local U.S. occupations", aliases: ["local US jobs", "regional wages", "\u5730\u65b9\u5c97\u4f4d"] },
   ],
   medians: { hours: 37.061, pay: 62248.422 },
   notes: [
@@ -946,6 +1277,16 @@ window.PANORAMA_DATA = {
     "\u4e2d\u56fd\u516d\u57ce\u6307\u5e7f\u5dde\u3001\u676d\u5dde\u3001\u5357\u4eac\u3001\u6210\u90fd\u3001\u82cf\u5dde\u3001\u6b66\u6c49\u3002\u5370\u5ea6\u56db\u57ce\u6307\u5fb7\u91cc\u3001\u73ed\u52a0\u7f57\u5c14\u3001\u5927\u5b5f\u4e70\u3001\u5927\u6d77\u5f97\u62c9\u5df4\u3002\u53bf\u57ce\u9547\u533a\u7684\u6570\u503c\u4e3a\u4ee3\u8868\u60c5\u666f\u3002",
     "\u8303\u56f4\u7ebf\u8868\u793a\u539f\u56fe\u7684\u6a21\u578b\u654f\u611f\u6027\u8303\u56f4\u3002\u4e24\u6761\u4e2d\u4f4d\u7ebf\u4f7f\u7528\u539f\u56fe\u6700\u521d\u7684 24 \u4e2a OECD \u56fd\u5bb6\u6837\u672c\u3002\u5308\u7259\u5229\u662f\u539f\u56fe\u540e\u6765\u589e\u52a0\u7684\u56fd\u5bb6\u6570\u636e\u3002",
     "\u6570\u636e\u6765\u6e90\u5305\u62ec OECD\u3001\u7f8e\u56fd CPS \u4e0e BLS\u3001\u52a0\u62ff\u5927\u7edf\u8ba1\u5c40\u3001\u65b0\u52a0\u5761\u4eba\u529b\u90e8\u3001\u4e2d\u56fd\u56fd\u5bb6\u7edf\u8ba1\u5c40\u3001\u5370\u5ea6 PLFS\u3001\u4e16\u754c\u94f6\u884c\u3001ILOSTAT\u3001Levels.fyi \u548c\u884c\u4e1a\u8c03\u67e5\u3002",
+  ],
+  notesEn: [
+    "Weekly hours for countries and regions aim to represent usual hours at the main job across all workers, including full-time and part-time employees and the self-employed. Figures for China and India are converted from actual hours worked. U.S. hours come from the Current Population Survey (CPS), Canadian hours come from Statistics Canada, and Singapore uses a sample of resident employees. South Korea and Mexico are exceptions to the OECD hours definition.",
+    "Country and regional figures aim to measure average annual pre-tax wages for full-time-equivalent employees. The U.S. national and Canadian wage figures come from the OECD. Income figures use national purchasing power parities for private consumption and are expressed in PPP-adjusted U.S. dollars.",
+    "U.S. tech levels use cross-company median total compensation from Levels.fyi with approximate mappings to L3 through L7. China tech levels are a 2025 total compensation scenario modeled on Alibaba's levels. The levels within each country share the same hours proxy.",
+    "For China's public sector, the national figure uses the public administration sector as a proxy. Figures for Beijing, Shanghai and Shenzhen and for the six-city sample use estimates for administrative posts. County-seat and township figures come from budget cases. All five entries use the same sector proxy of 44.2 hours per week.",
+    "Pay for U.S. occupations comes from occupational wages, law-firm pay scales and bonuses, industry averages or compensation surveys. Hours come mainly from surveys of full-time workers or occupational proxies. For local occupations, state or metro area wages are paired with a national hours proxy for the occupation.",
+    "The six Chinese cities are Guangzhou, Hangzhou, Nanjing, Chengdu, Suzhou and Wuhan. The four Indian cities are Delhi, Bengaluru, Mumbai and Hyderabad. The figures for urban county seats represent an illustrative scenario.",
+    "Range bars show the model sensitivity ranges from the original chart. Both median reference lines use its original sample of 24 OECD countries. Hungary was added to the original chart later.",
+    "Sources include the OECD, the U.S. Current Population Survey (CPS) and Bureau of Labor Statistics (BLS), Statistics Canada, Singapore's Ministry of Manpower, China's National Bureau of Statistics, India's Periodic Labour Force Survey (PLFS), the World Bank, ILOSTAT, Levels.fyi and industry surveys.",
   ],
 };
 </script>
@@ -966,31 +1307,47 @@ window.PANORAMA_DATA = {
   const ZOOM_DURATION = 190;
   const LABEL_EXIT = 62;
   const CENTER = { x: 0.5, y: 0.5 };
-  const format = (digits) => new Intl.NumberFormat("en-US", { maximumFractionDigits: digits });
-  const exact = format(3);
-  const compact = format(1);
-  const tickFormat = format(4);
-  const HOUR_UNIT = "\u5c0f\u65f6";
-  const PAY_UNIT = "PPP \u7f8e\u5143";
-  const WAN = "\u4e07";
   const DOT = " \u00b7 ";
-  const X_TITLE = "\u5468\u5de5\u65f6\uff08\u5c0f\u65f6\uff09";
-  const Y_TITLE = "\u7a0e\u524d\u5e74\u6536\u5165\uff08PPP \u7f8e\u5143\uff09";
-  const CHART_NAME = "\u5468\u5de5\u65f6\u4e0e\u7a0e\u524d\u5e74\u6536\u5165\u6563\u70b9\u56fe";
-  const KEYBOARD_HELP = "\u7528\u65b9\u5411\u952e\u5728\u70b9\u4f4d\u95f4\u79fb\u52a8\uff0c\u56de\u8f66\u9009\u62e9\uff0c\u52a0\u51cf\u53f7\u7f29\u653e\uff0cHome \u952e\u56de\u5230\u5168\u666f\u3002";
 
-  const SHORT_NAMES = {
-    IND_METRO: "\u5370\u5ea6\u6838\u5fc3\u90fd\u5e02",
-    PUB_COUNTY: "\u53bf\u57ce\u673a\u5173\u4e8b\u4e1a\u5c97\u4f4d",
-    PUB_TOWN: "\u4e61\u9547\u673a\u5173\u4e8b\u4e1a\u5c97\u4f4d",
-    TRUCK: "\u963f\u80af\u8272\u5dde\u91cd\u5361\u53f8\u673a",
-    RETAIL: "\u4f5b\u5dde\u96f6\u552e\u9500\u552e\u5458",
-    FACTORY: "\u4fc4\u4ea5\u4fc4\u5dde\u751f\u4ea7\u5c97\u4f4d",
-    PGY1: "\u7b2c\u4e00\u5e74\u4f4f\u9662\u533b",
-    BIGLAW_1: "\u5927\u578b\u5f8b\u6240\u521d\u5e74\u5f8b\u5e08",
-    BIGLAW_7: "\u5927\u578b\u5f8b\u6240\u7b2c\u4e03\u5e74\u5f8b\u5e08",
-    IB_VP: "\u5927\u578b\u6295\u884c VP\uff08\u7b2c\u4e8c\u5e74\uff09",
+  const CHART_COPY = {
+    zh: {
+      lang: "zh-CN",
+      hoursUnit: "\u5c0f\u65f6",
+      payUnit: "PPP \u7f8e\u5143",
+      payScale: 10000,
+      paySuffix: "\u4e07",
+      xTitle: "\u5468\u5de5\u65f6\uff08\u5c0f\u65f6\uff09",
+      yTitle: "\u7a0e\u524d\u5e74\u6536\u5165\uff08PPP \u7f8e\u5143\uff09",
+      chartName: "\u5468\u5de5\u65f6\u4e0e\u7a0e\u524d\u5e74\u6536\u5165\u6563\u70b9\u56fe",
+      keyboardHelp: "\u7528\u65b9\u5411\u952e\u5728\u70b9\u4f4d\u95f4\u79fb\u52a8\uff0c\u56de\u8f66\u6216\u7a7a\u683c\u952e\u9009\u62e9\uff0c\u52a0\u51cf\u53f7\u7f29\u653e\uff0cHome \u952e\u56de\u5230\u5168\u666f\u3002",
+      emptyView: "\u5f53\u524d\u89c6\u91ce\u5185\u65e0\u70b9\u4f4d",
+      emptyFilter: "\u5f53\u524d\u7b5b\u9009\u5185\u65e0\u70b9\u4f4d",
+    },
+    en: {
+      lang: "en-US",
+      hoursUnit: "hours",
+      payUnit: "PPP USD",
+      payScale: 1000,
+      paySuffix: "k",
+      xTitle: "Hours per week",
+      yTitle: "Annual pre-tax pay (PPP USD)",
+      chartName: "Weekly work hours and annual pre-tax pay scatterplot",
+      keyboardHelp: "Use the arrow keys to move between points, Enter or Space to select, plus and minus to zoom, and Home to return to the overview.",
+      emptyView: "No points in this view",
+      emptyFilter: "No points match the current filters",
+    },
   };
+
+  function localeKey(value) {
+    return /^en(?:-|$)/i.test(value) ? "en" : "zh";
+  }
+
+  function numberFormats(lang) {
+    const format = (digits) => new Intl.NumberFormat(lang, { maximumFractionDigits: digits });
+    return { compact: format(1), hours: format(3), pay: format(6), ticks: format(4) };
+  }
+
+  const NUMBERS = { zh: numberFormats(CHART_COPY.zh.lang), en: numberFormats(CHART_COPY.en.lang) };
 
   const CSS = `
     .panorama-chart { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; color: ${INK}; }
@@ -1189,14 +1546,18 @@ window.PANORAMA_DATA = {
     return SPOTLIGHT.has(point.id) ? 1 : 0;
   }
 
-  window.createPanoramaChart = (container, { onSelect, onViewChange } = {}) => {
+  window.createPanoramaChart = (container, { onSelect, onViewChange, locale: initialLocale } = {}) => {
     const instance = "pa-" + (++nextInstance);
+    let locale = localeKey(initialLocale);
+    let copy = CHART_COPY[locale];
+    let numbers = NUMBERS[locale];
     const root = document.createElement("div");
     root.className = "panorama-chart";
+    root.lang = copy.lang;
     const svg = svgNode("svg", {
-      role: "group", "aria-label": CHART_NAME, "aria-describedby": instance + "-desc", tabindex: 0,
+      role: "group", "aria-label": copy.chartName, "aria-describedby": instance + "-desc", tabindex: 0,
     });
-    const description = svgNode("desc", { id: instance + "-desc" }, KEYBOARD_HELP);
+    const description = svgNode("desc", { id: instance + "-desc" }, copy.keyboardHelp);
     const clip = svgNode("clipPath", { id: instance + "-clip" });
     const clipBox = svgNode("rect");
     clip.append(clipBox);
@@ -1276,14 +1637,34 @@ window.PANORAMA_DATA = {
       return plot.bottom - plot.height * (pay - view.y0) / (view.y1 - view.y0);
     }
 
+    function pointName(point, short = false) {
+      if (locale === "en") {
+        return (short && point.shortNameEn) || point.nameEn || point.name;
+      }
+      return (short && point.shortName) || point.name;
+    }
+
+    function groupLabel(point) {
+      const group = groups.get(point.group);
+      return locale === "en" ? group?.labelEn || group?.label : group?.label;
+    }
+
+    function exactValues(point) {
+      return numbers.hours.format(point.hours) + " " + copy.hoursUnit + DOT +
+        numbers.pay.format(point.pay) + " " + copy.payUnit;
+    }
+
+    function labelMarker(mark, point) {
+      mark.setAttribute("aria-label", [pointName(point), groupLabel(point), exactValues(point)].filter(Boolean).join(DOT));
+    }
+
     function createEntry(point) {
       const group = groups.get(point.group);
       const color = group?.color || POINT_COLOR;
       const mark = svgNode("g", {
         role: "button", class: "pa-mark", tabindex: -1, "aria-pressed": "false", "data-point": point.id,
-        "aria-label": [point.name, group?.label, exact.format(point.hours) + " " + HOUR_UNIT,
-          exact.format(point.pay) + " " + PAY_UNIT].filter(Boolean).join(DOT),
       });
+      labelMarker(mark, point);
       const halo = svgNode("circle", { r: 8, fill: "#fff", stroke: color, "stroke-width": 1.65, display: "none" });
       const hit = svgNode("circle", { r: 9, fill: "transparent", class: "pa-hit", "aria-hidden": "true" });
       mark.append(halo, marker(point.kind, color), hit);
@@ -1300,8 +1681,9 @@ window.PANORAMA_DATA = {
       }
     }
 
-    function payTickLabel(pay) {
-      return pay === 0 ? "0" : tickFormat.format(pay / 10000) + WAN;
+    function payTickLabel(pay, language = locale) {
+      const { payScale, paySuffix } = CHART_COPY[language];
+      return pay === 0 ? "0" : NUMBERS[language].ticks.format(pay / payScale) + paySuffix;
     }
 
     function renderAxes(isFull, yTicks, tickSize) {
@@ -1315,7 +1697,7 @@ window.PANORAMA_DATA = {
       const rowStyle = { fill: SUBTLE, "font-size": tickSize, "dominant-baseline": "middle" };
       for (const hour of xTicks.result) {
         const x = atX(hour);
-        const content = tickFormat.format(hour);
+        const content = numbers.ticks.format(hour);
         const half = measured(content, tickSize, 400) / 2 + 2;
         const textX = clamp(x, half, size.width - half);
         gridNodes.push(makeLine(x, top, x, bottom, { stroke: gridStroke }));
@@ -1345,8 +1727,8 @@ window.PANORAMA_DATA = {
       const titleStyle = { fill: INK, "font-size": size.narrow || size.short ? 11.5 : 12.5, "font-weight": 650 };
       axisNodes.push(
         svgNode("path", { d: "M " + left + " " + top + " V " + bottom + " H " + right, fill: "none", stroke: "#aebdd0" }),
-        svgNode("text", { x: left, y: top - (size.short ? 8 : 10), ...titleStyle }, Y_TITLE),
-        svgNode("text", { x: (left + right) / 2, y: bottom + (size.short ? 31 : 39), "text-anchor": "middle", ...titleStyle }, X_TITLE),
+        svgNode("text", { x: left, y: top - (size.short ? 8 : 10), ...titleStyle }, copy.yTitle),
+        svgNode("text", { x: (left + right) / 2, y: bottom + (size.short ? 31 : 39), "text-anchor": "middle", ...titleStyle }, copy.xTitle),
       );
       grid.replaceChildren(...gridNodes);
       axes.replaceChildren(...axisNodes);
@@ -1381,15 +1763,15 @@ window.PANORAMA_DATA = {
       if (medians.hours >= view.x0 && medians.hours <= view.x1) {
         const x = atX(medians.hours);
         lines.push(makeLine(x, top, x, bottom, stroke));
-        badge(exact.format(medians.hours) + " h", x, top + 5, "x");
+        badge(numbers.hours.format(medians.hours) + " h", x, top + 5, "x");
       }
       if (medians.pay >= view.y0 && medians.pay <= view.y1) {
         const y = atY(medians.pay);
         lines.push(makeLine(left, y, right, y, stroke));
-        badge(exact.format(medians.pay), right, y, "y");
+        badge(numbers.pay.format(medians.pay), right, y, "y");
       }
       if (!items.length && !moving) {
-        const message = entries.length ? "\u5f53\u524d\u89c6\u91ce\u5185\u65e0\u70b9\u4f4d" : "\u5f53\u524d\u7b5b\u9009\u5185\u65e0\u70b9\u4f4d";
+        const message = entries.length ? copy.emptyView : copy.emptyFilter;
         nodes.push(svgNode("text", { x: (left + right) / 2, y: (top + bottom) / 2,
           fill: SUBTLE, "font-size": 13, "text-anchor": "middle" }, message));
       }
@@ -1439,35 +1821,40 @@ window.PANORAMA_DATA = {
       }));
     }
 
-    function labelsFor(item, isFull) {
+    function wrapLabel(name, maxWidth, fontSize) {
+      const separator = locale === "en" ? " " : "";
+      const pieces = separator ? name.split(/\s+/) : Array.from(name);
+      const lines = [];
+      let line = "";
+      for (const piece of pieces) {
+        const next = line ? line + separator + piece : piece;
+        if (line && measured(next, fontSize, 650) > maxWidth) {
+          lines.push(line);
+          line = piece;
+        } else {
+          line = next;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function labelsFor(item, isFull, short = !item.selected) {
       const point = item.entry.point;
       const active = item.selected;
-      const nick = active ? (item.slot ? item.slot + "  " : "") + point.name : SHORT_NAMES[point.id] || point.name;
+      const name = (item.slot ? item.slot + "  " : "") + pointName(point, short);
       const titleSize = active ? 12.5 : size.narrow ? 10.5 : 11.5;
       const valueSize = active ? 11 : size.narrow ? 9.5 : 10;
       const maxWidth = Math.min(plot.width - 14, size.narrow ? 162 : 226);
-      const pay = isFull && !active ? compact.format(point.pay / 10000) + WAN : formatPay(point.pay, active);
-      const hours = isFull && !active ? compact.format(point.hours) : exact.format(point.hours);
+      const pay = isFull && !active ? numbers.compact.format(point.pay / copy.payScale) + copy.paySuffix :
+        (active ? numbers.pay : numbers.compact).format(point.pay);
+      const hours = (isFull && !active ? numbers.compact : numbers.hours).format(point.hours);
       const value = hours + " h" + DOT + pay;
-      const prefixCount = Array.from(nick);
-      const lines = [];
-      let current = "";
-      for (const character of prefixCount) {
-        if (current && measured(current + character, titleSize, 650) > maxWidth - 12) {
-          lines.push(current);
-          current = "";
-        }
-        current += character;
-      }
-      if (current) lines.push(current);
+      const lines = wrapLabel(name, maxWidth - 12, titleSize);
       const height = (active ? 32 : 26) + (lines.length - 1) * (titleSize + 1);
       const width = Math.max(measured(value, valueSize, 500),
         ...lines.map((line) => measured(line, titleSize, 650))) + 12;
       return { lines, value, height, width, titleSize, valueSize };
-    }
-
-    function formatPay(pay, active) {
-      return (active ? exact : compact).format(pay);
     }
 
     function drawLabels(items, reservations, isFull, moving) {
@@ -1481,8 +1868,14 @@ window.PANORAMA_DATA = {
       for (const item of prioritized) {
         if (labelMode === "none" && !item.selected) continue;
         const point = item.entry.point;
-        const content = labelsFor(item, isFull);
-        const box = labelBox(item, content, plot, reservations, items, labelMode, size.narrow, previousPositions.get(point.id));
+        const place = (content) => labelBox(item, content, plot, reservations, items, labelMode, size.narrow,
+          previousPositions.get(point.id));
+        let content = labelsFor(item, isFull);
+        let box = place(content);
+        if (!box && item.selected && pointName(point) !== pointName(point, true)) {
+          content = labelsFor(item, isFull, true);
+          box = place(content);
+        }
         if (!box) continue;
         reservations.push(box);
         placed.set(point.id, [box.x - item.x, box.y - item.y]);
@@ -1568,10 +1961,10 @@ window.PANORAMA_DATA = {
       const titleNode = document.createElement("strong");
       const groupNode = document.createElement("span");
       const contentNode = document.createElement("span");
-      titleNode.textContent = point.name;
+      titleNode.textContent = pointName(point);
       groupNode.className = "pa-tip-group";
-      groupNode.textContent = groups.get(point.group)?.label || "";
-      contentNode.textContent = exact.format(point.hours) + " " + HOUR_UNIT + DOT + exact.format(point.pay) + " " + PAY_UNIT;
+      groupNode.textContent = groupLabel(point) || "";
+      contentNode.textContent = exactValues(point);
       tip.replaceChildren(titleNode, groupNode, contentNode);
       const width = tip.offsetWidth;
       const height = tip.offsetHeight;
@@ -1605,7 +1998,10 @@ window.PANORAMA_DATA = {
       const fullStep = height < 113 ? 300000 : height < 180 ? 200000 : height < 875 ? 100000 : 50000;
       const yTicks = tickValues(view.y0, view.y1, yIntervals, isFull ? fullStep : null);
       const left = Math.max(narrow ? (size.width < 335 ? 39 : 46) : 62,
-        ...yTicks.result.map((pay) => measured(payTickLabel(pay), tickSize, 400) + 12));
+        ...yTicks.result.map((pay) => Math.max(
+          measured(payTickLabel(pay, "zh"), tickSize, 400),
+          measured(payTickLabel(pay, "en"), tickSize, 400),
+        ) + 12));
       const right = Math.max(left + 1, size.width - (narrow ? 14 : 22));
       plot = { left, right, top, bottom, width: right - left, height };
       const bounds = { x: left, y: top, width: plot.width, height: plot.height };
@@ -1960,6 +2356,20 @@ window.PANORAMA_DATA = {
         selection = new Set(typeof ids === "string" ? [ids] : ids);
         redraw();
       },
+      setLocale(language) {
+        const next = localeKey(language);
+        if (next === locale) return;
+        locale = next;
+        copy = CHART_COPY[locale];
+        numbers = NUMBERS[locale];
+        root.lang = copy.lang;
+        svg.setAttribute("aria-label", copy.chartName);
+        description.textContent = copy.keyboardHelp;
+        for (const { point, mark } of entries) labelMarker(mark, point);
+        previousPositions.clear();
+        clearContext();
+        measure();
+      },
       fitAll: resetView,
       focus: focusPoints,
       setView({ hoursMin, hoursMax, payMin, payMax }) {
@@ -1996,7 +2406,11 @@ window.PANORAMA_DATA = {
 (() => {
   "use strict";
 
-  const copy = window.PANORAMA_COPY;
+  const copies = window.PANORAMA_COPY;
+  const locale = window.PANORAMA_LOCALE;
+  let language = locale.language;
+  let copy = copies[language];
+  let format = localeFormats(language);
   const data = window.PANORAMA_DATA;
   const byId = (id) => document.getElementById(id);
   const page = document.querySelector(".page");
@@ -2005,21 +2419,39 @@ window.PANORAMA_DATA = {
   const usesSheet = () => page.dataset.layout === "sheet";
   page.dataset.layout = compact.matches && !shortLandscape.matches ? "sheet" : "side";
 
-  function translate(key, values = {}) {
-    return copy[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  function localeFormats(lang) {
+    const tag = lang === "zh" ? "zh-CN" : "en-US";
+    return {
+      hours: new Intl.NumberFormat(tag, { maximumFractionDigits: 3 }),
+      pay: new Intl.NumberFormat(tag, { maximumFractionDigits: 6 }),
+      count: new Intl.NumberFormat(tag),
+      plural: new Intl.PluralRules(tag)
+    };
   }
 
-  document.querySelectorAll("[data-t]").forEach((node) => {
-    node.textContent = translate(node.dataset.t);
-  });
-  document.querySelectorAll("[data-label]").forEach((node) => {
-    const label = translate(node.dataset.label);
-    node.setAttribute("aria-label", label);
-    if (node.matches("button, summary")) node.title = label;
-  });
-  document.querySelectorAll("[data-placeholder]").forEach((node) => {
-    node.placeholder = translate(node.dataset.placeholder);
-  });
+  function translate(key, values = {}) {
+    const entry = copy[key];
+    const template = typeof entry === "string" ? entry : entry[format.plural.select(values.n)] || entry.other;
+    return template.replace(/\{(\w+)\}/g, (_, name) => (
+      typeof values[name] === "number" ? format.count.format(values[name]) : values[name]
+    ));
+  }
+
+  function renderCopy() {
+    document.querySelectorAll("[data-t]").forEach((node) => {
+      node.textContent = translate(node.dataset.t);
+    });
+    document.querySelectorAll("[data-label]").forEach((node) => {
+      const label = translate(node.dataset.label);
+      node.setAttribute("aria-label", label);
+      if (node.matches("button, summary")) node.title = label;
+    });
+    document.querySelectorAll("[data-placeholder]").forEach((node) => {
+      node.placeholder = translate(node.dataset.placeholder);
+    });
+  }
+
+  renderCopy();
 
   if (!data || typeof window.createPanoramaChart !== "function") {
     byId("load-error").hidden = false;
@@ -2055,13 +2487,13 @@ window.PANORAMA_DATA = {
   const modeBar = inspector.querySelector(".mode-bar");
   const sheetClose = byId("sheet-close");
   const layersMenu = byId("layers-menu");
-  const layersPanel = layersMenu.querySelector(".popover-body");
+  const languageMenu = byId("language-menu");
+  const popovers = [layersMenu, languageMenu];
+  const groupLegend = byId("group-legend");
   const sourceDialog = byId("sources");
   const fullView = byId("fit");
   const countryView = byId("country-view");
   const countryBounds = { hoursMin: 30, hoursMax: 54, payMin: 0, payMax: 120000 };
-  const hoursFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
-  const payFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 });
   const kindClass = {
     oecd: "sample",
     country: "sample",
@@ -2077,6 +2509,7 @@ window.PANORAMA_DATA = {
   const motionByElement = new Map();
 
   const chart = window.createPanoramaChart(byId("chart"), {
+    locale: language,
     onSelect: (id) => selectPoint(id, false),
     onViewChange(view) {
       state.view = view;
@@ -2101,9 +2534,10 @@ window.PANORAMA_DATA = {
     return svg;
   }
 
-  function button(label, action, className, iconName) {
+  function button(label, action, className, iconName, focusKey) {
     const node = element("button", className);
     node.type = "button";
+    if (focusKey) node.dataset.focusKey = focusKey;
     if (iconName) node.append(icon(iconName));
     node.append(document.createTextNode(label));
     node.addEventListener("click", action);
@@ -2118,7 +2552,15 @@ window.PANORAMA_DATA = {
   }
 
   function pointCategory(point) {
-    return [groupsById.get(point.group).label, copy.kind[point.kind]].join(" \u00b7 ");
+    return [groupName(groupsById.get(point.group)), copy.kind[point.kind]].join(" \u00b7 ");
+  }
+
+  function pointName(point) {
+    return language === "en" ? point.nameEn : point.name;
+  }
+
+  function groupName(group) {
+    return language === "en" ? group.labelEn : group.label;
   }
 
   function stopMotion(node) {
@@ -2221,7 +2663,7 @@ window.PANORAMA_DATA = {
     byId("dock-detail-indicator").hidden = !state.showPointDetail;
     const count = byId("dock-count");
     count.hidden = state.pair.length === 0;
-    count.textContent = state.pair.length + "/2";
+    count.textContent = format.count.format(state.pair.length) + "/" + format.count.format(2);
   }
 
   function closeSheet(restoreFocus = false) {
@@ -2301,7 +2743,7 @@ window.PANORAMA_DATA = {
     } else {
       stopPaneMotions();
     }
-    announce(locate ? "pointLocated" : "pointSelected", { name: point.name });
+    announce(locate ? "pointLocated" : "pointSelected", { name: pointName(point) });
     if (locate && !usesSheet()) {
       (feature.querySelector(".back-button") || search).focus({ preventScroll: true });
     }
@@ -2380,29 +2822,42 @@ window.PANORAMA_DATA = {
   ];
   const order = new Map(spotlight.map((id, index) => [id, index]));
   const searchable = new Map(data.points.map((point) => {
-    const content = [
-      point.name,
+    const group = groupsById.get(point.group);
+    const names = [point.name, point.nameEn].map(normalizeSearch);
+    const terms = [
+      ...names,
       point.id,
-      pointCategory(point),
-      copy.aliases[point.id.toLowerCase()],
-      copy.aliases[point.group]
-    ].filter(Boolean).join(" ").normalize("NFKC").toLowerCase();
-    return [point.id, content];
+      point.shortName,
+      point.shortNameEn,
+      ...point.aliases,
+      group.label,
+      group.labelEn,
+      ...group.aliases,
+      copies.zh.kind[point.kind],
+      copies.en.kind[point.kind],
+      copies.aliases[point.id.toLowerCase()],
+      copies.aliases[point.group]
+    ].filter(Boolean).join(" ");
+    return [point.id, { names, content: normalizeSearch(terms) }];
   }));
 
+  function normalizeSearch(text) {
+    return text.normalize("NFKD").replace(/\p{Mark}/gu, "").toLowerCase();
+  }
+
   function renderResults() {
-    const query = search.value.trim().normalize("NFKC").toLowerCase();
+    const query = normalizeSearch(search.value.trim());
     const terms = query.split(/\s+/).filter(Boolean);
     const matches = state.visiblePoints.filter((point) => {
-      return terms.every((term) => searchable.get(point.id).includes(term));
+      return terms.every((term) => searchable.get(point.id).content.includes(term));
     });
     matches.sort((a, b) => {
       if (query) {
         const rank = (point) => {
-          const name = point.name.normalize("NFKC").toLowerCase();
-          if (name === query || point.id.toLowerCase() === query) return 0;
-          if (name.startsWith(query)) return 1;
-          if (name.includes(query)) return 2;
+          const { names } = searchable.get(point.id);
+          if (names.includes(query) || point.id.toLowerCase() === query) return 0;
+          if (names.some((name) => name.startsWith(query))) return 1;
+          if (names.some((name) => name.includes(query))) return 2;
           return 3;
         };
         const difference = rank(a) - rank(b);
@@ -2419,12 +2874,13 @@ window.PANORAMA_DATA = {
       const active = state.browserMode === "compare" ? state.pair.includes(point.id) : state.selected === point.id;
       select.type = "button";
       select.dataset.point = point.id;
+      select.dataset.focusKey = "result-" + point.id;
       select.setAttribute("aria-pressed", String(active));
       select.addEventListener("click", () => selectPoint(point.id, true));
 
       const info = element("span", "result-info");
       info.append(
-        element("strong", "result-name", point.name),
+        element("strong", "result-name", pointName(point)),
         element("span", "result-category", pointCategory(point))
       );
       select.append(marker(point), info, icon(active ? "check" : "right"));
@@ -2485,25 +2941,25 @@ window.PANORAMA_DATA = {
       const rowBounds = row?.getBoundingClientRect();
       const visibleRow = rowBounds && rowBounds.top >= bounds.top - 1 && rowBounds.bottom <= bounds.bottom + 1;
       (visibleRow ? row : results).focus({ preventScroll: true });
-    }, "text-button back-button", "left"));
+    }, "text-button back-button", "left", "back"));
 
     const title = element("div", "detail-title");
-    title.append(marker(point), element("h3", null, point.name));
+    title.append(marker(point), element("h3", null, pointName(point)));
     detail.append(title, element("p", "category", pointCategory(point)));
 
     const metrics = element("dl", "metrics");
     metrics.append(
-      renderMetric(copy.hours, hoursFormat.format(point.hours), copy.hourUnit),
-      renderMetric(copy.income, payFormat.format(point.pay), copy.payUnit)
+      renderMetric(copy.hours, format.hours.format(point.hours), copy.hourUnit),
+      renderMetric(copy.income, format.pay.format(point.pay), copy.payUnit)
     );
     detail.append(metrics);
 
     const range = element("dl", "ranges");
     if (Number.isFinite(point.hoursLow) && Number.isFinite(point.hoursHigh)) {
-      range.append(rangeRow(copy.hours, point.hoursLow, point.hoursHigh, hoursFormat, copy.hourUnit));
+      range.append(rangeRow(copy.hours, point.hoursLow, point.hoursHigh, format.hours, copy.hourUnit));
     }
     if (Number.isFinite(point.payLow) && Number.isFinite(point.payHigh)) {
-      range.append(rangeRow(copy.income, point.payLow, point.payHigh, payFormat, copy.payUnit));
+      range.append(rangeRow(copy.income, point.payLow, point.payHigh, format.pay, copy.payUnit));
     }
     if (range.childElementCount) {
       const rangeTitle = element("h4", null, copy.range);
@@ -2512,7 +2968,7 @@ window.PANORAMA_DATA = {
 
     const controls = element("div", "feature-actions");
     controls.append(
-      button(copy.magnify, () => focusPoints([point.id]), "control", "fit"),
+      button(copy.magnify, () => focusPoints([point.id]), "control", "fit", "magnify"),
       button(copy.addCompare, () => {
         let changedSlot = -1;
         if (!state.pair.includes(point.id)) {
@@ -2522,7 +2978,7 @@ window.PANORAMA_DATA = {
         setMode("compare");
         if (changedSlot !== -1) highlightCompareSlot(changedSlot);
         (usesSheet() ? sheetClose : modeButtons.compare).focus({ preventScroll: true });
-      }, "control primary", "plus")
+      }, "control primary", "plus", "add-comparison")
     );
     detail.append(controls);
     root.append(detail);
@@ -2534,7 +2990,7 @@ window.PANORAMA_DATA = {
     const row = element("div", "compare-slot" + (point ? " filled" : ""));
     const badge = element("span", "slot-badge", slot);
     if (!point) {
-      const empty = button(index === 0 ? copy.addFirst : copy.addSecond, () => search.focus(), "slot-empty");
+      const empty = button(index === 0 ? copy.addFirst : copy.addSecond, () => search.focus(), "slot-empty", null, "choose-" + slot);
       empty.prepend(badge);
       row.append(empty);
       return row;
@@ -2542,17 +2998,18 @@ window.PANORAMA_DATA = {
     row.append(badge);
     badge.style.setProperty("--point-color", groupsById.get(point.group).color);
     const pointText = element("div", "slot-point");
-    const name = element("strong", null, point.name);
+    const name = element("strong", null, pointName(point));
     if (!state.visiblePoints.includes(point)) name.title = copy.outsideFilter;
     const values = [
-      hoursFormat.format(point.hours) + " " + copy.hourUnit,
-      payFormat.format(point.pay) + " " + copy.payUnit
+      format.hours.format(point.hours) + " " + copy.hourUnit,
+      format.pay.format(point.pay) + " " + copy.payUnit
     ].join(" \u00b7 ");
     pointText.append(name, element("span", null, values));
 
     const remove = element("button", "icon-button slot-remove");
     const removeLabel = translate("clearSlot", { slot });
     remove.type = "button";
+    remove.dataset.focusKey = "remove-" + slot;
     remove.title = removeLabel;
     remove.setAttribute("aria-label", removeLabel);
     remove.append(icon("close"));
@@ -2596,12 +3053,12 @@ window.PANORAMA_DATA = {
         highlightCompareSlot(0);
         highlightCompareSlot(1);
         feature.querySelector(".swap-button").focus();
-      }, "text-button swap-button", "swap"));
+      }, "text-button swap-button", "swap", "swap"));
 
       const metrics = element("dl", "metrics");
       metrics.append(
-        renderMetric(copy.hours, signed(b.hours - a.hours, hoursFormat), copy.hourUnit),
-        renderMetric(copy.income, signed(b.pay - a.pay, payFormat), copy.payUnit)
+        renderMetric(copy.hours, signed(b.hours - a.hours, format.hours), copy.hourUnit),
+        renderMetric(copy.income, signed(b.pay - a.pay, format.pay), copy.payUnit)
       );
       difference.append(top, metrics);
       compare.append(difference);
@@ -2610,7 +3067,7 @@ window.PANORAMA_DATA = {
     if (state.pair.length) {
       const actions = element("div", "feature-actions comparison-actions");
       actions.append(
-        button(copy.focusSelection, () => focusPoints(state.pair), "control", "fit"),
+        button(copy.focusSelection, () => focusPoints(state.pair), "control", "fit", "zoom-selection"),
         button(copy.resetComparison, () => {
           state.pair = [];
           renderInspector();
@@ -2619,15 +3076,15 @@ window.PANORAMA_DATA = {
           highlightCompareSlot(0);
           highlightCompareSlot(1);
           search.focus();
-        }, "text-button")
+        }, "text-button", null, "clear-comparison")
       );
       compare.append(actions);
     }
     root.append(compare);
   }
 
-  function setupGroupList() {
-    const groupLegend = byId("group-legend");
+  function renderGroupList() {
+    groupLegend.replaceChildren();
 
     const shapes = element("section", "legend-family");
     shapes.append(element("h3", null, copy.pointKinds));
@@ -2644,8 +3101,8 @@ window.PANORAMA_DATA = {
     reference.append(element("h3", null, copy.reference));
     const lines = element("ul", "legend-reference-list");
     const references = [
-      ["reference-line", translate("legendMedianHours", { value: hoursFormat.format(data.medians.hours) })],
-      ["reference-line", translate("legendMedianPay", { value: payFormat.format(data.medians.pay) })],
+      ["reference-line", translate("legendMedianHours", { value: format.hours.format(data.medians.hours) })],
+      ["reference-line", translate("legendMedianPay", { value: format.pay.format(data.medians.pay) })],
       ["range-line", copy.range]
     ];
     for (const [markerClass, text] of references) {
@@ -2661,25 +3118,29 @@ window.PANORAMA_DATA = {
       { id: "job", label: copy.jobColors, select: jobFilter }
     ];
     for (const family of families) {
+      const selected = family.select.value;
+      family.select.replaceChildren(family.select.options[0]);
       const legend = element("section", "legend-family");
       legend.append(element("h3", null, family.label));
       const groups = element("div", "legend-group-list");
       for (const group of data.groups.filter((item) => item.family === family.id)) {
-        const option = element("option", null, group.label);
+        const label = groupName(group);
+        const option = element("option", null, label);
         option.value = group.id;
         family.select.append(option);
-        const groupButton = button(group.label, () => {
+        const groupButton = button(label, () => {
           family.select.value = group.id;
           setMode(state.browserMode);
           changeFilters();
           family.select.focus({ preventScroll: true });
-        }, "legend-group");
-        groupButton.title = translate("filterGroup", { group: group.label });
+        }, "legend-group", null, "group-" + group.id);
+        groupButton.title = translate("filterGroup", { group: label });
         const dot = element("i", "marker sample");
         dot.style.color = group.color;
         groupButton.prepend(dot);
         groups.append(groupButton);
       }
+      family.select.value = selected;
       legend.append(groups);
       groupLegend.append(legend);
     }
@@ -2688,12 +3149,16 @@ window.PANORAMA_DATA = {
     groupLegend.append(help);
   }
 
-  function setupNotes() {
+  function renderNotes() {
     byId("reference-note").textContent = translate("referenceNote", {
-      hours: hoursFormat.format(data.medians.hours),
-      pay: payFormat.format(data.medians.pay)
+      hours: format.hours.format(data.medians.hours),
+      pay: format.pay.format(data.medians.pay)
     });
-    for (const note of data.notes) byId("notes").append(element("li", null, note));
+    const notes = language === "en" ? data.notesEn : data.notes;
+    byId("notes").replaceChildren(...notes.map((note) => element("li", null, note)));
+  }
+
+  function setupSourceDialog() {
     byId("sources-open").addEventListener("click", () => sourceDialog.showModal());
     let backdropPressed = false;
     const onBackdrop = (event) => {
@@ -2712,14 +3177,78 @@ window.PANORAMA_DATA = {
     });
   }
 
-  function closeLayers(restoreFocus) {
-    if (restoreFocus) layersMenu.querySelector("summary").focus({ preventScroll: true });
-    layersPanel.inert = true;
-    layersMenu.open = false;
+  function closePopover(popover, restoreFocus) {
+    if (restoreFocus) popover.querySelector("summary").focus({ preventScroll: true });
+    popover.querySelector(".popover-body").inert = true;
+    popover.open = false;
   }
 
-  setupGroupList();
-  setupNotes();
+  function renderLanguageControl() {
+    const selfName = language === "zh" ? "\u4e2d\u6587" : "English";
+    byId("language-code").textContent = language === "zh" ? selfName : "EN";
+    const summary = byId("language-control");
+    summary.setAttribute("aria-label", translate("languageSummary", { language: selfName }));
+    summary.title = translate("languageOptions");
+    for (const option of languageMenu.querySelectorAll("button[data-language]")) {
+      option.setAttribute("aria-pressed", String(option.dataset.language === locale.choice));
+    }
+  }
+
+  function visibleResultAnchor() {
+    if (inspector.inert || inspectorContent.hidden || resultsPanel.hidden) return null;
+    const listTop = results.getBoundingClientRect().top;
+    for (const row of results.children) {
+      const bounds = row.getBoundingClientRect();
+      if (bounds.bottom > listTop + 1) {
+        return { id: row.firstElementChild.dataset.point, offset: bounds.top - listTop };
+      }
+    }
+    return null;
+  }
+
+  function restoreResultAnchor(anchor) {
+    if (!anchor) return;
+    const row = results.querySelector('[data-point="' + CSS.escape(anchor.id) + '"]')?.parentElement;
+    if (row) {
+      const offset = row.getBoundingClientRect().top - results.getBoundingClientRect().top;
+      results.scrollTop += offset - anchor.offset;
+    }
+  }
+
+  function changeLanguage(next) {
+    if (next !== language) {
+      const focusKey = document.activeElement?.dataset.focusKey;
+      const resultAnchor = visibleResultAnchor();
+      const legendOffset = groupLegend.scrollTop;
+      const notesOffset = sourceDialog.scrollTop;
+      rememberScroll();
+      language = next;
+      copy = copies[language];
+      format = localeFormats(language);
+      byId("announcer").textContent = "";
+      renderCopy();
+      renderGroupList();
+      renderNotes();
+      renderInspector();
+      renderShell();
+      restoreScroll();
+      restoreResultAnchor(resultAnchor);
+      groupLegend.scrollTop = legendOffset;
+      sourceDialog.scrollTop = notesOffset;
+      if (focusKey) {
+        inspector.querySelector('[data-focus-key="' + CSS.escape(focusKey) + '"]')?.focus({ preventScroll: true });
+      }
+      chart.setLocale(language);
+      renderStatus();
+    }
+    renderLanguageControl();
+  }
+
+  renderGroupList();
+  renderNotes();
+  setupSourceDialog();
+  renderLanguageControl();
+  locale.subscribe(changeLanguage);
   byId("zoom-out").addEventListener("click", () => chart.zoomBy(1 / 1.3));
   byId("zoom-in").addEventListener("click", () => chart.zoomBy(1.3));
   byId("menu-zoom-out").addEventListener("click", () => chart.zoomBy(1 / 1.3));
@@ -2735,10 +3264,23 @@ window.PANORAMA_DATA = {
     modeButtons[mode].addEventListener("click", () => setMode(mode));
     dockButtons[mode].addEventListener("click", () => showSheet(mode));
   }
-  layersPanel.inert = true;
-  layersMenu.addEventListener("toggle", () => {
-    layersPanel.inert = !layersMenu.open;
-  });
+  for (const popover of popovers) {
+    const panel = popover.querySelector(".popover-body");
+    panel.inert = true;
+    popover.addEventListener("toggle", () => {
+      panel.inert = !popover.open;
+      if (!popover.open) return;
+      for (const other of popovers) {
+        if (other !== popover && other.open) closePopover(other, false);
+      }
+    });
+  }
+  for (const option of languageMenu.querySelectorAll("button[data-language]")) {
+    option.addEventListener("click", () => {
+      closePopover(languageMenu, true);
+      locale.choose(option.dataset.language);
+    });
+  }
   reducedMotion.addEventListener("change", () => {
     if (reducedMotion.matches) stopPaneMotions();
   });
@@ -2788,13 +3330,16 @@ window.PANORAMA_DATA = {
     else (row.previousElementSibling?.querySelector("button") || search).focus();
   });
   document.addEventListener("pointerdown", (event) => {
-    if (layersMenu.open && !layersMenu.contains(event.target)) closeLayers(false);
+    for (const popover of popovers) {
+      if (popover.open && !popover.contains(event.target)) closePopover(popover, false);
+    }
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || sourceDialog.open) return;
-    if (layersMenu.open) {
+    const openPopover = popovers.find((popover) => popover.open);
+    if (openPopover) {
       event.preventDefault();
-      closeLayers(layersMenu.contains(document.activeElement));
+      closePopover(openPopover, openPopover.contains(document.activeElement));
     } else if (usesSheet() && state.sheetOpen) {
       event.preventDefault();
       closeSheet(true);

@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "lang": "zh-CN",
+  "name": "\u5de5\u65f6\u4e0e\u85aa\u916c\u5168\u666f",
+  "short_name": "\u5de5\u65f6\u85aa\u916c",
+  "description": "\u4ea4\u4e92\u6563\u70b9\u56fe\u5c55\u793a\u56fd\u5bb6\u3001\u5730\u533a\u3001\u804c\u4e1a\u4e0e\u804c\u7ea7\u7684 65 \u4e2a\u6bd4\u8f83\u70b9\uff0c\u6bd4\u8f83\u5468\u5de5\u65f6\u548c\u4ee5 PPP \u7f8e\u5143\u8868\u793a\u7684\u7a0e\u524d\u5e74\u6536\u5165\u3002",
+  "theme_color": "#f5f7fa",
+  "background_color": "#f5f7fa",
+  "icons": [
+    {
+      "src": "/assets/icon-192-7b425741afcd2f34.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512-43ed337538d0641b.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/maskable-192-34aeeccfd63d409e.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/maskable-512-f9311f3fc7bec92c.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

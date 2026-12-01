@@ -1,7 +1,11 @@
 (() => {
   "use strict";
 
-  const copy = window.PANORAMA_COPY;
+  const copies = window.PANORAMA_COPY;
+  const locale = window.PANORAMA_LOCALE;
+  let language = locale.language;
+  let copy = copies[language];
+  let format = localeFormats(language);
   const data = window.PANORAMA_DATA;
   const byId = (id) => document.getElementById(id);
   const page = document.querySelector(".page");
@@ -10,21 +14,39 @@
   const usesSheet = () => page.dataset.layout === "sheet";
   page.dataset.layout = compact.matches && !shortLandscape.matches ? "sheet" : "side";
 
-  function translate(key, values = {}) {
-    return copy[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  function localeFormats(lang) {
+    const tag = lang === "zh" ? "zh-CN" : "en-US";
+    return {
+      hours: new Intl.NumberFormat(tag, { maximumFractionDigits: 3 }),
+      pay: new Intl.NumberFormat(tag, { maximumFractionDigits: 6 }),
+      count: new Intl.NumberFormat(tag),
+      plural: new Intl.PluralRules(tag)
+    };
   }
 
-  document.querySelectorAll("[data-t]").forEach((node) => {
-    node.textContent = translate(node.dataset.t);
-  });
-  document.querySelectorAll("[data-label]").forEach((node) => {
-    const label = translate(node.dataset.label);
-    node.setAttribute("aria-label", label);
-    if (node.matches("button, summary")) node.title = label;
-  });
-  document.querySelectorAll("[data-placeholder]").forEach((node) => {
-    node.placeholder = translate(node.dataset.placeholder);
-  });
+  function translate(key, values = {}) {
+    const entry = copy[key];
+    const template = typeof entry === "string" ? entry : entry[format.plural.select(values.n)] || entry.other;
+    return template.replace(/\{(\w+)\}/g, (_, name) => (
+      typeof values[name] === "number" ? format.count.format(values[name]) : values[name]
+    ));
+  }
+
+  function renderCopy() {
+    document.querySelectorAll("[data-t]").forEach((node) => {
+      node.textContent = translate(node.dataset.t);
+    });
+    document.querySelectorAll("[data-label]").forEach((node) => {
+      const label = translate(node.dataset.label);
+      node.setAttribute("aria-label", label);
+      if (node.matches("button, summary")) node.title = label;
+    });
+    document.querySelectorAll("[data-placeholder]").forEach((node) => {
+      node.placeholder = translate(node.dataset.placeholder);
+    });
+  }
+
+  renderCopy();
 
   if (!data || typeof window.createPanoramaChart !== "function") {
     byId("load-error").hidden = false;
@@ -60,13 +82,13 @@
   const modeBar = inspector.querySelector(".mode-bar");
   const sheetClose = byId("sheet-close");
   const layersMenu = byId("layers-menu");
-  const layersPanel = layersMenu.querySelector(".popover-body");
+  const languageMenu = byId("language-menu");
+  const popovers = [layersMenu, languageMenu];
+  const groupLegend = byId("group-legend");
   const sourceDialog = byId("sources");
   const fullView = byId("fit");
   const countryView = byId("country-view");
   const countryBounds = { hoursMin: 30, hoursMax: 54, payMin: 0, payMax: 120000 };
-  const hoursFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
-  const payFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 });
   const kindClass = {
     oecd: "sample",
     country: "sample",
@@ -82,6 +104,7 @@
   const motionByElement = new Map();
 
   const chart = window.createPanoramaChart(byId("chart"), {
+    locale: language,
     onSelect: (id) => selectPoint(id, false),
     onViewChange(view) {
       state.view = view;
@@ -106,9 +129,10 @@
     return svg;
   }
 
-  function button(label, action, className, iconName) {
+  function button(label, action, className, iconName, focusKey) {
     const node = element("button", className);
     node.type = "button";
+    if (focusKey) node.dataset.focusKey = focusKey;
     if (iconName) node.append(icon(iconName));
     node.append(document.createTextNode(label));
     node.addEventListener("click", action);
@@ -123,7 +147,15 @@
   }
 
   function pointCategory(point) {
-    return [groupsById.get(point.group).label, copy.kind[point.kind]].join(" \u00b7 ");
+    return [groupName(groupsById.get(point.group)), copy.kind[point.kind]].join(" \u00b7 ");
+  }
+
+  function pointName(point) {
+    return language === "en" ? point.nameEn : point.name;
+  }
+
+  function groupName(group) {
+    return language === "en" ? group.labelEn : group.label;
   }
 
   function stopMotion(node) {
@@ -226,7 +258,7 @@
     byId("dock-detail-indicator").hidden = !state.showPointDetail;
     const count = byId("dock-count");
     count.hidden = state.pair.length === 0;
-    count.textContent = state.pair.length + "/2";
+    count.textContent = format.count.format(state.pair.length) + "/" + format.count.format(2);
   }
 
   function closeSheet(restoreFocus = false) {
@@ -306,7 +338,7 @@
     } else {
       stopPaneMotions();
     }
-    announce(locate ? "pointLocated" : "pointSelected", { name: point.name });
+    announce(locate ? "pointLocated" : "pointSelected", { name: pointName(point) });
     if (locate && !usesSheet()) {
       (feature.querySelector(".back-button") || search).focus({ preventScroll: true });
     }
@@ -385,29 +417,42 @@
   ];
   const order = new Map(spotlight.map((id, index) => [id, index]));
   const searchable = new Map(data.points.map((point) => {
-    const content = [
-      point.name,
+    const group = groupsById.get(point.group);
+    const names = [point.name, point.nameEn].map(normalizeSearch);
+    const terms = [
+      ...names,
       point.id,
-      pointCategory(point),
-      copy.aliases[point.id.toLowerCase()],
-      copy.aliases[point.group]
-    ].filter(Boolean).join(" ").normalize("NFKC").toLowerCase();
-    return [point.id, content];
+      point.shortName,
+      point.shortNameEn,
+      ...point.aliases,
+      group.label,
+      group.labelEn,
+      ...group.aliases,
+      copies.zh.kind[point.kind],
+      copies.en.kind[point.kind],
+      copies.aliases[point.id.toLowerCase()],
+      copies.aliases[point.group]
+    ].filter(Boolean).join(" ");
+    return [point.id, { names, content: normalizeSearch(terms) }];
   }));
 
+  function normalizeSearch(text) {
+    return text.normalize("NFKD").replace(/\p{Mark}/gu, "").toLowerCase();
+  }
+
   function renderResults() {
-    const query = search.value.trim().normalize("NFKC").toLowerCase();
+    const query = normalizeSearch(search.value.trim());
     const terms = query.split(/\s+/).filter(Boolean);
     const matches = state.visiblePoints.filter((point) => {
-      return terms.every((term) => searchable.get(point.id).includes(term));
+      return terms.every((term) => searchable.get(point.id).content.includes(term));
     });
     matches.sort((a, b) => {
       if (query) {
         const rank = (point) => {
-          const name = point.name.normalize("NFKC").toLowerCase();
-          if (name === query || point.id.toLowerCase() === query) return 0;
-          if (name.startsWith(query)) return 1;
-          if (name.includes(query)) return 2;
+          const { names } = searchable.get(point.id);
+          if (names.includes(query) || point.id.toLowerCase() === query) return 0;
+          if (names.some((name) => name.startsWith(query))) return 1;
+          if (names.some((name) => name.includes(query))) return 2;
           return 3;
         };
         const difference = rank(a) - rank(b);
@@ -424,12 +469,13 @@
       const active = state.browserMode === "compare" ? state.pair.includes(point.id) : state.selected === point.id;
       select.type = "button";
       select.dataset.point = point.id;
+      select.dataset.focusKey = "result-" + point.id;
       select.setAttribute("aria-pressed", String(active));
       select.addEventListener("click", () => selectPoint(point.id, true));
 
       const info = element("span", "result-info");
       info.append(
-        element("strong", "result-name", point.name),
+        element("strong", "result-name", pointName(point)),
         element("span", "result-category", pointCategory(point))
       );
       select.append(marker(point), info, icon(active ? "check" : "right"));
@@ -490,25 +536,25 @@
       const rowBounds = row?.getBoundingClientRect();
       const visibleRow = rowBounds && rowBounds.top >= bounds.top - 1 && rowBounds.bottom <= bounds.bottom + 1;
       (visibleRow ? row : results).focus({ preventScroll: true });
-    }, "text-button back-button", "left"));
+    }, "text-button back-button", "left", "back"));
 
     const title = element("div", "detail-title");
-    title.append(marker(point), element("h3", null, point.name));
+    title.append(marker(point), element("h3", null, pointName(point)));
     detail.append(title, element("p", "category", pointCategory(point)));
 
     const metrics = element("dl", "metrics");
     metrics.append(
-      renderMetric(copy.hours, hoursFormat.format(point.hours), copy.hourUnit),
-      renderMetric(copy.income, payFormat.format(point.pay), copy.payUnit)
+      renderMetric(copy.hours, format.hours.format(point.hours), copy.hourUnit),
+      renderMetric(copy.income, format.pay.format(point.pay), copy.payUnit)
     );
     detail.append(metrics);
 
     const range = element("dl", "ranges");
     if (Number.isFinite(point.hoursLow) && Number.isFinite(point.hoursHigh)) {
-      range.append(rangeRow(copy.hours, point.hoursLow, point.hoursHigh, hoursFormat, copy.hourUnit));
+      range.append(rangeRow(copy.hours, point.hoursLow, point.hoursHigh, format.hours, copy.hourUnit));
     }
     if (Number.isFinite(point.payLow) && Number.isFinite(point.payHigh)) {
-      range.append(rangeRow(copy.income, point.payLow, point.payHigh, payFormat, copy.payUnit));
+      range.append(rangeRow(copy.income, point.payLow, point.payHigh, format.pay, copy.payUnit));
     }
     if (range.childElementCount) {
       const rangeTitle = element("h4", null, copy.range);
@@ -517,7 +563,7 @@
 
     const controls = element("div", "feature-actions");
     controls.append(
-      button(copy.magnify, () => focusPoints([point.id]), "control", "fit"),
+      button(copy.magnify, () => focusPoints([point.id]), "control", "fit", "magnify"),
       button(copy.addCompare, () => {
         let changedSlot = -1;
         if (!state.pair.includes(point.id)) {
@@ -527,7 +573,7 @@
         setMode("compare");
         if (changedSlot !== -1) highlightCompareSlot(changedSlot);
         (usesSheet() ? sheetClose : modeButtons.compare).focus({ preventScroll: true });
-      }, "control primary", "plus")
+      }, "control primary", "plus", "add-comparison")
     );
     detail.append(controls);
     root.append(detail);
@@ -539,7 +585,7 @@
     const row = element("div", "compare-slot" + (point ? " filled" : ""));
     const badge = element("span", "slot-badge", slot);
     if (!point) {
-      const empty = button(index === 0 ? copy.addFirst : copy.addSecond, () => search.focus(), "slot-empty");
+      const empty = button(index === 0 ? copy.addFirst : copy.addSecond, () => search.focus(), "slot-empty", null, "choose-" + slot);
       empty.prepend(badge);
       row.append(empty);
       return row;
@@ -547,17 +593,18 @@
     row.append(badge);
     badge.style.setProperty("--point-color", groupsById.get(point.group).color);
     const pointText = element("div", "slot-point");
-    const name = element("strong", null, point.name);
+    const name = element("strong", null, pointName(point));
     if (!state.visiblePoints.includes(point)) name.title = copy.outsideFilter;
     const values = [
-      hoursFormat.format(point.hours) + " " + copy.hourUnit,
-      payFormat.format(point.pay) + " " + copy.payUnit
+      format.hours.format(point.hours) + " " + copy.hourUnit,
+      format.pay.format(point.pay) + " " + copy.payUnit
     ].join(" \u00b7 ");
     pointText.append(name, element("span", null, values));
 
     const remove = element("button", "icon-button slot-remove");
     const removeLabel = translate("clearSlot", { slot });
     remove.type = "button";
+    remove.dataset.focusKey = "remove-" + slot;
     remove.title = removeLabel;
     remove.setAttribute("aria-label", removeLabel);
     remove.append(icon("close"));
@@ -601,12 +648,12 @@
         highlightCompareSlot(0);
         highlightCompareSlot(1);
         feature.querySelector(".swap-button").focus();
-      }, "text-button swap-button", "swap"));
+      }, "text-button swap-button", "swap", "swap"));
 
       const metrics = element("dl", "metrics");
       metrics.append(
-        renderMetric(copy.hours, signed(b.hours - a.hours, hoursFormat), copy.hourUnit),
-        renderMetric(copy.income, signed(b.pay - a.pay, payFormat), copy.payUnit)
+        renderMetric(copy.hours, signed(b.hours - a.hours, format.hours), copy.hourUnit),
+        renderMetric(copy.income, signed(b.pay - a.pay, format.pay), copy.payUnit)
       );
       difference.append(top, metrics);
       compare.append(difference);
@@ -615,7 +662,7 @@
     if (state.pair.length) {
       const actions = element("div", "feature-actions comparison-actions");
       actions.append(
-        button(copy.focusSelection, () => focusPoints(state.pair), "control", "fit"),
+        button(copy.focusSelection, () => focusPoints(state.pair), "control", "fit", "zoom-selection"),
         button(copy.resetComparison, () => {
           state.pair = [];
           renderInspector();
@@ -624,15 +671,15 @@
           highlightCompareSlot(0);
           highlightCompareSlot(1);
           search.focus();
-        }, "text-button")
+        }, "text-button", null, "clear-comparison")
       );
       compare.append(actions);
     }
     root.append(compare);
   }
 
-  function setupGroupList() {
-    const groupLegend = byId("group-legend");
+  function renderGroupList() {
+    groupLegend.replaceChildren();
 
     const shapes = element("section", "legend-family");
     shapes.append(element("h3", null, copy.pointKinds));
@@ -649,8 +696,8 @@
     reference.append(element("h3", null, copy.reference));
     const lines = element("ul", "legend-reference-list");
     const references = [
-      ["reference-line", translate("legendMedianHours", { value: hoursFormat.format(data.medians.hours) })],
-      ["reference-line", translate("legendMedianPay", { value: payFormat.format(data.medians.pay) })],
+      ["reference-line", translate("legendMedianHours", { value: format.hours.format(data.medians.hours) })],
+      ["reference-line", translate("legendMedianPay", { value: format.pay.format(data.medians.pay) })],
       ["range-line", copy.range]
     ];
     for (const [markerClass, text] of references) {
@@ -666,25 +713,29 @@
       { id: "job", label: copy.jobColors, select: jobFilter }
     ];
     for (const family of families) {
+      const selected = family.select.value;
+      family.select.replaceChildren(family.select.options[0]);
       const legend = element("section", "legend-family");
       legend.append(element("h3", null, family.label));
       const groups = element("div", "legend-group-list");
       for (const group of data.groups.filter((item) => item.family === family.id)) {
-        const option = element("option", null, group.label);
+        const label = groupName(group);
+        const option = element("option", null, label);
         option.value = group.id;
         family.select.append(option);
-        const groupButton = button(group.label, () => {
+        const groupButton = button(label, () => {
           family.select.value = group.id;
           setMode(state.browserMode);
           changeFilters();
           family.select.focus({ preventScroll: true });
-        }, "legend-group");
-        groupButton.title = translate("filterGroup", { group: group.label });
+        }, "legend-group", null, "group-" + group.id);
+        groupButton.title = translate("filterGroup", { group: label });
         const dot = element("i", "marker sample");
         dot.style.color = group.color;
         groupButton.prepend(dot);
         groups.append(groupButton);
       }
+      family.select.value = selected;
       legend.append(groups);
       groupLegend.append(legend);
     }
@@ -693,12 +744,16 @@
     groupLegend.append(help);
   }
 
-  function setupNotes() {
+  function renderNotes() {
     byId("reference-note").textContent = translate("referenceNote", {
-      hours: hoursFormat.format(data.medians.hours),
-      pay: payFormat.format(data.medians.pay)
+      hours: format.hours.format(data.medians.hours),
+      pay: format.pay.format(data.medians.pay)
     });
-    for (const note of data.notes) byId("notes").append(element("li", null, note));
+    const notes = language === "en" ? data.notesEn : data.notes;
+    byId("notes").replaceChildren(...notes.map((note) => element("li", null, note)));
+  }
+
+  function setupSourceDialog() {
     byId("sources-open").addEventListener("click", () => sourceDialog.showModal());
     let backdropPressed = false;
     const onBackdrop = (event) => {
@@ -717,14 +772,78 @@
     });
   }
 
-  function closeLayers(restoreFocus) {
-    if (restoreFocus) layersMenu.querySelector("summary").focus({ preventScroll: true });
-    layersPanel.inert = true;
-    layersMenu.open = false;
+  function closePopover(popover, restoreFocus) {
+    if (restoreFocus) popover.querySelector("summary").focus({ preventScroll: true });
+    popover.querySelector(".popover-body").inert = true;
+    popover.open = false;
   }
 
-  setupGroupList();
-  setupNotes();
+  function renderLanguageControl() {
+    const selfName = language === "zh" ? "\u4e2d\u6587" : "English";
+    byId("language-code").textContent = language === "zh" ? selfName : "EN";
+    const summary = byId("language-control");
+    summary.setAttribute("aria-label", translate("languageSummary", { language: selfName }));
+    summary.title = translate("languageOptions");
+    for (const option of languageMenu.querySelectorAll("button[data-language]")) {
+      option.setAttribute("aria-pressed", String(option.dataset.language === locale.choice));
+    }
+  }
+
+  function visibleResultAnchor() {
+    if (inspector.inert || inspectorContent.hidden || resultsPanel.hidden) return null;
+    const listTop = results.getBoundingClientRect().top;
+    for (const row of results.children) {
+      const bounds = row.getBoundingClientRect();
+      if (bounds.bottom > listTop + 1) {
+        return { id: row.firstElementChild.dataset.point, offset: bounds.top - listTop };
+      }
+    }
+    return null;
+  }
+
+  function restoreResultAnchor(anchor) {
+    if (!anchor) return;
+    const row = results.querySelector('[data-point="' + CSS.escape(anchor.id) + '"]')?.parentElement;
+    if (row) {
+      const offset = row.getBoundingClientRect().top - results.getBoundingClientRect().top;
+      results.scrollTop += offset - anchor.offset;
+    }
+  }
+
+  function changeLanguage(next) {
+    if (next !== language) {
+      const focusKey = document.activeElement?.dataset.focusKey;
+      const resultAnchor = visibleResultAnchor();
+      const legendOffset = groupLegend.scrollTop;
+      const notesOffset = sourceDialog.scrollTop;
+      rememberScroll();
+      language = next;
+      copy = copies[language];
+      format = localeFormats(language);
+      byId("announcer").textContent = "";
+      renderCopy();
+      renderGroupList();
+      renderNotes();
+      renderInspector();
+      renderShell();
+      restoreScroll();
+      restoreResultAnchor(resultAnchor);
+      groupLegend.scrollTop = legendOffset;
+      sourceDialog.scrollTop = notesOffset;
+      if (focusKey) {
+        inspector.querySelector('[data-focus-key="' + CSS.escape(focusKey) + '"]')?.focus({ preventScroll: true });
+      }
+      chart.setLocale(language);
+      renderStatus();
+    }
+    renderLanguageControl();
+  }
+
+  renderGroupList();
+  renderNotes();
+  setupSourceDialog();
+  renderLanguageControl();
+  locale.subscribe(changeLanguage);
   byId("zoom-out").addEventListener("click", () => chart.zoomBy(1 / 1.3));
   byId("zoom-in").addEventListener("click", () => chart.zoomBy(1.3));
   byId("menu-zoom-out").addEventListener("click", () => chart.zoomBy(1 / 1.3));
@@ -740,10 +859,23 @@
     modeButtons[mode].addEventListener("click", () => setMode(mode));
     dockButtons[mode].addEventListener("click", () => showSheet(mode));
   }
-  layersPanel.inert = true;
-  layersMenu.addEventListener("toggle", () => {
-    layersPanel.inert = !layersMenu.open;
-  });
+  for (const popover of popovers) {
+    const panel = popover.querySelector(".popover-body");
+    panel.inert = true;
+    popover.addEventListener("toggle", () => {
+      panel.inert = !popover.open;
+      if (!popover.open) return;
+      for (const other of popovers) {
+        if (other !== popover && other.open) closePopover(other, false);
+      }
+    });
+  }
+  for (const option of languageMenu.querySelectorAll("button[data-language]")) {
+    option.addEventListener("click", () => {
+      closePopover(languageMenu, true);
+      locale.choose(option.dataset.language);
+    });
+  }
   reducedMotion.addEventListener("change", () => {
     if (reducedMotion.matches) stopPaneMotions();
   });
@@ -793,13 +925,16 @@
     else (row.previousElementSibling?.querySelector("button") || search).focus();
   });
   document.addEventListener("pointerdown", (event) => {
-    if (layersMenu.open && !layersMenu.contains(event.target)) closeLayers(false);
+    for (const popover of popovers) {
+      if (popover.open && !popover.contains(event.target)) closePopover(popover, false);
+    }
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || sourceDialog.open) return;
-    if (layersMenu.open) {
+    const openPopover = popovers.find((popover) => popover.open);
+    if (openPopover) {
       event.preventDefault();
-      closeLayers(layersMenu.contains(document.activeElement));
+      closePopover(openPopover, openPopover.contains(document.activeElement));
     } else if (usesSheet() && state.sheetOpen) {
       event.preventDefault();
       closeSheet(true);

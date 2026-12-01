@@ -14,31 +14,47 @@
   const ZOOM_DURATION = 190;
   const LABEL_EXIT = 62;
   const CENTER = { x: 0.5, y: 0.5 };
-  const format = (digits) => new Intl.NumberFormat("en-US", { maximumFractionDigits: digits });
-  const exact = format(3);
-  const compact = format(1);
-  const tickFormat = format(4);
-  const HOUR_UNIT = "\u5c0f\u65f6";
-  const PAY_UNIT = "PPP \u7f8e\u5143";
-  const WAN = "\u4e07";
   const DOT = " \u00b7 ";
-  const X_TITLE = "\u5468\u5de5\u65f6\uff08\u5c0f\u65f6\uff09";
-  const Y_TITLE = "\u7a0e\u524d\u5e74\u6536\u5165\uff08PPP \u7f8e\u5143\uff09";
-  const CHART_NAME = "\u5468\u5de5\u65f6\u4e0e\u7a0e\u524d\u5e74\u6536\u5165\u6563\u70b9\u56fe";
-  const KEYBOARD_HELP = "\u7528\u65b9\u5411\u952e\u5728\u70b9\u4f4d\u95f4\u79fb\u52a8\uff0c\u56de\u8f66\u9009\u62e9\uff0c\u52a0\u51cf\u53f7\u7f29\u653e\uff0cHome \u952e\u56de\u5230\u5168\u666f\u3002";
 
-  const SHORT_NAMES = {
-    IND_METRO: "\u5370\u5ea6\u6838\u5fc3\u90fd\u5e02",
-    PUB_COUNTY: "\u53bf\u57ce\u673a\u5173\u4e8b\u4e1a\u5c97\u4f4d",
-    PUB_TOWN: "\u4e61\u9547\u673a\u5173\u4e8b\u4e1a\u5c97\u4f4d",
-    TRUCK: "\u963f\u80af\u8272\u5dde\u91cd\u5361\u53f8\u673a",
-    RETAIL: "\u4f5b\u5dde\u96f6\u552e\u9500\u552e\u5458",
-    FACTORY: "\u4fc4\u4ea5\u4fc4\u5dde\u751f\u4ea7\u5c97\u4f4d",
-    PGY1: "\u7b2c\u4e00\u5e74\u4f4f\u9662\u533b",
-    BIGLAW_1: "\u5927\u578b\u5f8b\u6240\u521d\u5e74\u5f8b\u5e08",
-    BIGLAW_7: "\u5927\u578b\u5f8b\u6240\u7b2c\u4e03\u5e74\u5f8b\u5e08",
-    IB_VP: "\u5927\u578b\u6295\u884c VP\uff08\u7b2c\u4e8c\u5e74\uff09",
+  const CHART_COPY = {
+    zh: {
+      lang: "zh-CN",
+      hoursUnit: "\u5c0f\u65f6",
+      payUnit: "PPP \u7f8e\u5143",
+      payScale: 10000,
+      paySuffix: "\u4e07",
+      xTitle: "\u5468\u5de5\u65f6\uff08\u5c0f\u65f6\uff09",
+      yTitle: "\u7a0e\u524d\u5e74\u6536\u5165\uff08PPP \u7f8e\u5143\uff09",
+      chartName: "\u5468\u5de5\u65f6\u4e0e\u7a0e\u524d\u5e74\u6536\u5165\u6563\u70b9\u56fe",
+      keyboardHelp: "\u7528\u65b9\u5411\u952e\u5728\u70b9\u4f4d\u95f4\u79fb\u52a8\uff0c\u56de\u8f66\u6216\u7a7a\u683c\u952e\u9009\u62e9\uff0c\u52a0\u51cf\u53f7\u7f29\u653e\uff0cHome \u952e\u56de\u5230\u5168\u666f\u3002",
+      emptyView: "\u5f53\u524d\u89c6\u91ce\u5185\u65e0\u70b9\u4f4d",
+      emptyFilter: "\u5f53\u524d\u7b5b\u9009\u5185\u65e0\u70b9\u4f4d",
+    },
+    en: {
+      lang: "en-US",
+      hoursUnit: "hours",
+      payUnit: "PPP USD",
+      payScale: 1000,
+      paySuffix: "k",
+      xTitle: "Hours per week",
+      yTitle: "Annual pre-tax pay (PPP USD)",
+      chartName: "Weekly work hours and annual pre-tax pay scatterplot",
+      keyboardHelp: "Use the arrow keys to move between points, Enter or Space to select, plus and minus to zoom, and Home to return to the overview.",
+      emptyView: "No points in this view",
+      emptyFilter: "No points match the current filters",
+    },
   };
+
+  function localeKey(value) {
+    return /^en(?:-|$)/i.test(value) ? "en" : "zh";
+  }
+
+  function numberFormats(lang) {
+    const format = (digits) => new Intl.NumberFormat(lang, { maximumFractionDigits: digits });
+    return { compact: format(1), hours: format(3), pay: format(6), ticks: format(4) };
+  }
+
+  const NUMBERS = { zh: numberFormats(CHART_COPY.zh.lang), en: numberFormats(CHART_COPY.en.lang) };
 
   const CSS = `
     .panorama-chart { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; color: ${INK}; }
@@ -237,14 +253,18 @@
     return SPOTLIGHT.has(point.id) ? 1 : 0;
   }
 
-  window.createPanoramaChart = (container, { onSelect, onViewChange } = {}) => {
+  window.createPanoramaChart = (container, { onSelect, onViewChange, locale: initialLocale } = {}) => {
     const instance = "pa-" + (++nextInstance);
+    let locale = localeKey(initialLocale);
+    let copy = CHART_COPY[locale];
+    let numbers = NUMBERS[locale];
     const root = document.createElement("div");
     root.className = "panorama-chart";
+    root.lang = copy.lang;
     const svg = svgNode("svg", {
-      role: "group", "aria-label": CHART_NAME, "aria-describedby": instance + "-desc", tabindex: 0,
+      role: "group", "aria-label": copy.chartName, "aria-describedby": instance + "-desc", tabindex: 0,
     });
-    const description = svgNode("desc", { id: instance + "-desc" }, KEYBOARD_HELP);
+    const description = svgNode("desc", { id: instance + "-desc" }, copy.keyboardHelp);
     const clip = svgNode("clipPath", { id: instance + "-clip" });
     const clipBox = svgNode("rect");
     clip.append(clipBox);
@@ -324,14 +344,34 @@
       return plot.bottom - plot.height * (pay - view.y0) / (view.y1 - view.y0);
     }
 
+    function pointName(point, short = false) {
+      if (locale === "en") {
+        return (short && point.shortNameEn) || point.nameEn || point.name;
+      }
+      return (short && point.shortName) || point.name;
+    }
+
+    function groupLabel(point) {
+      const group = groups.get(point.group);
+      return locale === "en" ? group?.labelEn || group?.label : group?.label;
+    }
+
+    function exactValues(point) {
+      return numbers.hours.format(point.hours) + " " + copy.hoursUnit + DOT +
+        numbers.pay.format(point.pay) + " " + copy.payUnit;
+    }
+
+    function labelMarker(mark, point) {
+      mark.setAttribute("aria-label", [pointName(point), groupLabel(point), exactValues(point)].filter(Boolean).join(DOT));
+    }
+
     function createEntry(point) {
       const group = groups.get(point.group);
       const color = group?.color || POINT_COLOR;
       const mark = svgNode("g", {
         role: "button", class: "pa-mark", tabindex: -1, "aria-pressed": "false", "data-point": point.id,
-        "aria-label": [point.name, group?.label, exact.format(point.hours) + " " + HOUR_UNIT,
-          exact.format(point.pay) + " " + PAY_UNIT].filter(Boolean).join(DOT),
       });
+      labelMarker(mark, point);
       const halo = svgNode("circle", { r: 8, fill: "#fff", stroke: color, "stroke-width": 1.65, display: "none" });
       const hit = svgNode("circle", { r: 9, fill: "transparent", class: "pa-hit", "aria-hidden": "true" });
       mark.append(halo, marker(point.kind, color), hit);
@@ -348,8 +388,9 @@
       }
     }
 
-    function payTickLabel(pay) {
-      return pay === 0 ? "0" : tickFormat.format(pay / 10000) + WAN;
+    function payTickLabel(pay, language = locale) {
+      const { payScale, paySuffix } = CHART_COPY[language];
+      return pay === 0 ? "0" : NUMBERS[language].ticks.format(pay / payScale) + paySuffix;
     }
 
     function renderAxes(isFull, yTicks, tickSize) {
@@ -363,7 +404,7 @@
       const rowStyle = { fill: SUBTLE, "font-size": tickSize, "dominant-baseline": "middle" };
       for (const hour of xTicks.result) {
         const x = atX(hour);
-        const content = tickFormat.format(hour);
+        const content = numbers.ticks.format(hour);
         const half = measured(content, tickSize, 400) / 2 + 2;
         const textX = clamp(x, half, size.width - half);
         gridNodes.push(makeLine(x, top, x, bottom, { stroke: gridStroke }));
@@ -393,8 +434,8 @@
       const titleStyle = { fill: INK, "font-size": size.narrow || size.short ? 11.5 : 12.5, "font-weight": 650 };
       axisNodes.push(
         svgNode("path", { d: "M " + left + " " + top + " V " + bottom + " H " + right, fill: "none", stroke: "#aebdd0" }),
-        svgNode("text", { x: left, y: top - (size.short ? 8 : 10), ...titleStyle }, Y_TITLE),
-        svgNode("text", { x: (left + right) / 2, y: bottom + (size.short ? 31 : 39), "text-anchor": "middle", ...titleStyle }, X_TITLE),
+        svgNode("text", { x: left, y: top - (size.short ? 8 : 10), ...titleStyle }, copy.yTitle),
+        svgNode("text", { x: (left + right) / 2, y: bottom + (size.short ? 31 : 39), "text-anchor": "middle", ...titleStyle }, copy.xTitle),
       );
       grid.replaceChildren(...gridNodes);
       axes.replaceChildren(...axisNodes);
@@ -429,15 +470,15 @@
       if (medians.hours >= view.x0 && medians.hours <= view.x1) {
         const x = atX(medians.hours);
         lines.push(makeLine(x, top, x, bottom, stroke));
-        badge(exact.format(medians.hours) + " h", x, top + 5, "x");
+        badge(numbers.hours.format(medians.hours) + " h", x, top + 5, "x");
       }
       if (medians.pay >= view.y0 && medians.pay <= view.y1) {
         const y = atY(medians.pay);
         lines.push(makeLine(left, y, right, y, stroke));
-        badge(exact.format(medians.pay), right, y, "y");
+        badge(numbers.pay.format(medians.pay), right, y, "y");
       }
       if (!items.length && !moving) {
-        const message = entries.length ? "\u5f53\u524d\u89c6\u91ce\u5185\u65e0\u70b9\u4f4d" : "\u5f53\u524d\u7b5b\u9009\u5185\u65e0\u70b9\u4f4d";
+        const message = entries.length ? copy.emptyView : copy.emptyFilter;
         nodes.push(svgNode("text", { x: (left + right) / 2, y: (top + bottom) / 2,
           fill: SUBTLE, "font-size": 13, "text-anchor": "middle" }, message));
       }
@@ -487,35 +528,40 @@
       }));
     }
 
-    function labelsFor(item, isFull) {
+    function wrapLabel(name, maxWidth, fontSize) {
+      const separator = locale === "en" ? " " : "";
+      const pieces = separator ? name.split(/\s+/) : Array.from(name);
+      const lines = [];
+      let line = "";
+      for (const piece of pieces) {
+        const next = line ? line + separator + piece : piece;
+        if (line && measured(next, fontSize, 650) > maxWidth) {
+          lines.push(line);
+          line = piece;
+        } else {
+          line = next;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function labelsFor(item, isFull, short = !item.selected) {
       const point = item.entry.point;
       const active = item.selected;
-      const nick = active ? (item.slot ? item.slot + "  " : "") + point.name : SHORT_NAMES[point.id] || point.name;
+      const name = (item.slot ? item.slot + "  " : "") + pointName(point, short);
       const titleSize = active ? 12.5 : size.narrow ? 10.5 : 11.5;
       const valueSize = active ? 11 : size.narrow ? 9.5 : 10;
       const maxWidth = Math.min(plot.width - 14, size.narrow ? 162 : 226);
-      const pay = isFull && !active ? compact.format(point.pay / 10000) + WAN : formatPay(point.pay, active);
-      const hours = isFull && !active ? compact.format(point.hours) : exact.format(point.hours);
+      const pay = isFull && !active ? numbers.compact.format(point.pay / copy.payScale) + copy.paySuffix :
+        (active ? numbers.pay : numbers.compact).format(point.pay);
+      const hours = (isFull && !active ? numbers.compact : numbers.hours).format(point.hours);
       const value = hours + " h" + DOT + pay;
-      const prefixCount = Array.from(nick);
-      const lines = [];
-      let current = "";
-      for (const character of prefixCount) {
-        if (current && measured(current + character, titleSize, 650) > maxWidth - 12) {
-          lines.push(current);
-          current = "";
-        }
-        current += character;
-      }
-      if (current) lines.push(current);
+      const lines = wrapLabel(name, maxWidth - 12, titleSize);
       const height = (active ? 32 : 26) + (lines.length - 1) * (titleSize + 1);
       const width = Math.max(measured(value, valueSize, 500),
         ...lines.map((line) => measured(line, titleSize, 650))) + 12;
       return { lines, value, height, width, titleSize, valueSize };
-    }
-
-    function formatPay(pay, active) {
-      return (active ? exact : compact).format(pay);
     }
 
     function drawLabels(items, reservations, isFull, moving) {
@@ -529,8 +575,14 @@
       for (const item of prioritized) {
         if (labelMode === "none" && !item.selected) continue;
         const point = item.entry.point;
-        const content = labelsFor(item, isFull);
-        const box = labelBox(item, content, plot, reservations, items, labelMode, size.narrow, previousPositions.get(point.id));
+        const place = (content) => labelBox(item, content, plot, reservations, items, labelMode, size.narrow,
+          previousPositions.get(point.id));
+        let content = labelsFor(item, isFull);
+        let box = place(content);
+        if (!box && item.selected && pointName(point) !== pointName(point, true)) {
+          content = labelsFor(item, isFull, true);
+          box = place(content);
+        }
         if (!box) continue;
         reservations.push(box);
         placed.set(point.id, [box.x - item.x, box.y - item.y]);
@@ -616,10 +668,10 @@
       const titleNode = document.createElement("strong");
       const groupNode = document.createElement("span");
       const contentNode = document.createElement("span");
-      titleNode.textContent = point.name;
+      titleNode.textContent = pointName(point);
       groupNode.className = "pa-tip-group";
-      groupNode.textContent = groups.get(point.group)?.label || "";
-      contentNode.textContent = exact.format(point.hours) + " " + HOUR_UNIT + DOT + exact.format(point.pay) + " " + PAY_UNIT;
+      groupNode.textContent = groupLabel(point) || "";
+      contentNode.textContent = exactValues(point);
       tip.replaceChildren(titleNode, groupNode, contentNode);
       const width = tip.offsetWidth;
       const height = tip.offsetHeight;
@@ -653,7 +705,10 @@
       const fullStep = height < 113 ? 300000 : height < 180 ? 200000 : height < 875 ? 100000 : 50000;
       const yTicks = tickValues(view.y0, view.y1, yIntervals, isFull ? fullStep : null);
       const left = Math.max(narrow ? (size.width < 335 ? 39 : 46) : 62,
-        ...yTicks.result.map((pay) => measured(payTickLabel(pay), tickSize, 400) + 12));
+        ...yTicks.result.map((pay) => Math.max(
+          measured(payTickLabel(pay, "zh"), tickSize, 400),
+          measured(payTickLabel(pay, "en"), tickSize, 400),
+        ) + 12));
       const right = Math.max(left + 1, size.width - (narrow ? 14 : 22));
       plot = { left, right, top, bottom, width: right - left, height };
       const bounds = { x: left, y: top, width: plot.width, height: plot.height };
@@ -1007,6 +1062,20 @@
       setSelection(ids) {
         selection = new Set(typeof ids === "string" ? [ids] : ids);
         redraw();
+      },
+      setLocale(language) {
+        const next = localeKey(language);
+        if (next === locale) return;
+        locale = next;
+        copy = CHART_COPY[locale];
+        numbers = NUMBERS[locale];
+        root.lang = copy.lang;
+        svg.setAttribute("aria-label", copy.chartName);
+        description.textContent = copy.keyboardHelp;
+        for (const { point, mark } of entries) labelMarker(mark, point);
+        previousPositions.clear();
+        clearContext();
+        measure();
       },
       fitAll: resetView,
       focus: focusPoints,

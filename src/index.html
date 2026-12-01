@@ -1,10 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#f5f7fa">
-  <title>&#24037;&#26102;&#19982;&#34218;&#37228;&#20840;&#26223;</title>
+  <title>Work Hours &amp; Pay Atlas</title>
+  <!-- BUILD_PAGE_META -->
+  <script src="copy.js"></script>
+  <script src="locale.js"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2034%2034'%3E%3Crect%20width='34'%20height='34'%20rx='7'%20fill='%2317243a'/%3E%3Cpath%20d='M8%2024L17%2018L25.5%209.5'%20stroke='%23798cae'%20fill='none'/%3E%3Cg%20fill='white'%3E%3Ccircle%20cx='8'%20cy='24'%20r='2.8'/%3E%3Ccircle%20cx='17'%20cy='18'%20r='2.8'/%3E%3Ccircle%20cx='25.5'%20cy='9.5'%20r='2.8'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="app.css">
 </head>
@@ -22,6 +25,7 @@
     <symbol id="icon-layer" viewBox="0 0 24 24"><path d="m12 4-8 5 8 5 8-5-8-5Zm-8 9 8 5 8-5M4 17l8 5 8-5"/></symbol>
     <symbol id="icon-legend" viewBox="0 0 24 24"><circle cx="5.5" cy="6.5" r="1.6"/><path d="M11 6.5h8.5M11 12h8.5M11 17.5h8.5m-15.5-7h3v3h-3zM5.5 15.8l1.9 3.2H3.6z"/></symbol>
     <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5m0-8v0"/></symbol>
+    <symbol id="icon-language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.5" ry="8.5"/><path d="M3.5 12h17"/></symbol>
     <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M4 8h16m-4-4 4 4-4 4m4 4H4m4-4-4 4 4 4"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
   </svg>
@@ -33,8 +37,12 @@
       </div>
       <div class="chart-actions" role="group" data-label="viewPresets">
         <div class="view-presets">
-          <button type="button" class="view-button" id="fit" data-label="fitLabel" data-t="fit" aria-pressed="true"></button>
-          <button type="button" class="view-button" id="country-view" data-t="countryViewControl" aria-pressed="false"></button>
+          <button type="button" class="view-button" id="fit" data-label="fitLabel" aria-pressed="true">
+            <span class="view-name" data-t="fit"></span><span class="view-name-short" data-t="fitShort"></span>
+          </button>
+          <button type="button" class="view-button" id="country-view" data-label="countryViewControl" aria-pressed="false">
+            <span class="view-name" data-t="countryViewControl"></span><span class="view-name-short" data-t="countryViewShort"></span>
+          </button>
         </div>
         <div class="chart-tools">
           <button type="button" class="control square zoom-direct" id="zoom-out" data-label="zoomOut"><svg class="icon" aria-hidden="true"><use href="#icon-minus"/></svg></button>
@@ -64,8 +72,24 @@
       <div class="view-readout">
         <span class="view-status" id="view-status"></span>
       </div>
+      <details id="language-menu" class="popover language-menu">
+        <summary class="control language-trigger" id="language-control" data-label="languageOptions">
+          <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg><span id="language-code" aria-hidden="true"></span>
+        </summary>
+        <div class="popover-body language-options" role="group" data-label="languageOptions">
+          <button type="button" class="language-option" data-language="en" aria-pressed="false">
+            <span lang="en">English</span><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+          </button>
+          <button type="button" class="language-option" data-language="zh" aria-pressed="false">
+            <span lang="zh-Hans">&#20013;&#25991;</span><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+          </button>
+          <button type="button" class="language-option" data-language="auto" aria-pressed="false">
+            <span data-t="followSystem"></span><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+          </button>
+        </div>
+      </details>
       <button class="control source-button" type="button" id="sources-open" data-label="sources">
-        <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><span data-t="sources"></span>
+        <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><span data-t="sourcesShort"></span>
       </button>
     </header>
 
@@ -150,7 +174,6 @@
   </dialog>
 
   <div id="announcer" class="visually-hidden" aria-live="polite"></div>
-  <script src="copy.js"></script>
   <script src="data.js"></script>
   <script src="chart.js"></script>
   <script src="main.js"></script>
