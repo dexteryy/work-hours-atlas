@@ -1,15 +1,28 @@
 # Work Hours & Pay Atlas
 
-An interactive scatter plot of weekly work hours and annual pre-tax pay across countries, regions, occupations, and job levels. Pay is expressed in purchasing power parity dollars (PPP dollars). Open Methods & sources in the atlas for data sources, estimates, and reference lines.
+[简体中文](README.zh-CN.md)
 
-[Open the atlas](https://workpay.dexmage.com/) · [English](https://workpay.dexmage.com/en/) · [简体中文](https://workpay.dexmage.com/zh/)
+Explore weekly work hours and annual pre-tax pay across countries, regions, occupations, and job levels. The interactive scatter plot expresses pay in purchasing power parity (PPP) dollars.
 
-## Data and contributions
+[Open the atlas in English](https://workpay.dexmage.com/en/) · [简体中文](https://workpay.dexmage.com/zh/)
 
-- [Dataset](data/atlas.json)
-- [Data methodology / 数据口径与研究规范](docs/data-methodology.md)
-- [Contribution guide / 贡献数据](CONTRIBUTING.md)
-- [Pull request template / PR 模板](.github/pull_request_template.md)
+## Explore the atlas
+
+- Search for a place or job or filter by region and job group. Select a point on the chart or in the results to see its values and available sensitivity ranges.
+- Use **Compare** to put two points side by side and see the difference in weekly hours and annual pay.
+- Switch between the full chart and the country close-up, pan or zoom the plot, and set point labels and model ranges in the chart display menu.
+- The toolbar adapts to narrower screens and keeps view controls, display options, language, sources, GitHub, and contribution help accessible. Open **Methods & sources** for the axis definitions and the fixed reference sample. [Data methodology](docs/data-methodology.md)
+
+## Add or correct a data point
+
+Open **How to add data points** from the toolbar for steps you can follow in the atlas or hand to an agent.
+
+- **By hand.** Find reproducible evidence for both axes, edit the dataset, check the atlas in both languages, and open a pull request. [Contribution guide](CONTRIBUTING.md#edit-manually) · [Dataset](data/atlas.json) · [Pull request template](.github/pull_request_template.md)
+- **With an agent.** Use the open Agent Skill in your preferred tool, or give the line below to an agent that can research sources, edit files, and work with GitHub. Replace the placeholder with the point you want researched. [Agent Skill](skills/add-atlas-data/SKILL.md) · [Agent workflow](CONTRIBUTING.md#use-an-agent)
+
+```text
+Read and follow https://raw.githubusercontent.com/dexteryy/work-hours-atlas/main/skills/add-atlas-data/SKILL.md to add or update <country, region, occupation, or job level> in dexteryy/work-hours-atlas. Research both axes, check comparability against the atlas methodology, and convert supported values to the dataset format. If the evidence meets the skill's criteria, prepare and validate the change, then open a pull request to upstream main if GitHub permissions allow. Report any gaps that prevent a pull request.
+```
 
 ## Run locally
 
@@ -18,17 +31,11 @@ The build requires Python 3.8 or later and has no frontend dependencies.
 ```sh
 python3 build.py --check-data
 python3 build.py --site
+python3 build.py
+python3 -m unittest discover -s tests
 python3 -m http.server 8794 --bind 127.0.0.1 --directory public
 ```
 
-Open [the local atlas](http://127.0.0.1:8794/). Run `python3 build.py` to generate `work-hours-explorer.html`, which you can open in a browser without a network connection.
+Open the local site in [English](http://127.0.0.1:8794/en/) or [Simplified Chinese](http://127.0.0.1:8794/zh/). Open `work-hours-explorer.html` directly in your browser to use the atlas offline.
 
-## Publish
-
-Cloudflare Pages builds the GitHub `main` branch with `python3 build.py --site` and serves `public/`. Each language entry inlines its application code, styles, and data. The root follows the saved language preference or browser language. Use `/en/` or `/zh/` to share an explicit language and its matching social preview.
-
-App code lives in `src/`, the dataset in `data/atlas.json`, and icon and share-image sources in `branding/`. The build fingerprints brand assets and install manifests. Keep previously published assets available for older pages.
-
-Share cards use a labeled example view maintained in `branding/`. For a dataset update, the build updates the chart in the website and offline HTML. The example artwork is refreshed when maintainers choose a new example.
-
-The five legacy JavaScript and CSS URLs remain available for cached pages. The recovery entry loads the same app as the home page. Unknown paths return 404.
+The app code lives in [`src/`](src/), the dataset in [`data/atlas.json`](data/atlas.json), and the visual assets in [`branding/`](branding/).

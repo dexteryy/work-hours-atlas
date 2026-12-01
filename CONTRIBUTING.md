@@ -1,10 +1,30 @@
-# 贡献数据
+# Contribute data
 
-欢迎在图谱中补充地区、职业或职级，也欢迎更正现有数据。人工和自动化协作者使用相同的取证与校验流程。先读[数据口径与研究规范](docs/data-methodology.md)，再准备 pull request（PR）。
+[简体中文](CONTRIBUTING.zh-CN.md)
 
-## 1. 从主分支开始
+Add a country, region, occupation, or job level, or correct an existing point. Every contribution follows the same standards for evidence and validation. [Data methodology](docs/data-methodology.md)
 
-在 [GitHub 仓库](https://github.com/dexteryy/work-hours-atlas)点击 **Fork**。已有 fork 时，先在 fork 页面用 **Sync fork** 同步上游更新。克隆你的 fork，然后从最新 `main` 新建分支。有仓库写入权限时，可直接从本仓库的 `main` 新建分支。
+<a id="use-an-agent"></a>
+
+## Use an agent
+
+Replace the placeholder and give this line to any agent that can research web sources and edit repository files. In a tool that supports the open Agent Skills format, you can load the skill directory and give the agent the point to research. [Agent Skill](skills/add-atlas-data/SKILL.md)
+
+```text
+Read and follow https://raw.githubusercontent.com/dexteryy/work-hours-atlas/main/skills/add-atlas-data/SKILL.md to add or update <country, region, occupation, or job level> in dexteryy/work-hours-atlas. Research both axes, check comparability against the atlas methodology, and convert supported values to the dataset format. If the evidence meets the skill's criteria, prepare and validate the change, then open a pull request to upstream main if GitHub permissions allow. Report any gaps that prevent a pull request.
+```
+
+- If the evidence supports both coordinates at the stated level of comparability, the agent prepares the change and runs the checks. With authenticated GitHub access, it pushes a branch to the repository or a fork and opens a pull request to this repository's `main`.
+- If either axis lacks sufficient evidence, the agent reports the sources it found and what is missing. A missing or unsupported coordinate leaves the point unchanged.
+- If the evidence is sufficient and GitHub access is unavailable, the agent prepares a local change or patch and a pull request description, then reports which GitHub step remains. [Pull request template](.github/pull_request_template.md)
+
+<a id="edit-manually"></a>
+
+## Edit manually
+
+### 1. Start from the current main branch
+
+Fork the repository on GitHub. If you already have a fork, use **Sync fork** to bring it up to date. Clone the fork, then start a branch from its current `main`. If you have write access, you can branch directly in this repository. [GitHub repository](https://github.com/dexteryy/work-hours-atlas)
 
 ```sh
 git switch main
@@ -12,26 +32,27 @@ git pull --ff-only
 git switch -c data/update-your-topic
 ```
 
-## 2. 编辑数据配置
+### 2. Verify sources and edit the dataset
 
-在 [`data/atlas.json`](data/atlas.json) 添加或修改数据点。修改既有点时保留 ID，新增点用唯一 ID。可复制口径相近的一行作结构参考。用两种语言写正式名称，长名称可加图上显示的短标签。为常见缩写和其他写法补搜索别名。
+For each axis, record the primary source link, table or series, observation year, population, and original value and unit. Document how you got to the plotted value so a reviewer can reproduce it. [Research and verification steps](docs/data-methodology.md#adding-points)
 
-已有类别合适时直接引用。新增分组时给它唯一 ID、两种语言的标签和相关别名，并选一眼能与相邻类别区分的颜色。地理类分组用 `geo`，职业类用 `job`。点的类型决定图上的符号；参照相同口径的现有记录选择。
+- The X axis is weekly work hours. Identify whether the source reports usual hours or actual hours. Dividing annual actual hours by 52 yields average weekly actual hours. Estimating usual hours at the main job requires a separate basis.
+- The Y axis is annual pre-tax pay in PPP dollars. Specify the wage or total compensation definition, the annualization or full-time-equivalent calculation where applicable, and the PPP factor and price base year. Cite and explain each proxy and each bound you include.
 
-| 修改内容 | 配置字段 |
+Keep the ID when updating an existing point. Give new points and groups stable, unique IDs. Use a similar record as a structural example. Provide names in both languages and add short chart labels or common search aliases where helpful. Reuse a group that fits. When creating a group, choose a color distinct from nearby categories. [Dataset](data/atlas.json) · [Worked examples](docs/data-methodology.md#worked-examples)
+
+| What to edit | Dataset fields |
 | --- | --- |
-| 点位和图例名称 | `points[].name.zh` / `name.en`，可加 `shortName` 与 `aliases` |
-| 点位分类 | `points[].group` 引用 `groups[].id`，`kind` 从配置已有类型中选择 |
-| 分组 | `groups[].id`、`family`、`name.zh` / `name.en`、六位十六进制 `color`，可加 `aliases` |
-| 点位数值 | `points[].hours` 和 `points[].pay` 直接填轴单位的数值 |
-| 估计区间 | `ranges.hours` 与 `ranges.pay` 分别使用 `[下界, 上界]`，有可核实区间的轴才填写 |
-| 来源与方法 | 在 `sources` 登记来源，点位通过 `profile` 引用适用口径，或通过 `method` 为这个点补充方法 |
+| Point names | `points[].name.en` and `points[].name.zh`, with optional `shortName` and `aliases` |
+| Point classification | `points[].group` references `groups[].id`. Choose an existing `kind` for the source and population. It determines the marker shape. |
+| Groups | `groups[].id`, `family` (`geo` for geography or `job` for occupation), `name.en`, `name.zh`, six-digit hex `color` such as `#4F6C94`, and optional `aliases` |
+| Coordinates | `points[].hours` and `points[].pay` in the chart's axis units |
+| Sensitivity ranges | `ranges.hours` and `ranges.pay` each store `[low, high]` when that axis has documented bounds |
+| Sources and methods | Register sources in `sources`. Reference an applicable `profile` or supply point-specific details in `method`. Verify any inherited sources and years. |
 
-每个改动应让审阅者能找到原始数值，并重算两轴。记录每个指标的来源链接、统计表或系列、实际统计年份和覆盖人群。X 轴写每周工时，注明原表采用通常工时还是实际工时。年度实际工时除以 52 只得到周均实际工时，用来估计主业通常周工时还需要额外依据。Y 轴写税前年收入，注明工资或总薪酬、估计口径以及 PPP 因子和基准年。采用代理或情景估计时说明限制，并记录估计区间的上下界如何得出。详见[新增数据点的取证流程](docs/data-methodology.md#adding-points)。
+### 3. Validate and preview locally
 
-## 3. 本地验证和预览
-
-使用 Python 3.8 或更新版本，无须安装前端工具。
+Use Python 3.8 or later. The site has no frontend dependencies.
 
 ```sh
 python3 build.py --check-data
@@ -41,13 +62,13 @@ python3 -m unittest discover -s tests
 python3 -m http.server 8794 --bind 127.0.0.1 --directory public
 ```
 
-打开[英文预览](http://127.0.0.1:8794/en/)和[简体中文预览](http://127.0.0.1:8794/zh/)，用两种语言搜索改动点，检查图上的位置、筛选、详情和区间。新增极值时，确认全景可见。离线版可直接在浏览器打开 `work-hours-explorer.html`。
+In both previews, search for the changed points and check placement, filters, details, and ranges. If you add a point outside the previous axis limits, check that it is visible in the full view. Open `work-hours-explorer.html` directly for the offline preview. [English preview](http://127.0.0.1:8794/en/) · [Simplified Chinese preview](http://127.0.0.1:8794/zh/)
 
-提交配置和必要的研究说明即可。网站首页、语言入口、恢复页与离线 HTML 由构建生成。分享卡展示标明的示例，普通数据 PR 只需检查实时图表。已发布的兼容文件和带版本的品牌资产应继续保留。
+Commit the dataset and any research notes needed to substantiate the change. The build generates the website pages and offline HTML from the repository sources.
 
-## 4. 提出 PR
+### 4. Open a pull request
 
-把配置加入本次提交。如有相应研究说明，也把该文档加入暂存区。检查暂存的改动后提交，并把分支推到你的 fork。
+Stage the dataset and any supporting research notes, review the staged diff, and push your branch.
 
 ```sh
 git add data/atlas.json
@@ -56,16 +77,14 @@ git commit -m "Update atlas data"
 git push -u origin HEAD
 ```
 
-在 GitHub 选择 **Compare & pull request**，将目标分支设为本仓库的 `main`。也可在 GitHub 打开 [`data/atlas.json`](data/atlas.json)，用铅笔按钮直接编辑 UTF-8 JSON。在提交对话框选择新分支，点击 **Propose changes**，再到比较页创建 PR。
+On GitHub, choose **Compare & pull request** and set the base to `dexteryy/work-hours-atlas:main`. For an edit made in GitHub's web editor, select the new-branch option, choose **Propose changes**, and open a pull request from the comparison page. Use the template to document affected IDs, sources, validation results, and effects on point counts, groups, outliers, comparability, and reference lines. [Pull request template](.github/pull_request_template.md)
 
-按[默认 PR 模板](.github/pull_request_template.md)填写来源、改动点和验证结果。说明改动是否影响点数、分组、可比性或参考线。
+The two reference lines use the original 24-country sample listed in `reference.members`. Keep the sample membership for ordinary additions, including OECD countries. If you revise a sample member's hours or pay or intentionally change the membership, mark the change as a reference revision and give the before and after values of both median lines. [Reference sample](docs/data-methodology.md#reference-sample)
 
-两条参考线使用 `reference.members` 列明的原 24 国基准样本。普通新增点一律保留这份成员列表，新增 OECD 或非 OECD 点都不会自动加入。PR 若修订基准成员的工时或收入，或有意改变基准成员，应注明属于基准修订，并列出工时和收入两条中位线的修改前后数值（包含未变化的一条）。
+GitHub's **Validate data and build** check reruns validation, builds, and tests. First-time contributors may need a maintainer to approve the check run.
 
-GitHub 的 **Validate data and build** 会复跑校验和构建。首次贡献者的运行可能需要仓库维护者批准。合并到 `main` 后，Cloudflare Pages 从配置构建并发布网站。
+#### Examples
 
-### PR 说明示例
+For a new English search alias for `SGP`, give the point ID, the new alias, and why it helps. Note whether the coordinates, ranges, or reference lines changed. Search with both the new and existing aliases and confirm they return the same point.
 
-给 `SGP` 增加一个常用英文搜索别名时，可列出受影响的点 ID、别名的新值及其选用理由，并说明工时、收入、敏感性区间和参考线的数值都保持原样。现场预览时分别用新旧别名搜索，确认结果指向同一个点。
-
-改动数值时，应额外写明旧值和新值、每个受影响轴的来源和年份、关键换算以及区间变化。[立陶宛示例](docs/data-methodology.md#example-ltu)给出了可直接复制到配置的分组和点位对象。
+For a correction to coordinates, include the before and after values, source and year for each affected axis, the calculations, and any range changes. The Lithuania worked example includes a group object and a point object ready to copy. [Lithuania example](docs/data-methodology.md#example-ltu)
