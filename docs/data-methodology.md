@@ -105,6 +105,7 @@ OECD 工时数据集概览列出韩国与墨西哥用实际工时代替通常工
 
 2025 年受 CPF 薪资记录覆盖的全、兼职雇员，官方平均月收入为 **7,198 新元**，已含奖金和加班报酬，排除雇主 CPF。劳动力调查的就业居民平均通常周工时为 **41.4**，全职就业居民为 **43.8**，居民指公民和永久居民。历史模型以就业居民工时比例近似雇员 FTE，换算为 `7,198 × 12 × (43.8 ÷ 41.4) ÷ 1.02 ≈ 89,591` PPP 美元。`1.02` 为历史研究采用的两位小数输入，2026-11-11 批次 WDI 对 2025 年返回约 `1.023815`。保留 `hours=41.4`、`pay=89591`、`ranges.pay=[84000, 96000]`，该区间反映覆盖范围与折算情景。薪资和工时来源覆盖并不完全相同，不能代表全体新加坡外籍与本地劳动力。 [SingStat 年度月均工资 Overall Economy](https://data.gov.sg/datasets/d_5d2a513a20f58239f8c449ea6c9b6ecd/view) · [新加坡人力部 2025 年劳动力报告，图 47 及表 F](https://stats.mom.gov.sg/publications/report-labour-force-in-singapore-2025/) · [WDI 新加坡消费 PPP](https://data.worldbank.org/indicator/PA.NUS.PRVT.PP?locations=SG)
 
+<a id="example-ltu"></a>
 ### 以立陶宛 `LTU` 示范新增点
 
 对相同两条序列查询 `REF_AREA=LTU`、`TIME_PERIOD=2025`。官方 CSV 的 `OBS_VALUE` 分别是 **39.043** 小时和 **58,111.602** PPP 美元，工资 `BASE_PER=2025`。这两个原值可直接用于候选点，无需插补、年化或再做 PPP。 [立陶宛工时 CSV](https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.SAE,DSD_HW@DF_AVG_USL_WK_WKD,1.0/LTU.HW.H_WK_PS._T._T.EMP.W.USUAL._T._T.MEAN._Z.MAIN?startPeriod=2025&endPeriod=2025&format=csvfile) · [立陶宛工资 CSV](https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/LTU.WG.USD_PPP.A.Q.MEAN._Z?startPeriod=2025&endPeriod=2025&format=csvfile)
@@ -117,5 +118,36 @@ OECD 工时数据集概览列出韩国与墨西哥用实际工时代替通常工
 | `hours`、`pay` | `39.043`、`58111.602`，采用原表精度 |
 | `ranges` | 两轴均无已记录模型范围，省略 |
 | `reference.members` | 无变更，立陶宛不在原始参照样本 |
+
+把下一段对象添加到 `groups` 数组。若所审核的分组已经存在，直接引用该分组 ID 即可。
+
+```json
+{
+  "id": "baltic",
+  "family": "geo",
+  "name": {
+    "zh": "\u6ce2\u7f57\u7684\u6d77\u56fd\u5bb6",
+    "en": "Baltic states"
+  },
+  "color": "#4F6C94"
+}
+```
+
+把下一段对象添加到 `points` 数组。这里通过 `profile` 复用 `profiles.oecd-observation` 中登记的两轴数据、年份和 PPP 处理方式。两个数组中的对象用逗号隔开。
+
+```json
+{
+  "id": "LTU",
+  "name": {
+    "zh": "\u7acb\u9676\u5b9b",
+    "en": "Lithuania"
+  },
+  "kind": "oecd",
+  "profile": "oecd-observation",
+  "group": "baltic",
+  "hours": 39.043,
+  "pay": 58111.602
+}
+```
 
 候选点用于展示从原始表到字段的过程。此次从 65 点图谱迁移数据时仅在临时构建中验证这个候选，示例本身未入图。

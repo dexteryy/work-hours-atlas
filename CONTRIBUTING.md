@@ -27,7 +27,7 @@ git switch -c data/update-your-topic
 | 估计区间 | `ranges.hours` 与 `ranges.pay` 分别使用 `[下界, 上界]`，有可核实区间的轴才填写 |
 | 来源与方法 | 在 `sources` 登记来源，点位通过 `profile` 引用适用口径，或通过 `method` 为这个点补充方法 |
 
-每个改动应让审阅者能找到原始数值，并重算两轴。记录每个指标的来源链接、统计表或系列、实际统计年份和覆盖人群。X 轴写每周工时及其原口径，例如通常工时、实际工时或由年度工时换算。Y 轴写税前年收入，注明工资或总薪酬、估计口径以及 PPP 因子和基准年。采用代理或情景估计时说明限制，并记录估计区间的上下界如何得出。详见[新增数据点的取证流程](docs/data-methodology.md#adding-points)。
+每个改动应让审阅者能找到原始数值，并重算两轴。记录每个指标的来源链接、统计表或系列、实际统计年份和覆盖人群。X 轴写每周工时，注明原表采用通常工时还是实际工时。年度实际工时除以 52 只得到周均实际工时，用来估计主业通常周工时还需要额外依据。Y 轴写税前年收入，注明工资或总薪酬、估计口径以及 PPP 因子和基准年。采用代理或情景估计时说明限制，并记录估计区间的上下界如何得出。详见[新增数据点的取证流程](docs/data-methodology.md#adding-points)。
 
 ## 3. 本地验证和预览
 
@@ -47,7 +47,18 @@ python3 -m http.server 8794 --bind 127.0.0.1 --directory public
 
 ## 4. 提出 PR
 
-运行 `git push -u origin HEAD` 将分支推到你的 fork。在 GitHub 选择 **Compare & pull request**，将目标分支设为本仓库的 `main`。按[默认 PR 模板](.github/pull_request_template.md)填写来源、改动点和验证结果。说明改动是否影响点数、分组、可比性或参考线。
+把配置加入本次提交。如有相应研究说明，也把该文档加入暂存区。检查暂存的改动后提交，并把分支推到你的 fork。
+
+```sh
+git add data/atlas.json
+git diff --cached
+git commit -m "Update atlas data"
+git push -u origin HEAD
+```
+
+在 GitHub 选择 **Compare & pull request**，将目标分支设为本仓库的 `main`。也可在 GitHub 打开 [`data/atlas.json`](data/atlas.json)，用铅笔按钮直接编辑 UTF-8 JSON。在提交对话框选择新分支，点击 **Propose changes**，再到比较页创建 PR。
+
+按[默认 PR 模板](.github/pull_request_template.md)填写来源、改动点和验证结果。说明改动是否影响点数、分组、可比性或参考线。
 
 两条参考线使用 `reference.members` 列明的原 24 国基准样本。普通新增点一律保留这份成员列表，新增 OECD 或非 OECD 点都不会自动加入。PR 若修订基准成员的工时或收入，或有意改变基准成员，应注明属于基准修订，并列出工时和收入两条中位线的修改前后数值（包含未变化的一条）。
 
@@ -57,4 +68,4 @@ GitHub 的 **Validate data and build** 会复跑校验和构建。首次贡献�
 
 给 `SGP` 增加一个常用英文搜索别名时，可列出受影响的点 ID、别名的新值及其选用理由，并说明工时、收入、敏感性区间和参考线的数值都保持原样。现场预览时分别用新旧别名搜索，确认结果指向同一个点。
 
-改动数值时，应额外写明旧值和新值、每个受影响轴的来源和年份、关键换算以及区间变化。仓库里的[完整取证示例](docs/data-methodology.md#worked-examples)展示如何记录。
+改动数值时，应额外写明旧值和新值、每个受影响轴的来源和年份、关键换算以及区间变化。[立陶宛示例](docs/data-methodology.md#example-ltu)给出了可直接复制到配置的分组和点位对象。
