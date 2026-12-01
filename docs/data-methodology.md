@@ -126,7 +126,7 @@ OECD 工时数据集概览列出韩国与墨西哥用实际工时代替通常工
   "id": "baltic",
   "family": "geo",
   "name": {
-    "zh": "\u6ce2\u7f57\u7684\u6d77\u56fd\u5bb6",
+    "zh": "波罗的海国家",
     "en": "Baltic states"
   },
   "color": "#4F6C94"
@@ -139,7 +139,7 @@ OECD 工时数据集概览列出韩国与墨西哥用实际工时代替通常工
 {
   "id": "LTU",
   "name": {
-    "zh": "\u7acb\u9676\u5b9b",
+    "zh": "立陶宛",
     "en": "Lithuania"
   },
   "kind": "oecd",
