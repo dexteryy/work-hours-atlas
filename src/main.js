@@ -38,7 +38,7 @@
     document.querySelectorAll("[data-label]").forEach((node) => {
       const label = translate(node.dataset.label);
       node.setAttribute("aria-label", label);
-      if (node.matches("button, summary")) node.title = label;
+      if (node.matches("a, button, summary")) node.title = label;
     });
     document.querySelectorAll("[data-placeholder]").forEach((node) => {
       node.placeholder = translate(node.dataset.placeholder);
