@@ -1,6 +1,20 @@
 (() => {
   "use strict";
 
+  // This entry is kept for cached documents that load the old separate files.
+  const appOnWeb = location.protocol === "https:" || location.protocol === "http:";
+  const oldShell = document.getElementById("sample-count") && document.getElementById("group-menu");
+  const legacyCopy = window.PANORAMA_COPY;
+  const missingDependency = typeof legacyCopy?.shortTitle !== "string" ||
+    typeof legacyCopy?.legendMedianHours !== "string" || !window.PANORAMA_DATA ||
+    typeof window.createPanoramaChart !== "function";
+  if (appOnWeb && (oldShell || missingDependency)) {
+    if (location.pathname !== "/app-bundled-v1" && location.pathname !== "/app-bundled-v1.html") {
+      location.replace("/app-bundled-v1.html");
+    }
+    return;
+  }
+
   const copy = window.PANORAMA_COPY;
   const data = window.PANORAMA_DATA;
   const byId = (id) => document.getElementById(id);
