@@ -25,6 +25,9 @@
     <symbol id="icon-layer" viewBox="0 0 24 24"><path d="m12 4-8 5 8 5 8-5-8-5Zm-8 9 8 5 8-5M4 17l8 5 8-5"/></symbol>
     <symbol id="icon-legend" viewBox="0 0 24 24"><circle cx="5.5" cy="6.5" r="1.6"/><path d="M11 6.5h8.5M11 12h8.5M11 17.5h8.5m-15.5-7h3v3h-3zM5.5 15.8l1.9 3.2H3.6z"/></symbol>
     <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5m0-8v0"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></symbol>
+    <symbol id="icon-add-data" viewBox="0 0 24 24"><path d="M11 19H5V5h14v6M5 9h14M5 14h6m7 0v8m-4-4h8"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8m6 0v6H5V7h6"/></symbol>
     <symbol id="icon-language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.5" ry="8.5"/><path d="M3.5 12h17"/></symbol>
     <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M4 8h16m-4-4 4 4-4 4m4 4H4m4-4-4 4 4 4"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
@@ -91,6 +94,17 @@
       <button class="control source-button" type="button" id="sources-open" data-label="sources">
         <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><span data-t="sourcesShort"></span>
       </button>
+      <div class="project-links">
+        <a class="control project-link project-link-repo" id="github-link" data-label="githubRepository"
+          href="https://github.com/dexteryy/work-hours-atlas" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg><span>GitHub</span>
+        </a>
+        <a class="control project-link project-link-guide" id="add-data-link" data-label="addDataGuideLabel"
+          href="https://github.com/dexteryy/work-hours-atlas/blob/main/CONTRIBUTING.md" hreflang="zh" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#icon-add-data"/></svg>
+          <span class="project-label-full" data-t="addDataGuide"></span><span class="project-label-short" data-t="addDataGuideShort"></span>
+        </a>
+      </div>
     </header>
 
     <main class="workspace">
@@ -165,6 +179,10 @@
     </div>
     <div class="dialog-body">
       <p class="dialog-lead" data-t="incomeNote"></p>
+      <a class="text-button methodology-link" id="methodology-link" data-label="dataMethodologyLabel"
+        href="https://github.com/dexteryy/work-hours-atlas/blob/main/docs/data-methodology.md" hreflang="zh" target="_blank" rel="noopener noreferrer">
+        <span data-t="dataMethodology"></span><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+      </a>
       <div class="reference-note">
         <h3 data-t="reference"></h3>
         <p id="reference-note"></p>
