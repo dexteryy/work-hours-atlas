@@ -70,6 +70,7 @@
     job: "job"
   };
   const visualViewport = window.visualViewport;
+  let searchViewportWidth = window.innerWidth;
 
   const chart = window.createPanoramaChart(byId("chart"), {
     onSelect: (id) => selectPoint(id, false),
@@ -248,9 +249,10 @@
   function updateLayout() {
     const wasSheet = usesSheet();
     const editing = document.activeElement === search;
-    const deviceLandscape = window.screen.orientation?.type.startsWith("landscape");
-    const keepPortrait = wasSheet && editing && !deviceLandscape;
+    const widthChanged = Math.abs(window.innerWidth - searchViewportWidth) >= 32;
+    const keepPortrait = wasSheet && editing && !widthChanged;
     const nextSheet = compact.matches && (!shortLandscape.matches || keepPortrait);
+    if (nextSheet === wasSheet) return;
     if (nextSheet && !wasSheet && inspector.contains(document.activeElement)) state.sheetOpen = true;
     page.dataset.layout = nextSheet ? "sheet" : "side";
     renderShell();
@@ -606,10 +608,13 @@
   sheetClose.addEventListener("click", () => closeSheet(true));
   compact.addEventListener("change", updateLayout);
   shortLandscape.addEventListener("change", updateLayout);
-  window.screen.orientation?.addEventListener("change", updateLayout);
+  window.addEventListener("resize", updateLayout);
   visualViewport?.addEventListener("resize", updateVisibleViewport);
   visualViewport?.addEventListener("scroll", updateVisibleViewport);
-  search.addEventListener("focus", updateVisibleViewport);
+  search.addEventListener("focus", () => {
+    searchViewportWidth = window.innerWidth;
+    updateVisibleViewport();
+  });
   search.addEventListener("blur", updateVisibleViewport);
   search.addEventListener("input", () => {
     if (state.mode === "explore") state.showPointDetail = false;
