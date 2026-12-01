@@ -43,6 +43,10 @@
     document.querySelectorAll("[data-placeholder]").forEach((node) => {
       node.placeholder = translate(node.dataset.placeholder);
     });
+    document.querySelectorAll("[data-doc-link]").forEach((link) => {
+      link.href = link.href.replace(/(?:\.zh-CN)?\.md$/, language === "zh" ? ".zh-CN.md" : ".md");
+      link.hreflang = language === "zh" ? "zh-CN" : "en";
+    });
   }
 
   if (!data || typeof window.createPanoramaChart !== "function") {
@@ -88,6 +92,11 @@
   const popovers = [layersMenu, languageMenu];
   const groupLegend = byId("group-legend");
   const sourceDialog = byId("sources");
+  const contributionDialog = byId("add-data-dialog");
+  const contributionTarget = byId("contribution-target");
+  const contributionPrompt = byId("contribution-prompt");
+  const contributionStatus = byId("contribution-status");
+  const skillUrl = "https://raw.githubusercontent.com/dexteryy/work-hours-atlas/main/skills/add-atlas-data/SKILL.md";
   const fullView = byId("fit");
   const countryView = byId("country-view");
   const countryBounds = {
@@ -290,6 +299,9 @@
     countryView.setAttribute("aria-pressed", String(Boolean(view?.isCountryView)));
     const values = { n: total, visible: view ? view.visibleCount : total };
     byId("view-status").textContent = translate(key, values);
+    byId("view-status-compact").textContent = view && !view.isFull
+      ? format.count.format(values.visible) + "/" + format.count.format(total)
+      : format.count.format(total);
   }
 
   function renderSelection() {
@@ -750,23 +762,51 @@
     byId("notes").replaceChildren(...notes.map((note) => element("li", null, note)));
   }
 
-  function setupSourceDialog() {
-    byId("sources-open").addEventListener("click", () => sourceDialog.showModal());
+  function setupDialog(dialog, opener) {
+    opener.addEventListener("click", () => dialog.showModal());
     let backdropPressed = false;
     const onBackdrop = (event) => {
-      const rect = sourceDialog.getBoundingClientRect();
-      return event.target === sourceDialog && (
+      const rect = dialog.getBoundingClientRect();
+      return event.target === dialog && (
         event.clientX < rect.left || event.clientX > rect.right ||
         event.clientY < rect.top || event.clientY > rect.bottom
       );
     };
-    sourceDialog.addEventListener("pointerdown", (event) => {
+    dialog.addEventListener("pointerdown", (event) => {
       backdropPressed = onBackdrop(event);
     });
-    sourceDialog.addEventListener("click", (event) => {
-      if (backdropPressed && onBackdrop(event)) sourceDialog.close();
+    dialog.addEventListener("click", (event) => {
+      if (backdropPressed && onBackdrop(event)) dialog.close();
       backdropPressed = false;
     });
+    dialog.addEventListener("close", () => {
+      backdropPressed = false;
+      if (!dialog.open) opener.focus({ preventScroll: true });
+    });
+  }
+
+  function renderContributionPrompt() {
+    contributionPrompt.value = translate("contributionPrompt", {
+      skill: skillUrl,
+      target: contributionTarget.value.trim() || copy.contributionTargetDefault
+    });
+    contributionStatus.textContent = "";
+  }
+
+  async function copyContributionPrompt() {
+    const text = contributionPrompt.value;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      if (!contributionDialog.open || contributionPrompt.value !== text) return;
+      contributionPrompt.focus({ preventScroll: true });
+      contributionPrompt.select();
+      contributionStatus.textContent = copy.contributionSelected;
+      return;
+    }
+    if (contributionDialog.open && contributionPrompt.value === text) {
+      contributionStatus.textContent = copy.contributionCopied;
+    }
   }
 
   function closePopover(popover, restoreFocus) {
@@ -819,6 +859,7 @@
       format = localeFormats(language);
       byId("announcer").textContent = "";
       renderCopy();
+      renderContributionPrompt();
       renderGroupList();
       renderNotes();
       renderInspector();
@@ -838,13 +879,16 @@
 
   renderGroupList();
   renderNotes();
-  setupSourceDialog();
+  setupDialog(sourceDialog, byId("sources-open"));
+  setupDialog(contributionDialog, byId("add-data-open"));
+  renderContributionPrompt();
+  byId("add-data-open").addEventListener("click", () => { contributionStatus.textContent = ""; });
+  contributionTarget.addEventListener("input", renderContributionPrompt);
+  byId("copy-contribution-prompt").addEventListener("click", copyContributionPrompt);
   renderLanguageControl();
   locale.subscribe(changeLanguage);
   byId("zoom-out").addEventListener("click", () => chart.zoomBy(1 / 1.3));
   byId("zoom-in").addEventListener("click", () => chart.zoomBy(1.3));
-  byId("menu-zoom-out").addEventListener("click", () => chart.zoomBy(1 / 1.3));
-  byId("menu-zoom-in").addEventListener("click", () => chart.zoomBy(1.3));
   fullView.addEventListener("click", () => chart.fitAll());
   countryView.addEventListener("click", () => chart.setView(countryBounds));
   byId("labels").addEventListener("change", (event) => chart.setLabels(event.target.value));
@@ -927,7 +971,7 @@
     }
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || sourceDialog.open) return;
+    if (event.key !== "Escape" || sourceDialog.open || contributionDialog.open) return;
     const openPopover = popovers.find((popover) => popover.open);
     if (openPopover) {
       event.preventDefault();
