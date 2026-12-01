@@ -1,2 +1,6 @@
 __pycache__/
 work-hours-explorer.html
+/public/index.html
+/public/app-bundled-v1.html
+/public/en/index.html
+/public/zh/index.html

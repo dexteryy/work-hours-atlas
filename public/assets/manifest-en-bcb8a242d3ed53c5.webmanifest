@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "lang": "en",
+  "name": "Work Hours & Pay Atlas",
+  "short_name": "Hours & Pay",
+  "description": "Explore weekly hours and annual pre-tax pay in PPP dollars across countries, regions, occupations, and job levels.",
+  "theme_color": "#f5f7fa",
+  "background_color": "#f5f7fa",
+  "icons": [
+    {
+      "src": "/assets/icon-192-7b425741afcd2f34.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512-43ed337538d0641b.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/maskable-192-34aeeccfd63d409e.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/maskable-512-f9311f3fc7bec92c.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

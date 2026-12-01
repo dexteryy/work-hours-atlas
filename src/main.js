@@ -5,7 +5,6 @@
   const locale = window.PANORAMA_LOCALE;
   let language = locale.language;
   let copy = copies[language];
-  let format = localeFormats(language);
   const data = window.PANORAMA_DATA;
   const byId = (id) => document.getElementById(id);
   const page = document.querySelector(".page");
@@ -17,15 +16,15 @@
   function localeFormats(lang) {
     const tag = lang === "zh" ? "zh-CN" : "en-US";
     return {
-      hours: new Intl.NumberFormat(tag, { maximumFractionDigits: 3 }),
-      pay: new Intl.NumberFormat(tag, { maximumFractionDigits: 6 }),
+      hours: new Intl.NumberFormat(tag, { maximumFractionDigits: data.units.hours.decimalPlaces + 1 }),
+      pay: new Intl.NumberFormat(tag, { maximumFractionDigits: data.units.pay.decimalPlaces + 1 }),
       count: new Intl.NumberFormat(tag),
       plural: new Intl.PluralRules(tag)
     };
   }
 
   function translate(key, values = {}) {
-    const entry = copy[key];
+    const entry = data.explanations[key]?.[language] ?? copy[key];
     const template = typeof entry === "string" ? entry : entry[format.plural.select(values.n)] || entry.other;
     return template.replace(/\{(\w+)\}/g, (_, name) => (
       typeof values[name] === "number" ? format.count.format(values[name]) : values[name]
@@ -46,12 +45,15 @@
     });
   }
 
-  renderCopy();
-
   if (!data || typeof window.createPanoramaChart !== "function") {
-    byId("load-error").hidden = false;
+    const error = byId("load-error");
+    error.textContent = copy.loadError;
+    error.hidden = false;
     return;
   }
+
+  let format = localeFormats(language);
+  renderCopy();
 
   const pointsById = new Map(data.points.map((point) => [point.id, point]));
   const groupsById = new Map(data.groups.map((group) => [group.id, group]));
@@ -88,14 +90,9 @@
   const sourceDialog = byId("sources");
   const fullView = byId("fit");
   const countryView = byId("country-view");
-  const countryBounds = { hoursMin: 30, hoursMax: 54, payMin: 0, payMax: 120000 };
-  const kindClass = {
-    oecd: "sample",
-    country: "sample",
-    national: "national",
-    domestic: "domestic",
-    public: "public",
-    job: "job"
+  const countryBounds = {
+    hoursMin: data.views.country.hours[0], hoursMax: data.views.country.hours[1],
+    payMin: data.views.country.pay[0], payMax: data.views.country.pay[1],
   };
   const visualViewport = window.visualViewport;
   let searchViewportWidth = window.innerWidth;
@@ -105,6 +102,9 @@
 
   const chart = window.createPanoramaChart(byId("chart"), {
     locale: language,
+    views: data.views,
+    units: data.units,
+    labelPriority: data.presentation.labelPriority,
     onSelect: (id) => selectPoint(id, false),
     onViewChange(view) {
       state.view = view;
@@ -140,14 +140,14 @@
   }
 
   function marker(point) {
-    const node = element("i", "marker " + kindClass[point.kind]);
+    const node = element("i", "marker " + point.marker);
     node.style.color = groupsById.get(point.group).color;
     node.setAttribute("aria-hidden", "true");
     return node;
   }
 
   function pointCategory(point) {
-    return [groupName(groupsById.get(point.group)), copy.kind[point.kind]].join(" \u00b7 ");
+    return [groupName(groupsById.get(point.group)), data.kinds[point.kind].name[language]].join(" \u00b7 ");
   }
 
   function pointName(point) {
@@ -412,9 +412,7 @@
     }
   }
 
-  const spotlight = [
-    "USA", "DEU", "CHN", "JPN", "PUB_CN", "US_L5", "CN_P8", "IND", "GBR", "SGP"
-  ];
+  const spotlight = data.presentation.searchOrder;
   const order = new Map(spotlight.map((id, index) => [id, index]));
   const searchable = new Map(data.points.map((point) => {
     const group = groupsById.get(point.group);
@@ -428,10 +426,7 @@
       group.label,
       group.labelEn,
       ...group.aliases,
-      copies.zh.kind[point.kind],
-      copies.en.kind[point.kind],
-      copies.aliases[point.id.toLowerCase()],
-      copies.aliases[point.group]
+      ...Object.values(data.kinds[point.kind].name)
     ].filter(Boolean).join(" ");
     return [point.id, { names, content: normalizeSearch(terms) }];
   }));
@@ -557,8 +552,8 @@
       range.append(rangeRow(copy.income, point.payLow, point.payHigh, format.pay, copy.payUnit));
     }
     if (range.childElementCount) {
-      const rangeTitle = element("h4", null, copy.range);
-      detail.append(rangeTitle, range, element("p", "range-hint", copy.pointRangeHint));
+      const rangeTitle = element("h4", null, translate("range"));
+      detail.append(rangeTitle, range, element("p", "range-hint", translate("pointRangeHint")));
     }
 
     const controls = element("div", "feature-actions");
@@ -684,9 +679,10 @@
     const shapes = element("section", "legend-family");
     shapes.append(element("h3", null, copy.pointKinds));
     const list = element("ul", "legend-symbols");
-    for (const [kind, label] of Object.entries(copy.legendKinds)) {
+    for (const kind of Object.values(data.kinds)) {
+      if (!kind.legend) continue;
       const item = element("li");
-      item.append(element("i", "marker " + kindClass[kind]), element("span", null, label));
+      item.append(element("i", "marker " + kind.marker), element("span", null, kind.legend[language]));
       list.append(item);
     }
     shapes.append(list);
@@ -698,14 +694,14 @@
     const references = [
       ["reference-line", translate("legendMedianHours", { value: format.hours.format(data.medians.hours) })],
       ["reference-line", translate("legendMedianPay", { value: format.pay.format(data.medians.pay) })],
-      ["range-line", copy.range]
+      ["range-line", translate("range")]
     ];
     for (const [markerClass, text] of references) {
       const line = element("li");
       line.append(element("i", markerClass), element("span", null, text));
       lines.append(line);
     }
-    reference.append(lines, element("p", "legend-note", copy.legendReferences));
+    reference.append(lines, element("p", "legend-note", translate("legendReferences", { n: data.reference.members.length })));
     groupLegend.append(reference);
 
     const families = [
@@ -746,6 +742,7 @@
 
   function renderNotes() {
     byId("reference-note").textContent = translate("referenceNote", {
+      n: data.reference.members.length,
       hours: format.hours.format(data.medians.hours),
       pay: format.pay.format(data.medians.pay)
     });

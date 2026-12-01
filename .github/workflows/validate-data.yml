@@ -1,0 +1,27 @@
+name: Validate atlas data
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate data and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the pull request merge ref
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate the dataset
+        run: python3 build.py --check-data
+      - name: Build the static site and offline document
+        run: |
+          python3 build.py --site
+          python3 build.py
+      - name: Check the built data and views
+        run: python3 -m unittest discover -s tests
