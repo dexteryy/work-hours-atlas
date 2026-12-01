@@ -1,0 +1,1863 @@
+{
+  "schemaVersion": 1,
+  "units": {
+    "hours": {
+      "id": "hours_per_week",
+      "decimalPlaces": 3
+    },
+    "pay": {
+      "id": "annual_pretax_ppp_usd",
+      "decimalPlaces": 6
+    }
+  },
+  "reference": {
+    "members": [
+      "LUX",
+      "CHE",
+      "NLD",
+      "BEL",
+      "AUT",
+      "DNK",
+      "DEU",
+      "NOR",
+      "AUS",
+      "IRL",
+      "GBR",
+      "FIN",
+      "FRA",
+      "SWE",
+      "ESP",
+      "KOR",
+      "ISR",
+      "ITA",
+      "JPN",
+      "POL",
+      "PRT",
+      "CZE",
+      "GRC",
+      "MEX"
+    ]
+  },
+  "views": {
+    "overview": {
+      "hours": [
+        30,
+        80
+      ],
+      "pay": [
+        0,
+        600000
+      ]
+    },
+    "country": {
+      "hours": [
+        30,
+        54
+      ],
+      "pay": [
+        0,
+        120000
+      ]
+    }
+  },
+  "presentation": {
+    "searchOrder": [
+      "USA",
+      "DEU",
+      "CHN",
+      "JPN",
+      "PUB_CN",
+      "US_L5",
+      "CN_P8",
+      "IND",
+      "GBR",
+      "SGP"
+    ],
+    "labelPriority": [
+      "NLD",
+      "DEU",
+      "JPN",
+      "KOR",
+      "SGP",
+      "CHN_BSS",
+      "PUB_CN",
+      "CAN"
+    ]
+  },
+  "kinds": {
+    "oecd": {
+      "name": {
+        "zh": "国家观测",
+        "en": "Country observation"
+      },
+      "marker": "sample",
+      "legend": {
+        "zh": "国家统计",
+        "en": "Country data"
+      }
+    },
+    "country": {
+      "name": {
+        "zh": "国家或地区数据",
+        "en": "Country or regional data"
+      },
+      "marker": "sample"
+    },
+    "national": {
+      "name": {
+        "zh": "全国估计",
+        "en": "National estimate"
+      },
+      "marker": "national",
+      "legend": {
+        "zh": "国家整体",
+        "en": "National estimate"
+      }
+    },
+    "domestic": {
+      "name": {
+        "zh": "地区估计",
+        "en": "Regional estimate"
+      },
+      "marker": "domestic",
+      "legend": {
+        "zh": "地区估计",
+        "en": "Regional estimate"
+      }
+    },
+    "public": {
+      "name": {
+        "zh": "公共部门代理",
+        "en": "Public-sector proxy"
+      },
+      "marker": "public",
+      "legend": {
+        "zh": "公共岗位",
+        "en": "Public-sector job"
+      }
+    },
+    "job": {
+      "name": {
+        "zh": "职业或职级",
+        "en": "Occupation or job level"
+      },
+      "marker": "job",
+      "legend": {
+        "zh": "职业职级",
+        "en": "Occupation or level"
+      }
+    }
+  },
+  "sources": {
+    "oecd-hours": {
+      "name": {
+        "zh": "OECD 主业通常工时",
+        "en": "OECD data on usual hours at the main job"
+      },
+      "url": "https://data-explorer.oecd.org/",
+      "locator": "OECD.ELS.SAE:DSD_HW@DF_AVG_USL_WK_WKD(1.0), HW/H_WK_PS/EMP/W/USUAL/MAIN/MEAN"
+    },
+    "oecd-wages": {
+      "name": {
+        "zh": "OECD 平均年工资",
+        "en": "OECD average annual wages"
+      },
+      "url": "https://www.oecd.org/en/data/indicators/average-annual-wages.html",
+      "locator": "WG/USD_PPP/A/Q/MEAN"
+    },
+    "us-cps": {
+      "name": {
+        "zh": "美国当前人口调查",
+        "en": "U.S. Current Population Survey"
+      },
+      "url": "https://www.census.gov/data/datasets/2025/demo/cps/cps-basic-2025.html",
+      "locator": "2025 Basic Monthly CPS, 11 available months"
+    },
+    "statcan-hours": {
+      "name": {
+        "zh": "加拿大统计局 14-10-0031-01",
+        "en": "Statistics Canada table 14-10-0031-01"
+      },
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410003101"
+    },
+    "singapore-mom": {
+      "name": {
+        "zh": "新加坡人力部劳动力调查",
+        "en": "Singapore Ministry of Manpower labour force survey"
+      },
+      "url": "https://stats.mom.gov.sg/publications/report-labour-force-in-singapore-2025/",
+      "locator": "Labour Force in Singapore 2025, section 4, Chart 47 and table F"
+    },
+    "china-nbs": {
+      "name": {
+        "zh": "中国国家统计局",
+        "en": "National Bureau of Statistics of China"
+      },
+      "url": "https://www.stats.gov.cn/"
+    },
+    "india-plfs": {
+      "name": {
+        "zh": "印度定期劳动力调查",
+        "en": "India Periodic Labour Force Survey"
+      },
+      "url": "https://www.mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf",
+      "locator": "2025 annual report (29 May 2026 revision), statement 11 and tables 38, 41, 42, 52"
+    },
+    "wdi-private-ppp": {
+      "name": {
+        "zh": "世界银行 WDI 私人消费购买力平价",
+        "en": "World Bank WDI private-consumption PPP"
+      },
+      "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP",
+      "locator": "PA.NUS.PRVT.PP"
+    },
+    "us-bls-wages": {
+      "name": {
+        "zh": "美国劳工统计局职业工资统计",
+        "en": "U.S. Bureau of Labor Statistics occupational wages"
+      },
+      "url": "https://www.bls.gov/oes/"
+    },
+    "levels-fyi": {
+      "name": {
+        "zh": "Levels.fyi 薪酬数据",
+        "en": "Levels.fyi compensation data"
+      },
+      "url": "https://www.levels.fyi/"
+    },
+    "legacy-atlas": {
+      "name": {
+        "zh": "原图研究及口径留档",
+        "en": "Prior analysis and methodology retained with the original atlas"
+      }
+    },
+    "us-bea-sainc4": {
+      "name": {
+        "zh": "美国经济分析局各州个人收入 SAINC4",
+        "en": "U.S. Bureau of Economic Analysis state personal income, SAINC4"
+      },
+      "url": "https://apps.bea.gov/regional/zip/SAINC.zip",
+      "locator": "SAINC4, 2025. Wage bill line 50, wage and salary jobs line 7020"
+    },
+    "ilo-usual-hours": {
+      "name": {
+        "zh": "ILOSTAT 就业者通常工时",
+        "en": "ILOSTAT usual hours of employed people"
+      },
+      "url": "https://rplumber.ilo.org/data/indicator/?id=HOW_UEMP_SEX_NB_A&lang=en&type=label"
+    },
+    "ilo-actual-hours": {
+      "name": {
+        "zh": "ILOSTAT 就业者实际工时",
+        "en": "ILOSTAT actual hours of employed people"
+      },
+      "url": "https://rplumber.ilo.org/data/indicator/?id=HOW_TEMP_SEX_NB_A&lang=en&type=label"
+    },
+    "ilo-modeled-hours": {
+      "name": {
+        "zh": "ILOSTAT 模型估计实际工时",
+        "en": "ILOSTAT modeled actual hours"
+      },
+      "url": "https://rplumber.ilo.org/data/indicator/?id=HOW_2EMP_SEX_NB_A"
+    },
+    "ilo-employee-count": {
+      "name": {
+        "zh": "ILOSTAT 雇员人数",
+        "en": "ILOSTAT employee counts"
+      },
+      "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_STE_NB_A"
+    },
+    "china-nbs-wage-income": {
+      "name": {
+        "zh": "2025 年中国住户调查工资性收入",
+        "en": "China National Bureau of Statistics 2025 household wage income"
+      },
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202601/t20260119_1962321.html"
+    },
+    "china-nbs-population": {
+      "name": {
+        "zh": "中国 2025 年人口与就业公布",
+        "en": "China 2025 population and employment release"
+      },
+      "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html",
+      "locator": "2025 national statistical bulletin"
+    },
+    "china-housing-fund": {
+      "name": {
+        "zh": "全国住房公积金 2024 年年度报告",
+        "en": "China national housing provident fund annual report for 2024"
+      },
+      "url": "https://www.gov.cn/zhengce/zhengceku/202506/P020250601601759182303.pdf"
+    },
+    "singapore-income": {
+      "name": {
+        "zh": "新加坡全职就业居民月收入",
+        "en": "Monthly income of full-time employed Singapore residents"
+      },
+      "url": "https://data.gov.sg/datasets/d_5d2a513a20f58239f8c449ea6c9b6ecd/view",
+      "locator": "2025, Overall Economy"
+    },
+    "ama-resident-hours": {
+      "name": {
+        "zh": "美国医学会住院医工时报告",
+        "en": "American Medical Association report on residency hours"
+      },
+      "url": "https://www.ama-assn.org/medical-residents/residency-life/general-surgery-residents-work-average-75-hours-week"
+    },
+    "aamc-stipends": {
+      "name": {
+        "zh": "美国医学院协会住院医津贴调查",
+        "en": "AAMC survey of resident and fellow stipends"
+      },
+      "url": "https://www.aamc.org/data-reports/students-residents/report/aamc-survey-resident/fellow-stipends-and-benefits"
+    },
+    "ny-securities-pay": {
+      "name": {
+        "zh": "纽约州审计长证券业薪酬公告",
+        "en": "New York State Comptroller release on securities industry pay"
+      },
+      "url": "https://www.osc.ny.gov/press/releases/2026/10/wall-street-first-half-profits-soar-nearly-46-billion",
+      "locator": "Reported wage input of USD 561,770 including bonuses."
+    },
+    "ib-hours-survey": {
+      "name": {
+        "zh": "Odyssey Search Partners 投行工时调查",
+        "en": "Odyssey Search Partners investment banking hours survey"
+      },
+      "url": "https://www.odysseysearchpartners.com/news/centerview-sleep-lawsuit-settles-but-wall-street-hours-stay-in-the-spotlight/",
+      "locator": "2025 first- and second-year analyst sample"
+    },
+    "china-nbs-population-2024": {
+      "name": {
+        "zh": "中国 2024 年国民经济和社会发展统计公报",
+        "en": "China 2024 national statistical bulletin"
+      },
+      "url": "https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html"
+    }
+  },
+  "parameters": {
+    "actual-to-usual-hours": {
+      "value": 1.0293333568423497,
+      "unit": "ratio",
+      "note": {
+        "zh": "2023 至 2025 年同国、同源、主业工时匹配后 90 国的通常工时与实际工时比值中位数。范围为供体分布第 10 和第 90 百分位。",
+        "en": "Median of 90 matched main-job usual-to-actual hours ratios, using the latest valid observation from 2023 to 2025 and matching country and source. The bounds are the donor distribution's 10th and 90th percentiles."
+      },
+      "sourceIds": [
+        "ilo-usual-hours",
+        "ilo-actual-hours",
+        "legacy-atlas"
+      ],
+      "status": "legacy",
+      "range": [
+        0.9986005407070998,
+        1.0779067414978878
+      ]
+    },
+    "china-fte-adjustment": {
+      "value": 1.06,
+      "unit": "ratio",
+      "note": {
+        "zh": "中国国家和地区工资模型共用的全职等价情景假设。",
+        "en": "Full-time-equivalent scenario assumption shared by the China national and regional wage models."
+      },
+      "sourceIds": [
+        "legacy-atlas"
+      ],
+      "range": [
+        1.03,
+        1.1
+      ],
+      "status": "legacy"
+    },
+    "china-private-ppp-2025": {
+      "value": 3.46,
+      "unit": "CNY per international dollar",
+      "note": {
+        "zh": "2025 年中国全国私人消费购买力平价。地区使用相同全国系数。",
+        "en": "China's 2025 national private-consumption PPP. The same national factor is used for regions."
+      },
+      "sourceIds": [
+        "wdi-private-ppp"
+      ],
+      "year": 2025
+    },
+    "india-private-ppp-2025": {
+      "value": 19.84,
+      "unit": "INR per international dollar",
+      "note": {
+        "zh": "2025 年印度全国私人消费购买力平价。",
+        "en": "India's 2025 national private-consumption PPP."
+      },
+      "sourceIds": [
+        "wdi-private-ppp"
+      ],
+      "year": 2025
+    },
+    "singapore-ft-hours": {
+      "value": 43.8,
+      "unit": "hours per week",
+      "note": {
+        "zh": "2025 年全职就业居民主业通常周工时。",
+        "en": "Usual weekly hours at the main job among employed full-time residents in 2025."
+      },
+      "sourceIds": [
+        "singapore-mom"
+      ],
+      "year": 2025
+    },
+    "singapore-monthly-income-input": {
+      "value": 7198,
+      "unit": "SGD per month",
+      "note": {
+        "zh": "2025 年整体经济全职就业居民的月收入输入。",
+        "en": "2025 monthly income input for full-time employed residents across the economy."
+      },
+      "sourceIds": [
+        "singapore-income"
+      ],
+      "status": "documented",
+      "year": 2025
+    },
+    "singapore-private-ppp": {
+      "value": 1.02,
+      "unit": "SGD per international dollar",
+      "note": {
+        "zh": "2025 年 WDI 新加坡私人消费购买力平价的原研究舍入值。",
+        "en": "The prior analysis' rounded input for Singapore's 2025 WDI private-consumption PPP."
+      },
+      "sourceIds": [
+        "wdi-private-ppp"
+      ],
+      "status": "documented",
+      "year": 2025
+    },
+    "us-regional-wage-calibration": {
+      "value": 1.0181867544316996,
+      "unit": "ratio",
+      "note": {
+        "zh": "用 OECD 全国点对 BEA 工资与 CPS 工时模型做全国校准。",
+        "en": "National calibration to the OECD U.S. wage for the model using BEA pay and CPS hours."
+      },
+      "sourceIds": [
+        "us-bea-sainc4",
+        "us-cps",
+        "oecd-wages"
+      ],
+      "year": 2025
+    },
+    "us-regional-ft-threshold": {
+      "value": 30,
+      "unit": "hours per week",
+      "note": {
+        "zh": "CPS 全职等价代理的通常周工时阈值。",
+        "en": "Usual weekly hours threshold for the CPS full-time-equivalent proxy."
+      },
+      "sourceIds": [
+        "us-cps",
+        "legacy-atlas"
+      ],
+      "year": 2025
+    },
+    "us-regional-pay-sensitivity": {
+      "value": 0.05,
+      "unit": "proportion",
+      "note": {
+        "zh": "美国地区工资模型对中心估计加减 5% 的情景幅度。",
+        "en": "Scenario allowance of 5% on either side of the U.S. regional wage estimate."
+      },
+      "sourceIds": [
+        "legacy-atlas"
+      ],
+      "status": "legacy"
+    },
+    "china-provident-fund-growth": {
+      "value": 0.03,
+      "unit": "proportion",
+      "note": {
+        "zh": "用 2024 年全国公积金总额估计 2025 年时采用的增长假设。",
+        "en": "Growth assumption for updating the 2024 national housing fund total to 2025."
+      },
+      "sourceIds": [
+        "china-housing-fund",
+        "legacy-atlas"
+      ],
+      "status": "legacy"
+    },
+    "china-employer-fund-share": {
+      "value": 0.5,
+      "unit": "proportion",
+      "note": {
+        "zh": "从工资总额代理扣除公积金雇主部分时使用的情景份额。",
+        "en": "Scenario share used to subtract employer housing fund contributions from the wage-bill proxy."
+      },
+      "sourceIds": [
+        "china-housing-fund",
+        "legacy-atlas"
+      ],
+      "status": "legacy"
+    },
+    "china-national-actual-hours": {
+      "value": 44.56,
+      "unit": "hours per week",
+      "note": {
+        "zh": "2025 年 ILO 中国全体就业者模型实际周工时。",
+        "en": "Modeled actual weekly hours for all employed people in China, ILO 2025."
+      },
+      "sourceIds": [
+        "ilo-modeled-hours"
+      ],
+      "year": 2025
+    },
+    "india-national-actual-hours": {
+      "value": 42.2,
+      "unit": "hours per week",
+      "note": {
+        "zh": "PLFS 2025 全就业实际周工时。",
+        "en": "PLFS actual weekly hours for all employed people in 2025."
+      },
+      "sourceIds": [
+        "india-plfs"
+      ],
+      "year": 2025
+    },
+    "india-regular-ft-uplift": {
+      "value": 1.02,
+      "unit": "ratio",
+      "note": {
+        "zh": "印度工资模型中由正规雇员实际工时估计全职工时的情景系数。",
+        "en": "Scenario factor for estimating full-time hours from regular employees' actual hours in the India wage model."
+      },
+      "sourceIds": [
+        "india-plfs",
+        "legacy-atlas"
+      ],
+      "range": [
+        1,
+        1.05
+      ],
+      "status": "legacy"
+    }
+  },
+  "profiles": {
+    "oecd-observation": {
+      "status": "documented",
+      "hours": {
+        "year": 2025,
+        "sourceIds": [
+          "oecd-hours"
+        ],
+        "method": {
+          "zh": "OECD 就业人口主业通常周工时均值，合计性别、年龄、就业身份及全兼职。",
+          "en": "OECD mean usual weekly hours on the main job among employed people, across sex, age, employment status, and work arrangements."
+        }
+      },
+      "pay": {
+        "year": 2025,
+        "sourceIds": [
+          "oecd-wages"
+        ],
+        "method": {
+          "zh": "OECD 税前全职等价雇员平均年工资，使用源数据的 PPP 美元值。",
+          "en": "OECD average annual pre-tax wages for full-time-equivalent employees, using the source's PPP-dollar series."
+        },
+        "basisYear": 2025
+      },
+      "ppp": {
+        "year": null,
+        "sourceIds": [
+          "oecd-wages"
+        ],
+        "method": {
+          "zh": "采用 OECD 平均年工资序列已完成的购买力平价换算，保留源数据的 PPP 美元口径。",
+          "en": "Uses the PPP conversion already applied in the OECD average annual wage series."
+        }
+      }
+    },
+    "oecd-hours-exception": {
+      "status": "documented",
+      "hours": {
+        "year": 2025,
+        "sourceIds": [
+          "oecd-hours"
+        ],
+        "method": {
+          "zh": "现有 OECD 工时观测。原研究将该点列为工时口径例外。",
+          "en": "This is the retained OECD hours observation. The prior analysis flagged it as an exception to its hours definition."
+        }
+      },
+      "pay": {
+        "year": 2025,
+        "sourceIds": [
+          "oecd-wages"
+        ],
+        "method": {
+          "zh": "OECD 税前全职等价雇员平均年工资，使用源数据的 PPP 美元值。",
+          "en": "OECD average annual pre-tax wages for full-time-equivalent employees, using the source's PPP-dollar series."
+        },
+        "basisYear": 2025
+      },
+      "ppp": {
+        "year": null,
+        "sourceIds": [
+          "oecd-wages"
+        ],
+        "method": {
+          "zh": "采用 OECD 平均年工资序列已完成的购买力平价换算，保留源数据的 PPP 美元口径。",
+          "en": "Uses the PPP conversion already applied in the OECD average annual wage series."
+        }
+      }
+    },
+    "canada-national": {
+      "status": "documented",
+      "hours": {
+        "year": 2025,
+        "sourceIds": [
+          "statcan-hours"
+        ],
+        "method": {
+          "zh": "加拿大统计局主业通常平均周工时。",
+          "en": "Statistics Canada mean usual weekly hours at the main job."
+        }
+      },
+      "pay": {
+        "year": 2025,
+        "sourceIds": [
+          "oecd-wages"
+        ],
+        "method": {
+          "zh": "OECD 税前全职等价雇员平均年工资，使用源数据的 PPP 美元值。",
+          "en": "OECD average annual pre-tax wages for full-time-equivalent employees, using the source's PPP-dollar series."
+        },
+        "basisYear": 2025
+      },
+      "ppp": {
+        "year": null,
+        "sourceIds": [
+          "oecd-wages"
+        ],
+        "method": {
+          "zh": "采用 OECD 平均年工资序列已完成的购买力平价换算，保留源数据的 PPP 美元口径。",
+          "en": "Uses the PPP conversion already applied in the OECD average annual wage series."
+        }
+      }
+    },
+    "us-national": {
+      "status": "documented",
+      "hours": {
+        "year": 2025,
+        "sourceIds": [
+          "us-cps"
+        ],
+        "method": {
+          "zh": "2025 年 CPS 11 个月，16 岁及以上就业平民，含自雇和兼职，计算主业通常周工时。对通常工时不固定者按地区、劳动身份及全兼职组内插补。",
+          "en": "Usual weekly hours at the main job from 11 months of 2025 CPS for employed civilians aged 16 and over, including self-employed and part-time workers. Variable usual hours are imputed within region, worker status, and full- or part-time groups."
+        }
+      },
+      "pay": {
+        "year": 2025,
+        "sourceIds": [
+          "oecd-wages"
+        ],
+        "method": {
+          "zh": "OECD 税前全职等价雇员平均年工资，使用源数据的 PPP 美元值。",
+          "en": "OECD average annual pre-tax wages for full-time-equivalent employees, using the source's PPP-dollar series."
+        },
+        "basisYear": 2025
+      },
+      "ppp": {
+        "year": null,
+        "sourceIds": [
+          "oecd-wages"
+        ],
+        "method": {
+          "zh": "采用 OECD 平均年工资序列已完成的购买力平价换算，保留源数据的 PPP 美元口径。",
+          "en": "Uses the PPP conversion already applied in the OECD average annual wage series."
+        }
+      },
+      "range": {
+        "type": "modelSensitivity",
+        "note": {
+          "zh": "原研究对通常工时代理的敏感性情景。",
+          "en": "Sensitivity scenario for the usual-hours proxy in the prior analysis."
+        }
+      }
+    },
+    "us-regional": {
+      "status": "documented",
+      "hours": {
+        "year": 2025,
+        "sourceIds": [
+          "us-cps"
+        ],
+        "method": {
+          "zh": "2025 年 CPS 11 个月，16 岁及以上就业平民，含自雇和兼职，计算主业通常周工时。对通常工时不固定者按地区、劳动身份及全兼职组内插补。",
+          "en": "Usual weekly hours at the main job from 11 months of 2025 CPS for employed civilians aged 16 and over, including self-employed and part-time workers. Variable usual hours are imputed within region, worker status, and full- or part-time groups."
+        },
+        "proxy": {
+          "zh": "按地区分组，BEA 工作地岗位与 CPS 居住地就业人口的覆盖范围依然有别。",
+          "en": "Uses regional groups. BEA counts workplace jobs and CPS counts civilian residents with jobs."
+        }
+      },
+      "pay": {
+        "year": 2025,
+        "sourceIds": [
+          "us-bea-sainc4",
+          "us-cps",
+          "oecd-wages"
+        ],
+        "method": {
+          "zh": "BEA SAINC4 工资总额及雇员岗位与 CPS 全职等价工时代理合成并对 OECD 全国值校准。不使用地区物价平价。",
+          "en": "Combines BEA SAINC4 payroll and wage-and-salary jobs with a CPS full-time-equivalent proxy, then calibrates to the national OECD wage. The model makes no regional price adjustment."
+        },
+        "parameterIds": [
+          "us-regional-ft-threshold",
+          "us-regional-wage-calibration",
+          "us-regional-pay-sensitivity"
+        ],
+        "modelYear": 2025
+      },
+      "ppp": {
+        "year": 2025,
+        "sourceIds": [
+          "wdi-private-ppp"
+        ],
+        "method": {
+          "zh": "按美国全国购买力为基准，未做地区生活成本调整。",
+          "en": "Uses national U.S. purchasing power as the reference, without adjusting for regional living costs."
+        }
+      },
+      "range": {
+        "type": "modelSensitivity",
+        "note": {
+          "zh": "地区工资原模型使用中心估计加减 5% 的情景，工时为原研究分析范围。",
+          "en": "The regional wage model uses scenarios 5% above and below its estimate. Hours use the prior analysis' scenario bounds."
+        }
+      }
+    },
+    "china-national": {
+      "status": "documented",
+      "hours": {
+        "year": 2025,
+        "sourceIds": [
+          "ilo-modeled-hours",
+          "ilo-usual-hours",
+          "ilo-actual-hours"
+        ],
+        "method": {
+          "zh": "ILO 全就业模型实际周工时乘以 90 国匹配通常工时与实际工时的中位数比值。",
+          "en": "Applies the empirical usual-to-actual median ratio from 90 countries to the ILO's modeled actual hours for all employed people."
+        },
+        "parameterIds": [
+          "china-national-actual-hours",
+          "actual-to-usual-hours"
+        ],
+        "modelYear": 2025
+      },
+      "pay": {
+        "year": 2025,
+        "sourceIds": [
+          "china-nbs-wage-income",
+          "china-nbs-population",
+          "china-nbs-population-2024",
+          "china-housing-fund",
+          "ilo-employee-count"
+        ],
+        "method": {
+          "zh": "住户调查人均工资性收入乘以年均人口，扣除推算的雇主公积金，再除以 ILO 雇员人数，应用全职等价假设和全国私人消费 PPP。",
+          "en": "Multiplies household wage income per resident by average population, subtracts estimated employer housing fund contributions, divides by ILO employee counts, and applies the full-time-equivalence assumption and national private-consumption PPP."
+        },
+        "parameterIds": [
+          "china-fte-adjustment",
+          "china-provident-fund-growth",
+          "china-employer-fund-share"
+        ],
+        "modelYear": 2025
+      },
+      "ppp": {
+        "year": 2025,
+        "sourceIds": [
+          "wdi-private-ppp"
+        ],
+        "method": {
+          "zh": "采用 中国 全国私人消费购买力平价，同一全国参数用于地区估算。",
+          "en": "Uses China's national PPP for private consumption. The same national factor applies to regional estimates."
+        },
+        "parameterIds": [
+          "china-private-ppp-2025"
+        ]
+      },
+      "range": {
+        "type": "modelSensitivity",
+        "note": {
+          "zh": "原研究改变模型假设后得到的估计范围。缺少公开的分项计算记录时沿用原范围。",
+          "en": "Sensitivity range from the prior analysis under alternative assumptions. The original bounds are retained where the item-level calculation is unavailable."
+        }
+      }
+    },
+    "china-regional": {
+      "status": "legacy",
+      "hours": {
+        "year": null,
+        "sourceIds": [
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "原研究用城市或城乡构成的实际周工时代理并乘以经验通常工时倍率。城市证据与覆盖差异见口径文档。",
+          "en": "Uses modeled actual weekly hours from city or urban-rural population composition, adjusted by the usual-hours bridge. See the methodology notes for differences in coverage and evidence."
+        },
+        "modelYear": 2025,
+        "parameterIds": [
+          "actual-to-usual-hours"
+        ]
+      },
+      "pay": {
+        "year": null,
+        "sourceIds": [
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "原研究根据地方工资性收入、人口与就业构成重建雇员工资，应用共同全职等价系数。县城镇区为代表情景，农村为低可信的综合残差。",
+          "en": "Reconstructs employee wages from local wage income, population and employment composition with the shared full-time-equivalence factor. The urban county-seat point is illustrative and the rural point is a low-confidence synthetic residual."
+        },
+        "modelYear": 2025,
+        "parameterIds": [
+          "china-fte-adjustment",
+          "china-employer-fund-share"
+        ]
+      },
+      "ppp": {
+        "year": 2025,
+        "sourceIds": [
+          "wdi-private-ppp"
+        ],
+        "method": {
+          "zh": "采用 中国 全国私人消费购买力平价，同一全国参数用于地区估算。",
+          "en": "Uses China's national PPP for private consumption. The same national factor applies to regional estimates."
+        },
+        "parameterIds": [
+          "china-private-ppp-2025"
+        ]
+      },
+      "range": {
+        "type": "modelSensitivity",
+        "note": {
+          "zh": "原研究改变模型假设后得到的估计范围。缺少公开的分项计算记录时沿用原范围。",
+          "en": "Sensitivity range from the prior analysis under alternative assumptions. The original bounds are retained where the item-level calculation is unavailable."
+        }
+      }
+    },
+    "india-national": {
+      "status": "documented",
+      "hours": {
+        "year": 2025,
+        "sourceIds": [
+          "india-plfs",
+          "ilo-usual-hours",
+          "ilo-actual-hours"
+        ],
+        "method": {
+          "zh": "PLFS 全就业实际周工时乘以经验通常工时倍率，含自雇、正规工及临时工。",
+          "en": "Applies the empirical usual-hours bridge to PLFS actual weekly hours for all employed people, including self-employed, regular and casual workers."
+        },
+        "parameterIds": [
+          "india-national-actual-hours",
+          "actual-to-usual-hours"
+        ],
+        "modelYear": 2025
+      },
+      "pay": {
+        "year": 2025,
+        "sourceIds": [
+          "india-plfs"
+        ],
+        "method": {
+          "zh": "将正规月工资及含公共工程的临时日薪年化，以雇员人数加权。使用正规工实际工时及全职假设调整为 FTE，再除以私人消费 PPP。",
+          "en": "Annualizes regular monthly wages and casual daily wages including public works, then weights them by employee counts. Converts to full-time equivalents using regular hours and the full-time scenario, then applies private-consumption PPP."
+        },
+        "parameterIds": [
+          "india-regular-ft-uplift"
+        ],
+        "modelYear": 2025
+      },
+      "ppp": {
+        "year": 2025,
+        "sourceIds": [
+          "wdi-private-ppp"
+        ],
+        "method": {
+          "zh": "采用 印度 全国私人消费购买力平价，同一全国参数用于地区估算。",
+          "en": "Uses India's national PPP for private consumption. The same national factor applies to regional estimates."
+        },
+        "parameterIds": [
+          "india-private-ppp-2025"
+        ]
+      },
+      "range": {
+        "type": "modelSensitivity",
+        "note": {
+          "zh": "原研究改变模型假设后得到的估计范围。缺少公开的分项计算记录时沿用原范围。",
+          "en": "Sensitivity range from the prior analysis under alternative assumptions. The original bounds are retained where the item-level calculation is unavailable."
+        }
+      }
+    },
+    "india-metro": {
+      "status": "legacy",
+      "hours": {
+        "year": 2025,
+        "sourceIds": [
+          "india-plfs",
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "原研究的印度四城工时情景。",
+          "en": "Hours scenario for four Indian metro areas in the prior analysis."
+        },
+        "modelYear": 2025,
+        "parameterIds": [
+          "actual-to-usual-hours"
+        ],
+        "proxy": {
+          "zh": "四城全就业相对权重采用 2011 年人口与 PLFS 2025 就业比例合成。",
+          "en": "Uses 2011 city population and 2025 PLFS employment rates as relative weights for four urban labor markets."
+        }
+      },
+      "pay": {
+        "year": 2025,
+        "sourceIds": [
+          "india-plfs",
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "四城雇员工资情景包含各行业，以正规和临时雇员加权及转换为全职等价。",
+          "en": "The pay scenario for the four cities covers all industries. It weights regular and casual employees and applies a full-time-equivalence adjustment."
+        },
+        "modelYear": 2025,
+        "parameterIds": [
+          "india-regular-ft-uplift"
+        ]
+      },
+      "ppp": {
+        "year": 2025,
+        "sourceIds": [
+          "wdi-private-ppp"
+        ],
+        "method": {
+          "zh": "采用 印度 全国私人消费购买力平价，同一全国参数用于地区估算。",
+          "en": "Uses India's national PPP for private consumption. The same national factor applies to regional estimates."
+        },
+        "parameterIds": [
+          "india-private-ppp-2025"
+        ]
+      },
+      "range": {
+        "type": "modelSensitivity",
+        "note": {
+          "zh": "原研究改变模型假设后得到的估计范围。缺少公开的分项计算记录时沿用原范围。",
+          "en": "Sensitivity range from the prior analysis under alternative assumptions. The original bounds are retained where the item-level calculation is unavailable."
+        }
+      }
+    },
+    "singapore-resident": {
+      "status": "documented",
+      "hours": {
+        "year": 2025,
+        "sourceIds": [
+          "singapore-mom"
+        ],
+        "method": {
+          "zh": "新加坡就业居民主业通常周工时。",
+          "en": "Usual weekly hours at the main job for employed Singapore residents."
+        }
+      },
+      "pay": {
+        "year": 2025,
+        "sourceIds": [
+          "singapore-income",
+          "singapore-mom"
+        ],
+        "method": {
+          "zh": "原研究用全职就业居民月收入输入年化，并乘以全职与全部就业居民通常周工时之比。",
+          "en": "The prior analysis annualizes its monthly income input for full-time employed residents and multiplies by the ratio of full-time to all employed residents' usual hours."
+        },
+        "parameterIds": [
+          "singapore-monthly-income-input",
+          "singapore-ft-hours"
+        ],
+        "modelYear": 2025
+      },
+      "ppp": {
+        "year": 2025,
+        "sourceIds": [
+          "wdi-private-ppp"
+        ],
+        "method": {
+          "zh": "采用原研究舍入后的 2025 年新加坡私人消费购买力平价。",
+          "en": "Uses the prior analysis' rounded 2025 private-consumption PPP for Singapore."
+        },
+        "parameterIds": [
+          "singapore-private-ppp"
+        ]
+      },
+      "range": {
+        "type": "modelSensitivity",
+        "note": {
+          "zh": "原研究改变模型假设后得到的估计范围。缺少公开的分项计算记录时沿用原范围。",
+          "en": "Sensitivity range from the prior analysis under alternative assumptions. The original bounds are retained where the item-level calculation is unavailable."
+        }
+      }
+    },
+    "us-tech": {
+      "status": "legacy",
+      "hours": {
+        "year": null,
+        "sourceIds": [
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "美国科技职级共用原研究工时代理。",
+          "en": "U.S. tech levels share the prior analysis' hours proxy."
+        },
+        "proxy": {
+          "zh": "同一国家的科技职级共用。",
+          "en": "Shared by tech levels within the same country."
+        }
+      },
+      "pay": {
+        "year": null,
+        "sourceIds": [
+          "levels-fyi"
+        ],
+        "method": {
+          "zh": "Levels.fyi 跨公司总包中位数。L3 至 L7 为近似映射，具体快照待核。",
+          "en": "Levels.fyi cross-company median total compensation, with approximate mappings to L3 through L7. The exact snapshot is unverified."
+        }
+      },
+      "ppp": {
+        "year": null,
+        "sourceIds": [
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "保留原研究以美国为购买力基准的 PPP 美元值。",
+          "en": "Preserves the prior analysis values in PPP dollars with U.S. purchasing power as the reference."
+        }
+      },
+      "range": {
+        "type": "modelSensitivity",
+        "note": {
+          "zh": "原研究对通常工时代理的敏感性情景。",
+          "en": "Sensitivity scenario for the usual-hours proxy in the prior analysis."
+        }
+      }
+    },
+    "china-tech": {
+      "status": "legacy",
+      "hours": {
+        "year": null,
+        "sourceIds": [
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "中国科技职级共用原研究工时代理。",
+          "en": "China tech levels share the prior analysis' hours proxy."
+        },
+        "proxy": {
+          "zh": "同一国家的科技职级共用。",
+          "en": "Shared by tech levels within the same country."
+        }
+      },
+      "pay": {
+        "year": null,
+        "sourceIds": [
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "参考阿里式职级的 2025 年总包情景。",
+          "en": "Total compensation scenarios for 2025 modeled on Alibaba-style levels."
+        },
+        "modelYear": 2025
+      },
+      "ppp": {
+        "year": 2025,
+        "sourceIds": [
+          "wdi-private-ppp"
+        ],
+        "method": {
+          "zh": "采用 中国 全国私人消费购买力平价，同一全国参数用于地区估算。",
+          "en": "Uses China's national PPP for private consumption. The same national factor applies to regional estimates."
+        },
+        "parameterIds": [
+          "china-private-ppp-2025"
+        ]
+      },
+      "range": {
+        "type": "modelSensitivity",
+        "note": {
+          "zh": "原研究对通常工时代理的敏感性情景。",
+          "en": "Sensitivity scenario for the usual-hours proxy in the prior analysis."
+        }
+      }
+    },
+    "china-public": {
+      "status": "legacy",
+      "hours": {
+        "year": null,
+        "sourceIds": [
+          "china-nbs",
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "五项共用全国公共管理行业周工时代理。",
+          "en": "The five points share the national public-administration sector's hours proxy."
+        },
+        "proxy": {
+          "zh": "全国公共管理行业每周 44.2 小时作为代理。",
+          "en": "Uses a 44.2-hour national public-administration workweek as a proxy."
+        }
+      },
+      "pay": {
+        "year": null,
+        "sourceIds": [
+          "china-nbs",
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "全国值采用公共管理行业代理，北上深和六城采用行政岗位估计，县城与乡镇沿用预算案例。",
+          "en": "The national point uses public administration as a proxy. The three- and six-city points are administrative-post estimates, and the county-seat and township points use budget cases."
+        }
+      },
+      "ppp": {
+        "year": 2025,
+        "sourceIds": [
+          "wdi-private-ppp"
+        ],
+        "method": {
+          "zh": "采用 中国 全国私人消费购买力平价，同一全国参数用于地区估算。",
+          "en": "Uses China's national PPP for private consumption. The same national factor applies to regional estimates."
+        },
+        "parameterIds": [
+          "china-private-ppp-2025"
+        ]
+      }
+    },
+    "us-occupation": {
+      "status": "legacy",
+      "hours": {
+        "year": null,
+        "sourceIds": [
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "原研究采用全职雇员主业调查或职业工时代理。各点的样本与对应年份可能不同。",
+          "en": "Uses full-time employees' main-job surveys or occupational hours proxies from the prior analysis. Samples and observation years may differ by point."
+        },
+        "proxy": {
+          "zh": "保留原研究的职业级代理。",
+          "en": "Keeps the occupational proxy from the prior analysis."
+        }
+      },
+      "pay": {
+        "year": null,
+        "sourceIds": [
+          "us-bls-wages",
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "原研究整理的美国职业工资、行业均薪或相关薪酬调查，具体来源以原研究已存证据为准。",
+          "en": "U.S. occupational wages, industry averages or pay surveys compiled in the prior analysis. Exact sources are limited to its retained evidence."
+        }
+      },
+      "ppp": {
+        "year": null,
+        "sourceIds": [
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "保留原研究以美国为购买力基准的 PPP 美元值。",
+          "en": "Preserves the prior analysis values in PPP dollars with U.S. purchasing power as the reference."
+        }
+      },
+      "range": {
+        "type": "modelSensitivity",
+        "note": {
+          "zh": "原研究对通常工时代理的敏感性情景。",
+          "en": "Sensitivity scenario for the usual-hours proxy in the prior analysis."
+        }
+      }
+    },
+    "us-local": {
+      "status": "legacy",
+      "hours": {
+        "year": null,
+        "sourceIds": [
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "沿用该职业的美国全国工时代理。",
+          "en": "Uses a U.S. national hours proxy for the occupation."
+        },
+        "proxy": {
+          "zh": "采用原研究的国家口径代理。",
+          "en": "Uses the national proxy from the prior analysis."
+        }
+      },
+      "pay": {
+        "year": null,
+        "sourceIds": [
+          "us-bls-wages",
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "按州或都会区取的职业工资，具体数据截面待核。",
+          "en": "Occupational wages for a state or metropolitan area. The exact data extract is unverified."
+        }
+      },
+      "ppp": {
+        "year": null,
+        "sourceIds": [
+          "legacy-atlas"
+        ],
+        "method": {
+          "zh": "保留原研究以美国为购买力基准的 PPP 美元值。",
+          "en": "Preserves the prior analysis values in PPP dollars with U.S. purchasing power as the reference."
+        }
+      }
+    }
+  },
+  "groups": [
+    {"id": "usa", "family": "geo",
+      "name": {"zh": "美国", "en": "United States"},
+      "color": "#1563AF",
+      "profile": "us-regional",
+      "aliases": ["US", "USA", "U.S.", "America"]
+    },
+    {"id": "china", "family": "geo",
+      "name": {"zh": "中国", "en": "China"},
+      "color": "#BB4038",
+      "profile": "china-regional",
+      "aliases": ["CN", "PRC"]
+    },
+    {"id": "india", "family": "geo",
+      "name": {"zh": "印度", "en": "India"},
+      "color": "#926000",
+      "profile": "india-metro",
+      "aliases": ["IN", "Bharat"]
+    },
+    {"id": "west", "family": "geo",
+      "name": {"zh": "西欧", "en": "Western Europe"},
+      "color": "#147563",
+      "profile": "oecd-observation",
+      "aliases": ["West Europe"]
+    },
+    {"id": "central", "family": "geo",
+      "name": {"zh": "中欧", "en": "Central Europe"},
+      "color": "#8D4726",
+      "profile": "oecd-observation",
+      "aliases": ["Central European"]
+    },
+    {"id": "nordic", "family": "geo",
+      "name": {"zh": "北欧", "en": "Nordic countries"},
+      "color": "#6951AF",
+      "profile": "oecd-observation",
+      "aliases": ["Northern Europe", "Nordics"]
+    },
+    {"id": "south", "family": "geo",
+      "name": {"zh": "南欧", "en": "Southern Europe"},
+      "color": "#56711E",
+      "profile": "oecd-observation",
+      "aliases": ["South Europe"]
+    },
+    {"id": "east_asia", "family": "geo",
+      "name": {"zh": "东亚", "en": "East Asia"},
+      "color": "#9D3F77",
+      "profile": "oecd-observation",
+      "aliases": ["Eastern Asia"]
+    },
+    {"id": "west_asia", "family": "geo",
+      "name": {"zh": "西亚", "en": "West Asia"},
+      "color": "#565B71",
+      "profile": "oecd-observation",
+      "aliases": ["Western Asia"]
+    },
+    {"id": "southeast", "family": "geo",
+      "name": {"zh": "东南亚", "en": "Southeast Asia"},
+      "color": "#97591E",
+      "profile": "singapore-resident",
+      "aliases": ["South-East Asia", "SEA"]
+    },
+    {"id": "north_america", "family": "geo",
+      "name": {"zh": "加拿大", "en": "Canada"},
+      "color": "#326A76",
+      "profile": "canada-national",
+      "aliases": ["CA", "Canadian"]
+    },
+    {"id": "oceania", "family": "geo",
+      "name": {"zh": "大洋洲", "en": "Oceania"},
+      "color": "#097E9D",
+      "profile": "oecd-observation",
+      "aliases": ["Australia and Oceania"]
+    },
+    {"id": "latam", "family": "geo",
+      "name": {"zh": "拉丁美洲", "en": "Latin America"},
+      "color": "#384753",
+      "profile": "oecd-observation",
+      "aliases": ["LatAm"]
+    },
+    {"id": "us_tech", "family": "job",
+      "name": {"zh": "美国科技职级", "en": "U.S. tech levels"},
+      "color": "#245BB6",
+      "profile": "us-tech",
+      "aliases": ["US tech", "software", "Levels.fyi", "软件", "工程师", "大厂"]
+    },
+    {"id": "cn_tech", "family": "job",
+      "name": {"zh": "中国科技职级", "en": "China tech levels"},
+      "color": "#B63258",
+      "profile": "china-tech",
+      "aliases": ["Chinese tech", "Alibaba", "互联网", "阿里", "大厂", "网络"]
+    },
+    {"id": "public", "family": "job",
+      "name": {"zh": "中国体制内", "en": "China's public sector"},
+      "color": "#762B9D",
+      "profile": "china-public",
+      "aliases": ["civil service", "government", "公务员", "公职", "编制"]
+    },
+    {"id": "medical", "family": "job",
+      "name": {"zh": "美国医生", "en": "U.S. physicians"},
+      "color": "#008069",
+      "profile": "us-occupation",
+      "aliases": ["US doctors", "medical", "医师"]
+    },
+    {"id": "legal", "family": "job",
+      "name": {"zh": "美国律师", "en": "U.S. lawyers"},
+      "color": "#6A478F",
+      "profile": "us-occupation",
+      "aliases": ["US attorneys", "law firms", "律所"]
+    },
+    {"id": "finance", "family": "job",
+      "name": {"zh": "美国金融", "en": "U.S. finance"},
+      "color": "#156B88",
+      "profile": "us-occupation",
+      "aliases": ["US finance", "banking", "securities", "投行"]
+    },
+    {"id": "local", "family": "job",
+      "name": {"zh": "美国地方职业", "en": "Local U.S. occupations"},
+      "color": "#735422",
+      "profile": "us-local",
+      "aliases": ["local US jobs", "regional wages", "地方岗位"]
+    }
+  ],
+  "points": [
+    {"id": "LUX", "group": "west", "kind": "oecd",
+      "name": {"zh": "卢森堡", "en": "Luxembourg"},
+      "hours": 37.658,
+      "pay": 98529.748,
+      "aliases": ["LU"]
+    },
+    {"id": "CHE", "group": "central", "kind": "oecd",
+      "name": {"zh": "瑞士", "en": "Switzerland"},
+      "hours": 35.708,
+      "pay": 92285.059,
+      "aliases": ["CH", "Swiss"]
+    },
+    {"id": "NLD", "group": "west", "kind": "oecd",
+      "name": {"zh": "荷兰", "en": "Netherlands"},
+      "hours": 31.301,
+      "pay": 80136.33,
+      "aliases": ["NL", "Holland", "尼德兰"]
+    },
+    {"id": "BEL", "group": "west", "kind": "oecd",
+      "name": {"zh": "比利时", "en": "Belgium"},
+      "hours": 35.995,
+      "pay": 80008.652,
+      "aliases": ["BE"]
+    },
+    {"id": "AUT", "group": "central", "kind": "oecd",
+      "name": {"zh": "奥地利", "en": "Austria"},
+      "hours": 35.64,
+      "pay": 78301.337,
+      "aliases": ["AT"]
+    },
+    {"id": "DNK", "group": "nordic", "kind": "oecd",
+      "name": {"zh": "丹麦", "en": "Denmark"},
+      "hours": 33.34,
+      "pay": 78090.445,
+      "aliases": ["DK"]
+    },
+    {"id": "DEU", "group": "central", "kind": "oecd",
+      "name": {"zh": "德国", "en": "Germany"},
+      "hours": 34.482,
+      "pay": 76284.517,
+      "aliases": ["DE", "Deutschland"]
+    },
+    {"id": "NOR", "group": "nordic", "kind": "oecd",
+      "name": {"zh": "挪威", "en": "Norway"},
+      "hours": 34.558,
+      "pay": 73461.545,
+      "aliases": ["NO"]
+    },
+    {"id": "AUS", "group": "oceania", "kind": "oecd",
+      "name": {"zh": "澳大利亚", "en": "Australia"},
+      "hours": 35.449,
+      "pay": 72018.439,
+      "aliases": ["AU", "澳洲"]
+    },
+    {"id": "IRL", "group": "west", "kind": "oecd",
+      "name": {"zh": "爱尔兰", "en": "Ireland"},
+      "hours": 36.001,
+      "pay": 70112.825,
+      "aliases": ["IE"]
+    },
+    {"id": "GBR", "group": "west", "kind": "oecd",
+      "name": {"zh": "英国", "en": "United Kingdom"},
+      "hours": 36.264,
+      "pay": 66299.139,
+      "shortName": {"en": "UK"},
+      "aliases": ["GB", "Britain", "Great Britain", "UK"]
+    },
+    {"id": "FIN", "group": "nordic", "kind": "oecd",
+      "name": {"zh": "芬兰", "en": "Finland"},
+      "hours": 35.645,
+      "pay": 63053.422,
+      "aliases": ["FI"]
+    },
+    {"id": "FRA", "group": "west", "kind": "oecd",
+      "name": {"zh": "法国", "en": "France"},
+      "hours": 36.919,
+      "pay": 60483.173,
+      "aliases": ["FR"]
+    },
+    {"id": "SWE", "group": "nordic", "kind": "oecd",
+      "name": {"zh": "瑞典", "en": "Sweden"},
+      "hours": 37.34,
+      "pay": 61443.422,
+      "aliases": ["SE"]
+    },
+    {"id": "ESP", "group": "south", "kind": "oecd",
+      "name": {"zh": "西班牙", "en": "Spain"},
+      "hours": 37.479,
+      "pay": 57778.662,
+      "aliases": ["ES", "Espana"]
+    },
+    {"id": "KOR", "group": "east_asia", "kind": "oecd",
+      "name": {"zh": "韩国", "en": "South Korea"},
+      "hours": 39.424,
+      "pay": 61259.161,
+      "shortName": {"en": "S. Korea"},
+      "aliases": ["KR", "Korea", "Republic of Korea"],
+      "profile": "oecd-hours-exception"
+    },
+    {"id": "ISR", "group": "west_asia", "kind": "oecd",
+      "name": {"zh": "以色列", "en": "Israel"},
+      "hours": 40.156,
+      "pay": 57425.877,
+      "aliases": ["IL"]
+    },
+    {"id": "ITA", "group": "south", "kind": "oecd",
+      "name": {"zh": "意大利", "en": "Italy"},
+      "hours": 37.203,
+      "pay": 53864.157,
+      "aliases": ["IT", "Italia"]
+    },
+    {"id": "JPN", "group": "east_asia", "kind": "oecd",
+      "name": {"zh": "日本", "en": "Japan"},
+      "hours": 37.471,
+      "pay": 50182.646,
+      "aliases": ["JP", "Nippon"]
+    },
+    {"id": "POL", "group": "central", "kind": "oecd",
+      "name": {"zh": "波兰", "en": "Poland"},
+      "hours": 39.919,
+      "pay": 49074.08,
+      "aliases": ["PL", "Polska"]
+    },
+    {"id": "PRT", "group": "south", "kind": "oecd",
+      "name": {"zh": "葡萄牙", "en": "Portugal"},
+      "hours": 39.963,
+      "pay": 44937.011,
+      "aliases": ["PT"]
+    },
+    {"id": "CZE", "group": "central", "kind": "oecd",
+      "name": {"zh": "捷克", "en": "Czechia"},
+      "hours": 39.2,
+      "pay": 43607.144,
+      "aliases": ["CZ", "Czech Republic"]
+    },
+    {"id": "GRC", "group": "south", "kind": "oecd",
+      "name": {"zh": "希腊", "en": "Greece"},
+      "hours": 40.957,
+      "pay": 32412.152,
+      "aliases": ["GR", "Hellas"]
+    },
+    {"id": "MEX", "group": "latam", "kind": "oecd",
+      "name": {"zh": "墨西哥", "en": "Mexico"},
+      "hours": 42.6,
+      "pay": 24463.122,
+      "aliases": ["MX"],
+      "profile": "oecd-hours-exception"
+    },
+    {"id": "CHN", "group": "china", "kind": "national",
+      "name": {"zh": "中国整体", "en": "China (overall)"},
+      "hours": 45.9,
+      "pay": 21800,
+      "shortName": {"en": "China overall"},
+      "aliases": ["CN", "PRC", "全国"],
+      "ranges": {"hours": [44, 49], "pay": [20000, 26000]},
+      "profile": "china-national"
+    },
+    {"id": "CHN_BSS", "group": "china", "kind": "domestic",
+      "name": {"zh": "北上深", "en": "Beijing, Shanghai and Shenzhen"},
+      "hours": 49.3,
+      "pay": 36300,
+      "shortName": {"en": "Beijing/Shanghai/Shenzhen"},
+      "aliases": ["Beijing", "Shanghai", "Shenzhen", "北京", "上海", "深圳"],
+      "ranges": {"hours": [46, 53], "pay": [30000, 44000]}
+    },
+    {"id": "CHN_TIER", "group": "china", "kind": "domestic",
+      "name": {"zh": "其他一线（六城）", "en": "Other first-tier cities in China (six cities)"},
+      "hours": 48,
+      "pay": 32700,
+      "shortName": {"en": "Other first-tier cities"},
+      "aliases": ["Guangzhou", "Hangzhou", "Nanjing", "Chengdu", "Suzhou", "Wuhan", "广州", "杭州", "南京", "成都", "苏州", "武汉"],
+      "ranges": {"hours": [44, 53], "pay": [26000, 41000]}
+    },
+    {"id": "CHN_COUNTY", "group": "china", "kind": "domestic",
+      "name": {"zh": "县城镇区", "en": "Urban areas of Chinese county seats"},
+      "hours": 50,
+      "pay": 20100,
+      "shortName": {"en": "China county seats"},
+      "aliases": ["county towns", "县城", "镇区"],
+      "ranges": {"hours": [45, 54], "pay": [16000, 26000]}
+    },
+    {"id": "CHN_RURAL", "group": "china", "kind": "domestic",
+      "name": {"zh": "中国农村", "en": "Rural China"},
+      "hours": 38.1,
+      "pay": 14000,
+      "aliases": ["China countryside", "乡村"],
+      "ranges": {"hours": [33, 44], "pay": [11000, 18000]}
+    },
+    {"id": "USA", "group": "usa", "kind": "national",
+      "name": {"zh": "美国整体", "en": "United States (overall)"},
+      "hours": 38.2,
+      "pay": 86977.138,
+      "shortName": {"en": "U.S. overall"},
+      "aliases": ["US", "USA", "America", "全美"],
+      "ranges": {"hours": [37.9, 38.5]},
+      "profile": "us-national"
+    },
+    {"id": "USA_CA", "group": "usa", "kind": "domestic",
+      "name": {"zh": "加州", "en": "California"},
+      "hours": 37.6,
+      "pay": 107200,
+      "aliases": ["CA", "加利福尼亚"],
+      "ranges": {"hours": [37.1, 38.1], "pay": [102000, 113000]}
+    },
+    {"id": "USA_TX", "group": "usa", "kind": "domestic",
+      "name": {"zh": "得州", "en": "Texas"},
+      "hours": 39.3,
+      "pay": 84000,
+      "aliases": ["TX", "德克萨斯"],
+      "ranges": {"hours": [38.8, 39.8], "pay": [80000, 88000]}
+    },
+    {"id": "USA_NE", "group": "usa", "kind": "domestic",
+      "name": {"zh": "东北部沿海", "en": "Coastal northeastern United States"},
+      "hours": 37.8,
+      "pay": 102700,
+      "shortName": {"en": "Coastal Northeast"},
+      "aliases": ["Northeast coast", "Northeastern U.S.", "美国东北部"],
+      "ranges": {"hours": [37.3, 38.3], "pay": [98000, 108000]}
+    },
+    {"id": "USA_OTHER", "group": "usa", "kind": "domestic",
+      "name": {"zh": "美国其他地区", "en": "Other U.S. regions"},
+      "hours": 38.2,
+      "pay": 80500,
+      "aliases": ["rest of the United States", "rest of US"],
+      "ranges": {"hours": [37.7, 38.7], "pay": [76000, 85000]}
+    },
+    {"id": "IND", "group": "india", "kind": "national",
+      "name": {"zh": "印度整体", "en": "India (overall)"},
+      "hours": 43.4,
+      "pay": 11500,
+      "shortName": {"en": "India overall"},
+      "aliases": ["IN", "Bharat", "全印度"],
+      "ranges": {"hours": [41, 47], "pay": [10000, 13000]},
+      "profile": "india-national"
+    },
+    {"id": "IND_METRO", "group": "india", "kind": "domestic",
+      "name": {"zh": "印度全球化核心都市（四城）", "en": "India's globally connected metros (four cities)"},
+      "hours": 52.3,
+      "pay": 20500,
+      "shortName": {"zh": "印度核心都市", "en": "India's global metros"},
+      "aliases": ["Delhi", "Bengaluru", "Bangalore", "Mumbai", "Hyderabad", "德里", "班加罗尔", "大孟买", "大海得拉巴"],
+      "ranges": {"hours": [49, 55], "pay": [18000, 24000]}
+    },
+    {"id": "SGP", "group": "southeast", "kind": "domestic",
+      "name": {"zh": "新加坡居民雇员", "en": "Singapore resident employees"},
+      "hours": 41.4,
+      "pay": 89591,
+      "shortName": {"en": "Singapore resident staff"},
+      "aliases": ["SG", "新加坡", "星国"],
+      "ranges": {"pay": [84000, 96000]}
+    },
+    {"id": "CAN", "group": "north_america", "kind": "country",
+      "name": {"zh": "加拿大", "en": "Canada"},
+      "hours": 35.5,
+      "pay": 67900.601,
+      "aliases": ["CA"]
+    },
+    {"id": "HUN", "group": "central", "kind": "oecd",
+      "name": {"zh": "匈牙利", "en": "Hungary"},
+      "hours": 39.372,
+      "pay": 39144.852,
+      "aliases": ["HU", "Magyarorszag"]
+    },
+    {"id": "US_L3", "group": "us_tech", "kind": "job",
+      "name": {"zh": "美国科技 L3", "en": "U.S. tech L3"},
+      "hours": 41.1,
+      "pay": 155000,
+      "aliases": ["US L3", "US tech level 3", "Levels.fyi L3"],
+      "ranges": {"hours": [40, 50]}
+    },
+    {"id": "US_L4", "group": "us_tech", "kind": "job",
+      "name": {"zh": "美国科技 L4", "en": "U.S. tech L4"},
+      "hours": 41.1,
+      "pay": 226000,
+      "aliases": ["US L4", "US tech level 4", "Levels.fyi L4"],
+      "ranges": {"hours": [40, 50]}
+    },
+    {"id": "US_L5", "group": "us_tech", "kind": "job",
+      "name": {"zh": "美国科技 L5", "en": "U.S. tech L5"},
+      "hours": 41.1,
+      "pay": 312000,
+      "aliases": ["US L5", "US tech level 5", "Levels.fyi L5"],
+      "ranges": {"hours": [40, 50]}
+    },
+    {"id": "US_L6", "group": "us_tech", "kind": "job",
+      "name": {"zh": "美国科技 L6", "en": "U.S. tech L6"},
+      "hours": 41.1,
+      "pay": 457000,
+      "aliases": ["US L6", "US tech level 6", "Levels.fyi L6"],
+      "ranges": {"hours": [40, 50]}
+    },
+    {"id": "US_L7", "group": "us_tech", "kind": "job",
+      "name": {"zh": "美国科技 L7", "en": "U.S. tech L7"},
+      "hours": 41.1,
+      "pay": 551000,
+      "aliases": ["US L7", "US tech level 7", "Levels.fyi L7"],
+      "ranges": {"hours": [40, 50]},
+      "method": {"pay": {"year": 2025, "sourceIds": ["levels-fyi"], "method": {"zh": "Levels.fyi 2025 年报告最高档总包为 551,200 美元。原图近似映射到 L7 并保留发布的舍入值。", "en": "The top compensation level in the Levels.fyi 2025 report is USD 551,200. The atlas uses its published rounded figure and approximate L7 mapping."}}}
+    },
+    {"id": "CN_P6", "group": "cn_tech", "kind": "job",
+      "name": {"zh": "中国科技 P6", "en": "China tech P6"},
+      "hours": 50,
+      "pay": 199400,
+      "aliases": ["Chinese tech P6", "Alibaba P6", "阿里 P6"],
+      "ranges": {"hours": [45, 60]}
+    },
+    {"id": "CN_P7", "group": "cn_tech", "kind": "job",
+      "name": {"zh": "中国科技 P7", "en": "China tech P7"},
+      "hours": 50,
+      "pay": 264500,
+      "aliases": ["Chinese tech P7", "Alibaba P7", "阿里 P7"],
+      "ranges": {"hours": [45, 60]}
+    },
+    {"id": "CN_P8", "group": "cn_tech", "kind": "job",
+      "name": {"zh": "中国科技 P8", "en": "China tech P8"},
+      "hours": 50,
+      "pay": 426300,
+      "aliases": ["Chinese tech P8", "Alibaba P8", "阿里 P8"],
+      "ranges": {"hours": [45, 60]}
+    },
+    {"id": "CN_P9", "group": "cn_tech", "kind": "job",
+      "name": {"zh": "中国科技 P9", "en": "China tech P9"},
+      "hours": 50,
+      "pay": 549100,
+      "aliases": ["Chinese tech P9", "Alibaba P9", "阿里 P9"],
+      "ranges": {"hours": [45, 60]}
+    },
+    {"id": "PUB_CN", "group": "public", "kind": "public",
+      "name": {"zh": "全国公共管理行业", "en": "Public administration sector (China)"},
+      "hours": 44.2,
+      "pay": 34527.456647,
+      "shortName": {"en": "China public administration"},
+      "aliases": ["Chinese government", "public administration industry", "公共管理"]
+    },
+    {"id": "PUB_BSS", "group": "public", "kind": "public",
+      "name": {"zh": "北上深行政岗位", "en": "Administrative posts in Beijing, Shanghai and Shenzhen"},
+      "hours": 44.2,
+      "pay": 65100,
+      "shortName": {"en": "Three-city admin posts"},
+      "aliases": ["Beijing", "Shanghai", "Shenzhen", "北京", "上海", "深圳"]
+    },
+    {"id": "PUB_CITY", "group": "public", "kind": "public",
+      "name": {"zh": "六城行政岗位", "en": "Administrative posts in six Chinese cities"},
+      "hours": 44.2,
+      "pay": 55700,
+      "shortName": {"en": "Six-city admin posts"},
+      "aliases": ["Guangzhou", "Hangzhou", "Nanjing", "Chengdu", "Suzhou", "Wuhan", "广州", "杭州", "南京", "成都", "苏州", "武汉"]
+    },
+    {"id": "PUB_COUNTY", "group": "public", "kind": "public",
+      "name": {"zh": "县城机关事业岗位（预算案例）", "en": "County-seat government and public institution posts (budget case)"},
+      "hours": 44.2,
+      "pay": 31794.508671,
+      "shortName": {"zh": "县城机关事业岗位", "en": "County-seat public posts"},
+      "aliases": ["county government", "县城", "事业单位"]
+    },
+    {"id": "PUB_TOWN", "group": "public", "kind": "public",
+      "name": {"zh": "乡镇机关事业岗位（预算案例）", "en": "Township government and public institution posts (budget case)"},
+      "hours": 44.2,
+      "pay": 32619.075145,
+      "shortName": {"zh": "乡镇机关事业岗位", "en": "Township public posts"},
+      "aliases": ["township government", "乡镇", "事业单位"]
+    },
+    {"id": "PGY1", "group": "medical", "kind": "job",
+      "name": {"zh": "第一年住院医（PGY-1）", "en": "First-year resident physician (PGY-1)"},
+      "hours": 64.4,
+      "pay": 70684,
+      "shortName": {"zh": "第一年住院医", "en": "PGY-1 resident"},
+      "aliases": ["PGY1", "first-year resident", "住院医", "住院医师"],
+      "method": {"hours": {"sourceIds": ["ama-resident-hours", "legacy-atlas"], "method": {"zh": "采用美国住院医工时调查作为岗位工时代理。", "en": "Uses a U.S. residency hours report as an occupational proxy."}}, "pay": {"sourceIds": ["aamc-stipends", "legacy-atlas"], "method": {"zh": "参考 AAMC 住院医津贴调查，保留原研究的第一年津贴值。", "en": "Uses the AAMC resident stipend survey as evidence for the first-year value retained from the prior analysis."}}}
+    },
+    {"id": "INTERNIST", "group": "medical", "kind": "job",
+      "name": {"zh": "受雇普通内科医生", "en": "Employed general internists"},
+      "hours": 49.4,
+      "pay": 267200,
+      "shortName": {"en": "Employed internists"},
+      "aliases": ["internal medicine", "general internal medicine", "内科医师"]
+    },
+    {"id": "SURGEON", "group": "medical", "kind": "job",
+      "name": {"zh": "受雇其他外科医生", "en": "Employed surgeons (other specialties)"},
+      "hours": 56.5,
+      "pay": 373900,
+      "shortName": {"en": "Other employed surgeons"},
+      "aliases": ["surgeon", "other surgeons", "外科医师"]
+    },
+    {"id": "LAWYER", "group": "legal", "kind": "job",
+      "name": {"zh": "受雇律师整体", "en": "Employed lawyers (overall)"},
+      "hours": 44.9,
+      "pay": 185800,
+      "shortName": {"en": "Employed lawyers"},
+      "aliases": ["attorneys", "legal", "律师"]
+    },
+    {"id": "BIGLAW_1", "group": "legal", "kind": "job",
+      "name": {"zh": "顶薪大型律所初年律师", "en": "First-year lawyer at a top-paying large law firm"},
+      "hours": 49,
+      "pay": 251000,
+      "shortName": {"zh": "大型律所初年律师", "en": "BigLaw year 1"},
+      "aliases": ["Big Law", "first-year associate", "大型律所", "律所新人"],
+      "ranges": {"hours": [45, 60]},
+      "method": {"pay": {"year": null, "sourceIds": ["legacy-atlas"], "method": {"zh": "原研究按顶薪大律所的薪级与奖金设定对应职年情景。", "en": "Year-specific compensation scenario using top-paying large law firms' pay scales and bonuses in the prior analysis."}}}
+    },
+    {"id": "BIGLAW_7", "group": "legal", "kind": "job",
+      "name": {"zh": "顶薪大型律所第七年律师", "en": "Seventh-year lawyer at a top-paying large law firm"},
+      "hours": 49,
+      "pay": 560000,
+      "shortName": {"zh": "大型律所第七年律师", "en": "BigLaw year 7"},
+      "aliases": ["Big Law", "seventh-year associate", "大型律所"],
+      "ranges": {"hours": [45, 60]},
+      "method": {"pay": {"year": null, "sourceIds": ["legacy-atlas"], "method": {"zh": "原研究按顶薪大律所的薪级与奖金设定对应职年情景。", "en": "Year-specific compensation scenario using top-paying large law firms' pay scales and bonuses in the prior analysis."}}}
+    },
+    {"id": "NY_SEC", "group": "finance", "kind": "job",
+      "name": {"zh": "纽约市证券业整体", "en": "New York City securities industry (overall)"},
+      "hours": 44.8,
+      "pay": 568905,
+      "shortName": {"en": "NYC securities"},
+      "aliases": ["New York securities", "Wall Street", "纽约证券", "华尔街"],
+      "method": {"pay": {"year": null, "sourceIds": ["ny-securities-pay", "legacy-atlas"], "method": {"zh": "参考纽约州审计长公布的含奖金证券业平均薪酬，绘图沿用原研究的年收入及换算。", "en": "Uses reported New York State Comptroller securities industry pay including bonuses as reference evidence. The plot retains the prior analysis' annual pay figure and conversion."}}}
+    },
+    {"id": "IB_1", "group": "finance", "kind": "job",
+      "name": {"zh": "投行第一年分析师", "en": "First-year investment banking analyst"},
+      "hours": 78,
+      "pay": 160000,
+      "shortName": {"en": "IB analyst, year 1"},
+      "aliases": ["IB analyst", "investment bank analyst", "投行分析师"],
+      "method": {"pay": {"year": null, "sourceIds": ["legacy-atlas"], "method": {"zh": "原研究的投资银行薪酬情景，原始调查样本与年份待核。", "en": "Investment banking compensation scenario from the prior analysis. Its exact survey sample and observation year are unverified."}}, "hours": {"year": 2025, "sourceIds": ["ib-hours-survey"], "method": {"zh": "2025 年一二年级分析师的合计平均周工时为 78 小时，作为一年级工时代理。", "en": "Uses the combined 2025 first- and second-year analyst mean of 78 hours per week as a proxy for first-year analysts."}, "proxy": {"zh": "一二年级合计。", "en": "First- and second-year analysts combined."}}}
+    },
+    {"id": "IB_VP", "group": "finance", "kind": "job",
+      "name": {"zh": "大型投行 VP（第二年）", "en": "Vice president at a major investment bank (year 2)"},
+      "hours": 65,
+      "pay": 568300,
+      "shortName": {"en": "IB VP, year 2"},
+      "aliases": ["investment banking VP", "investment bank VP", "投行 VP"],
+      "ranges": {"hours": [55, 78]},
+      "method": {"pay": {"year": null, "sourceIds": ["legacy-atlas"], "method": {"zh": "原研究的投资银行薪酬情景，原始调查样本与年份待核。", "en": "Investment banking compensation scenario from the prior analysis. Its exact survey sample and observation year are unverified."}}}
+    },
+    {"id": "TRUCK", "group": "local", "kind": "job",
+      "name": {"zh": "阿肯色州史密斯堡重型货车司机", "en": "Heavy truck drivers in Fort Smith, Arkansas"},
+      "hours": 45.4,
+      "pay": 51800,
+      "shortName": {"zh": "阿肯色州重卡司机", "en": "Arkansas truck drivers"},
+      "aliases": ["Fort Smith", "heavy truck", "重卡", "卡车司机"]
+    },
+    {"id": "RETAIL", "group": "local", "kind": "job",
+      "name": {"zh": "佛州莱克兰–温特黑文零售销售员", "en": "Retail salespersons in Lakeland-Winter Haven, Florida"},
+      "hours": 41.3,
+      "pay": 34700,
+      "shortName": {"zh": "佛州零售销售员", "en": "Florida retail sales"},
+      "aliases": ["Lakeland", "Winter Haven", "retail salesperson", "零售销售员"]
+    },
+    {"id": "FACTORY", "group": "local", "kind": "job",
+      "name": {"zh": "俄亥俄州扬斯敦–沃伦生产岗位", "en": "Production occupations in Youngstown-Warren, Ohio"},
+      "hours": 41.7,
+      "pay": 46800,
+      "shortName": {"zh": "俄亥俄州生产岗位", "en": "Ohio production jobs"},
+      "aliases": ["Youngstown", "Warren", "production workers", "生产岗位"]
+    }
+  ],
+  "explanations": {
+    "incomeNote": {
+      "zh": "收入用购买力平价美元表示，可比较大致购买力。国家或地区工资、岗位工资和总包各有口径。模型范围表示换一组合理假设时估计会怎样变化。",
+      "en": "Pay is shown in purchasing power parity dollars to compare approximate purchasing power. National and regional wages, individual job wages, and total compensation use different definitions. Model ranges show how estimates change under other reasonable assumptions."
+    },
+    "referenceNote": {
+      "zh": "参考线取自原 {n} 国样本。周工时中位数 {hours} 小时，税前年收入中位数 {pay} PPP 美元。筛选和缩放不会改变参考线。",
+      "en": "The reference lines use the original {n}-country sample. Median weekly work time is {hours} hours and median annual pre-tax pay is {pay} PPP USD. The lines stay fixed when you filter or zoom."
+    },
+    "range": {
+      "zh": "模型敏感性范围",
+      "en": "Model sensitivity ranges"
+    },
+    "pointRangeHint": {
+      "zh": "更换模型假设时，估计值可能落在这个范围内。",
+      "en": "These ranges show how the estimate can change under different model assumptions."
+    },
+    "legendReferences": {
+      "zh": "两条虚线取自原 {n} 国样本，筛选和缩放时固定。带端帽的线段表示改变模型假设后估计值的变化范围。",
+      "en": "Dashed lines mark the original {n}-country medians and stay fixed as you filter or zoom. Capped line segments show how estimates change under different model assumptions."
+    }
+  },
+  "notes": [
+    {
+      "zh": "各国和地区的工时以全体就业者主业通常周工时为目标，包含全职、兼职与自雇。中国和印度由实际工时换算，美国周工时来自 CPS，加拿大来自加拿大统计局，新加坡为居民雇员样本。韩国和墨西哥是 OECD 工时口径例外。",
+      "en": "Weekly hours for countries and regions aim to represent usual hours at the main job across all workers, including full-time and part-time employees and the self-employed. Figures for China and India are converted from actual hours worked. U.S. hours come from the Current Population Survey (CPS), Canadian hours come from Statistics Canada, and Singapore uses a sample of resident employees. South Korea and Mexico are exceptions to the OECD hours definition."
+    },
+    {
+      "zh": "各国和地区的年收入以税前全职等价雇员平均工资为目标。美国整体和加拿大的年工资取自 OECD。各国收入使用全国私人消费购买力平价，统一按 PPP 美元展示。",
+      "en": "Country and regional figures aim to measure average annual pre-tax wages for full-time-equivalent employees. The U.S. national and Canadian wage figures come from the OECD. Income figures use national purchasing power parities for private consumption and are expressed in PPP-adjusted U.S. dollars."
+    },
+    {
+      "zh": "美国科技职级来自 Levels.fyi 跨公司总包中位数，L3 至 L7 为近似映射。中国科技职级为阿里式 2025 年总包情景。同一国家的各职级共用工时代理。",
+      "en": "U.S. tech levels use cross-company median total compensation from Levels.fyi with approximate mappings to L3 through L7. China tech levels are a 2025 total compensation scenario modeled on Alibaba's levels. The levels within each country share the same hours proxy."
+    },
+    {
+      "zh": "中国体制内的全国值采用公共管理行业代理，北上深与六城采用行政岗位估计，县城和乡镇取自预算案例。这五项共用每周 44.2 小时的行业代理。",
+      "en": "For China's public sector, the national figure uses the public administration sector as a proxy. Figures for Beijing, Shanghai and Shenzhen and for the six-city sample use estimates for administrative posts. County-seat and township figures come from budget cases. All five entries use the same sector proxy of 44.2 hours per week."
+    },
+    {
+      "zh": "美国职业收入来自职业工资、律所薪级和奖金、行业均薪或薪酬调查。工时多来自全职调查或职业代理。地方职业的工资按州或都会区取值，工时采用全国职业代理。",
+      "en": "Pay for U.S. occupations comes from occupational wages, law-firm pay scales and bonuses, industry averages or compensation surveys. Hours come mainly from surveys of full-time workers or occupational proxies. For local occupations, state or metro area wages are paired with a national hours proxy for the occupation."
+    },
+    {
+      "zh": "中国六城指广州、杭州、南京、成都、苏州、武汉。印度四城指德里、班加罗尔、大孟买、大海得拉巴。县城镇区的数值为代表情景。",
+      "en": "The six Chinese cities are Guangzhou, Hangzhou, Nanjing, Chengdu, Suzhou and Wuhan. The four Indian cities are Delhi, Bengaluru, Mumbai and Hyderabad. The figures for urban county seats represent an illustrative scenario."
+    },
+    {
+      "zh": "范围线表示原图的模型敏感性范围。两条中位线使用原图最初的 24 个 OECD 国家样本。匈牙利是原图后来增加的国家数据。",
+      "en": "Range bars show the model sensitivity ranges from the original chart. Both median reference lines use its original sample of 24 OECD countries. Hungary was added to the original chart later."
+    },
+    {
+      "zh": "数据来源包括 OECD、美国 CPS 与 BLS、加拿大统计局、新加坡人力部、中国国家统计局、印度 PLFS、世界银行、ILOSTAT、Levels.fyi 和行业调查。",
+      "en": "Sources include the OECD, the U.S. Current Population Survey (CPS) and Bureau of Labor Statistics (BLS), Statistics Canada, Singapore's Ministry of Manpower, China's National Bureau of Statistics, India's Periodic Labour Force Survey (PLFS), the World Bank, ILOSTAT, Levels.fyi and industry surveys."
+    }
+  ]
+}

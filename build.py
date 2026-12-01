@@ -7,6 +7,8 @@ import json
 import re
 from tempfile import NamedTemporaryFile
 
+from atlas_data import AtlasError, atlas_script, load_atlas
+
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "src" if (ROOT / "src").is_dir() else ROOT
@@ -14,6 +16,8 @@ STATIC = ROOT / "public"
 BRANDING = ROOT / "branding"
 ORIGIN = "https://workpay.dexmage.com"
 HEAD_MARKER = "  <!-- BUILD_PAGE_META -->"
+DATA_MARKER = "  <!-- BUILD_ATLAS_DATA -->"
+ATLAS = ROOT / "data" / "atlas.json"
 THEME = "#f5f7fa"
 OFFLINE = (
     ROOT / "work-hours-explorer.html"
@@ -27,14 +31,14 @@ LOCALES = {
     "en": {
         "lang": "en", "url": ORIGIN + "/en/", "locale": "en_US", "alternate": "zh_CN",
         "title": "Work Hours & Pay Atlas", "shortName": "Hours & Pay",
-        "description": "Explore 65 comparisons of weekly hours and annual pre-tax pay in PPP dollars across countries, regions, occupations, and job levels.",
-        "imageAlt": "Work Hours & Pay Atlas preview with a scatter plot of weekly work hours and annual pay in PPP dollars across 65 comparison points.",
+        "description": "Explore weekly hours and annual pre-tax pay in PPP dollars across countries, regions, occupations, and job levels.",
+        "imageAlt": "Work Hours & Pay Atlas preview. An example scatter plot of weekly hours and annual pre-tax pay in PPP dollars.",
     },
     "zh": {
         "lang": "zh-CN", "url": ORIGIN + "/zh/", "locale": "zh_CN", "alternate": "en_US",
         "title": "\u5de5\u65f6\u4e0e\u85aa\u916c\u5168\u666f", "shortName": "\u5de5\u65f6\u85aa\u916c",
-        "description": "\u4ea4\u4e92\u6563\u70b9\u56fe\u5c55\u793a\u56fd\u5bb6\u3001\u5730\u533a\u3001\u804c\u4e1a\u4e0e\u804c\u7ea7\u7684 65 \u4e2a\u6bd4\u8f83\u70b9\uff0c\u6bd4\u8f83\u5468\u5de5\u65f6\u548c\u4ee5 PPP \u7f8e\u5143\u8868\u793a\u7684\u7a0e\u524d\u5e74\u6536\u5165\u3002",
-        "imageAlt": "\u5de5\u65f6\u4e0e\u85aa\u916c\u5168\u666f\u9884\u89c8\u56fe\uff0c\u6563\u70b9\u56fe\u5bf9\u6bd4 65 \u4e2a\u6bd4\u8f83\u70b9\u7684\u5468\u5de5\u65f6\u548c PPP \u7f8e\u5143\u5e74\u6536\u5165\u3002",
+        "description": "\u4ea4\u4e92\u6563\u70b9\u56fe\u6bd4\u8f83\u56fd\u5bb6\u3001\u5730\u533a\u3001\u804c\u4e1a\u4e0e\u804c\u7ea7\u7684\u5468\u5de5\u65f6\uff0c\u4ee5\u53ca\u6309 PPP \u7f8e\u5143\u8868\u793a\u7684\u7a0e\u524d\u5e74\u6536\u5165\u3002",
+        "imageAlt": "\u5de5\u65f6\u4e0e\u85aa\u916c\u5168\u666f\u9884\u89c8\u56fe\u3002\u6563\u70b9\u56fe\u793a\u4f8b\u5bf9\u6bd4\u5468\u5de5\u65f6\u4e0e PPP \u7f8e\u5143\u7a0e\u524d\u5e74\u6536\u5165\u3002",
     },
 }
 
@@ -85,7 +89,7 @@ def inline_script(match):
     return f"<script>\n{source}</script>"
 
 
-def inline_template():
+def inline_template(data):
     html = (SOURCE / "index.html").read_text(encoding="ascii")
     html = re.sub(r'^  <link rel="icon" [^>]*>\n', '', html, flags=re.MULTILINE)
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', inline_stylesheet, html)
@@ -94,7 +98,9 @@ def inline_template():
         raise ValueError("The standalone document still has an external script or stylesheet.")
     if html.count(HEAD_MARKER) != 1:
         raise ValueError("Expected a single BUILD_PAGE_META marker in src/index.html.")
-    return html
+    if html.count(DATA_MARKER) != 1:
+        raise ValueError("Expected a single BUILD_ATLAS_DATA marker in src/index.html.")
+    return html.replace(DATA_MARKER, f"  <script>\n{atlas_script(data)}</script>", 1)
 
 
 def write(output, payload):
@@ -206,9 +212,19 @@ def render(template, language, mode, languages, assets, payload_id):
 
 def main():
     parser = ArgumentParser(description="Build the self-contained explorer.")
-    parser.add_argument("--site", action="store_true", help="Build the Pages entry and recovery route.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--site", action="store_true", help="Build the Pages entry and recovery route.")
+    mode.add_argument("--check-data", action="store_true", help="Validate data/atlas.json without writing files.")
     args = parser.parse_args()
-    template = inline_template()
+    try:
+        data = load_atlas(ATLAS)
+    except AtlasError as error:
+        parser.error(f"data/atlas.json: {error}")
+    if args.check_data:
+        print(f"Validated {len(data['points'])} points and {len(data['groups'])} groups.")
+        print(f"Reference medians: {data['medians']['hours']} h/week and {data['medians']['pay']} PPP USD/year.")
+        return
+    template = inline_template(data)
     assets = assets_for_build(args.site)
     languages = metadata(assets, args.site)
     payload_id = sha256((template + PAGE_META_RUNTIME + json.dumps(languages, ensure_ascii=True)).encode("ascii")).hexdigest()

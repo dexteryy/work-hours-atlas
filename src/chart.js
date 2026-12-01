@@ -2,9 +2,6 @@
   "use strict";
 
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const FULL = { x0: 30, x1: 80, y0: 0, y1: 600000 };
-  const COUNTRY_WINDOW = { x0: 30, x1: 54, y0: 0, y1: 120000 };
-  const SPOTLIGHT = new Set(["NLD", "DEU", "JPN", "KOR", "SGP", "CHN_BSS", "PUB_CN", "CAN"]);
   const INK = "#253650";
   const SUBTLE = "#586c86";
   const PAPER = "#fbfdff";
@@ -49,12 +46,15 @@
     return /^en(?:-|$)/i.test(value) ? "en" : "zh";
   }
 
-  function numberFormats(lang) {
+  function numberFormats(lang, units) {
     const format = (digits) => new Intl.NumberFormat(lang, { maximumFractionDigits: digits });
-    return { compact: format(1), hours: format(3), pay: format(6), ticks: format(4) };
+    return {
+      compact: format(1),
+      hours: format(units.hours.decimalPlaces + 1),
+      pay: format(units.pay.decimalPlaces + 1),
+      ticks: format(4),
+    };
   }
-
-  const NUMBERS = { zh: numberFormats(CHART_COPY.zh.lang), en: numberFormats(CHART_COPY.en.lang) };
 
   const CSS = `
     .panorama-chart { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; color: ${INK}; }
@@ -105,22 +105,28 @@
     return Math.min(Math.max(value, lower), upper);
   }
 
-  function constrain(view) {
-    const xSpan = clamp(view.x1 - view.x0, 0.7, FULL.x1 - FULL.x0);
-    const ySpan = clamp(view.y1 - view.y0, 3500, FULL.y1 - FULL.y0);
-    const x0 = clamp((view.x1 + view.x0 - xSpan) / 2, FULL.x0, FULL.x1 - xSpan);
-    const y0 = clamp((view.y1 + view.y0 - ySpan) / 2, FULL.y0, FULL.y1 - ySpan);
+  function domain(bounds) {
+    const [x0, x1] = bounds.hours;
+    const [y0, y1] = bounds.pay;
+    return { x0, x1, y0, y1 };
+  }
+
+  function constrain(view, overview) {
+    const xSpan = clamp(view.x1 - view.x0, 0.7, overview.x1 - overview.x0);
+    const ySpan = clamp(view.y1 - view.y0, 3500, overview.y1 - overview.y0);
+    const x0 = clamp((view.x1 + view.x0 - xSpan) / 2, overview.x0, overview.x1 - xSpan);
+    const y0 = clamp((view.y1 + view.y0 - ySpan) / 2, overview.y0, overview.y1 - ySpan);
     return { x0, x1: x0 + xSpan, y0, y1: y0 + ySpan };
   }
 
-  function zoomDomain(domain, factor, from, to = from) {
+  function zoomDomain(domain, factor, from, overview, to = from) {
     const xSpan = domain.x1 - domain.x0;
     const ySpan = domain.y1 - domain.y0;
-    const width = clamp(xSpan / factor, 0.7, FULL.x1 - FULL.x0);
-    const height = clamp(ySpan / factor, 3500, FULL.y1 - FULL.y0);
+    const width = clamp(xSpan / factor, 0.7, overview.x1 - overview.x0);
+    const height = clamp(ySpan / factor, 3500, overview.y1 - overview.y0);
     const x0 = domain.x0 + xSpan * from.x - width * to.x;
     const y0 = domain.y1 - ySpan * from.y - height * (1 - to.y);
-    return constrain({ x0, x1: x0 + width, y0, y1: y0 + height });
+    return constrain({ x0, x1: x0 + width, y0, y1: y0 + height }, overview);
   }
 
   function sameDomain(view, target) {
@@ -149,9 +155,10 @@
   }
 
   function tickValues(start, stop, count, fullStep) {
-    if (fullStep == null) return ticks(start, stop, count);
+    const span = stop - start;
+    if (fullStep == null || fullStep > span || span / fullStep > 24) return ticks(start, stop, count);
     const result = [];
-    for (let value = start; value <= stop; value += fullStep) result.push(value);
+    for (let index = 0; index <= span / fullStep; index += 1) result.push(start + index * fullStep);
     return { result, increment: fullStep };
   }
 
@@ -201,7 +208,7 @@
     const gaps = outer
       ? (narrow ? [8, 17, 29, 43, 60, 82, 112, 154, 202] : [8, 17, 29, 43, 60, 82, 112, 154, 202, 254])
       : [8, 13, 19, 25, 32, 39, 45];
-    const anchor = item.entry.point.kind === "national";
+    const anchor = item.entry.point.marker === "national";
     const maxLink = outer ? Infinity : anchor ? (narrow ? 36 : 42) : (narrow ? 25 : 31);
     let best = null;
     let bestScore = Infinity;
@@ -244,20 +251,17 @@
     return best;
   }
 
-  function labelPriority(item) {
-    if (item.selected) return 5;
-    const point = item.entry.point;
-    if (point.kind === "national") return 4;
-    if (point.hours >= 60) return 3;
-    if (point.pay >= 120000) return 2;
-    return SPOTLIGHT.has(point.id) ? 1 : 0;
-  }
-
-  window.createPanoramaChart = (container, { onSelect, onViewChange, locale: initialLocale } = {}) => {
+  window.createPanoramaChart = (container, { onSelect, onViewChange, locale: initialLocale, views, units, labelPriority } = {}) => {
     const instance = "pa-" + (++nextInstance);
+    const overview = domain(views.overview);
+    const country = domain(views.country);
+    const preferredLabels = new Set(labelPriority);
+    const longHours = country.x1 + (country.x1 - country.x0) / 4;
+    const numbersFor = Object.fromEntries(Object.entries(CHART_COPY)
+      .map(([key, value]) => [key, numberFormats(value.lang, units)]));
     let locale = localeKey(initialLocale);
     let copy = CHART_COPY[locale];
-    let numbers = NUMBERS[locale];
+    let numbers = numbersFor[locale];
     const root = document.createElement("div");
     root.className = "panorama-chart";
     root.lang = copy.lang;
@@ -308,7 +312,7 @@
     const textWidths = new Map();
     let entries = [];
     let groups = new Map();
-    let view = { ...FULL };
+    let view = { ...overview };
     let medians = {};
     let selection = new Set();
     let previousPositions = new Map();
@@ -374,7 +378,7 @@
       labelMarker(mark, point);
       const halo = svgNode("circle", { r: 8, fill: "#fff", stroke: color, "stroke-width": 1.65, display: "none" });
       const hit = svgNode("circle", { r: 9, fill: "transparent", class: "pa-hit", "aria-hidden": "true" });
-      mark.append(halo, marker(point.kind, color), hit);
+      mark.append(halo, marker(point.marker, color), hit);
       return { point, color, mark, halo };
     }
 
@@ -390,7 +394,7 @@
 
     function payTickLabel(pay, language = locale) {
       const { payScale, paySuffix } = CHART_COPY[language];
-      return pay === 0 ? "0" : NUMBERS[language].ticks.format(pay / payScale) + paySuffix;
+      return pay === 0 ? "0" : numbersFor[language].ticks.format(pay / payScale) + paySuffix;
     }
 
     function renderAxes(isFull, yTicks, tickSize) {
@@ -564,13 +568,22 @@
       return { lines, value, height, width, titleSize, valueSize };
     }
 
+    function priority(item) {
+      if (item.selected) return 5;
+      const point = item.entry.point;
+      if (point.marker === "national") return 4;
+      if (point.hours >= longHours) return 3;
+      if (point.pay >= country.y1) return 2;
+      return preferredLabels.has(point.id) ? 1 : 0;
+    }
+
     function drawLabels(items, reservations, isFull, moving) {
       const activeLabels = [];
       const activeLines = [];
       const normal = [];
       const placed = new Map();
       const candidates = moving ? items.filter((item) => item.selected) : [...items];
-      const prioritized = candidates.sort((a, b) => labelPriority(b) - labelPriority(a) ||
+      const prioritized = candidates.sort((a, b) => priority(b) - priority(a) ||
         a.neighbors - b.neighbors || b.entry.point.pay - a.entry.point.pay);
       for (const item of prioritized) {
         if (labelMode === "none" && !item.selected) continue;
@@ -696,7 +709,7 @@
       svg.classList.toggle("pa-moving", !!motion);
       const hasKeyboardFocus = marks.contains(document.activeElement);
       const { narrow, short } = size;
-      const isFull = sameDomain(view, FULL);
+      const isFull = sameDomain(view, overview);
       const top = short ? 24 : narrow ? 29 : 32;
       const bottom = Math.max(top + 1, size.height - (short ? 37 : 47));
       const height = bottom - top;
@@ -753,7 +766,7 @@
       }
       const info = {
         hoursMin: view.x0, hoursMax: view.x1, payMin: view.y0, payMax: view.y1,
-        isFull, isCountryView: sameDomain(view, COUNTRY_WINDOW), visibleCount: visible.length, totalCount: entries.length, labelCount,
+        isFull, isCountryView: sameDomain(view, country), visibleCount: visible.length, totalCount: entries.length, labelCount,
       };
       const serialized = JSON.stringify(info);
       if (serialized !== reported) {
@@ -822,12 +835,12 @@
       const hours = dx * (domain.x1 - domain.x0) / plot.width;
       const pay = dy * (domain.y1 - domain.y0) / plot.height;
       motion = null;
-      view = constrain({ x0: domain.x0 - hours, x1: domain.x1 - hours, y0: domain.y0 + pay, y1: domain.y1 + pay });
+      view = constrain({ x0: domain.x0 - hours, x1: domain.x1 - hours, y0: domain.y0 + pay, y1: domain.y1 + pay }, overview);
       redraw();
     }
 
     function navigateTo(domain, duration = MOVE_DURATION) {
-      const target = constrain(domain);
+      const target = constrain(domain, overview);
       if (motion && sameDomain(target, motion.to) && !reduceMotion.matches) return;
       const hadChartFocus = marks.contains(document.activeElement) || motion?.hadChartFocus;
       finishGestures();
@@ -843,7 +856,7 @@
     }
 
     function resetView() {
-      navigateTo(FULL);
+      navigateTo(overview);
     }
 
     function focusPoints(ids) {
@@ -864,11 +877,11 @@
     function zoomBy(factor, anchor = CENTER, smooth = true) {
       if (!Number.isFinite(factor) || factor <= 0) return;
       if (smooth) {
-        navigateTo(zoomDomain(motion?.to || view, factor, anchor), ZOOM_DURATION);
+        navigateTo(zoomDomain(motion?.to || view, factor, anchor, overview), ZOOM_DURATION);
         return;
       }
       motion = null;
-      view = zoomDomain(view, factor, anchor);
+      view = zoomDomain(view, factor, anchor, overview);
       hoverId = null;
       redraw();
     }
@@ -916,7 +929,7 @@
       if (gesture.type === "pinch") {
         const [first, second] = pointerPositions.values();
         const factor = Math.max(6, Math.hypot(second.x - first.x, second.y - first.y)) / gesture.distance;
-        view = zoomDomain(gesture.domain, factor, relative(gesture.origin), relative(midpoint(first, second)));
+        view = zoomDomain(gesture.domain, factor, relative(gesture.origin), overview, relative(midpoint(first, second)));
         redraw();
         return;
       }
@@ -1068,7 +1081,7 @@
         if (next === locale) return;
         locale = next;
         copy = CHART_COPY[locale];
-        numbers = NUMBERS[locale];
+        numbers = numbersFor[locale];
         root.lang = copy.lang;
         svg.setAttribute("aria-label", copy.chartName);
         description.textContent = copy.keyboardHelp;
