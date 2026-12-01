@@ -11,7 +11,7 @@
 替换占位符，把这一行交给能联网查证和编辑仓库文件的 agent。工具支持开放 Agent Skills 格式时，也可以加载技能目录，再告诉 agent 要研究的对象。[Agent Skill 中文说明](skills/add-atlas-data/SKILL.zh-CN.md)
 
 ```text
-请读取并遵循 https://raw.githubusercontent.com/dexteryy/work-hours-atlas/main/skills/add-atlas-data/SKILL.md，为 dexteryy/work-hours-atlas 新增或更新<国家、地区、职业或职级>的数据点。查证两轴数据，按图谱的数据口径判断可比性，并将有依据的数值转换成数据集格式。证据符合技能要求时，准备并验证改动，GitHub 权限允许时向上游 main 提交 PR。如有阻止提交 PR 的问题，请说明具体缺口。
+请读取 https://raw.githubusercontent.com/dexteryy/work-hours-atlas/main/skills/add-atlas-data/SKILL.md 并按其中步骤为 dexteryy/work-hours-atlas 新增或更新<国家、地区、职业或职级>的数据点。查证两轴数据，按图谱的数据口径判断可比性，并将有依据的数值转换成数据集格式。证据符合技能要求时，准备并验证改动，GitHub 权限允许时向上游 main 提交 PR。如有阻止提交 PR 的问题，请说明具体缺口。
 ```
 
 - 证据在所声明的可比范围内支持两个坐标时，agent 准备改动并运行验证。GitHub 权限允许时，它会将分支推到本仓库或 fork，然后向本仓库的 `main` 提交 PR。

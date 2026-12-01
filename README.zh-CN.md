@@ -21,7 +21,7 @@
 - **交给 agent。** 在你常用的工具中使用开放 Agent Skill，或把下面一行交给能查资料、编辑文件并操作 GitHub 的 agent。将占位符换成你想研究的对象。[Agent Skill 中文说明](skills/add-atlas-data/SKILL.zh-CN.md) · [Agent 工作流程](CONTRIBUTING.zh-CN.md#use-an-agent)
 
 ```text
-请读取并遵循 https://raw.githubusercontent.com/dexteryy/work-hours-atlas/main/skills/add-atlas-data/SKILL.md，为 dexteryy/work-hours-atlas 新增或更新<国家、地区、职业或职级>的数据点。查证两轴数据，按图谱的数据口径判断可比性，并将有依据的数值转换成数据集格式。证据符合技能要求时，准备并验证改动，GitHub 权限允许时向上游 main 提交 PR。如有阻止提交 PR 的问题，请说明具体缺口。
+请读取 https://raw.githubusercontent.com/dexteryy/work-hours-atlas/main/skills/add-atlas-data/SKILL.md 并按其中步骤为 dexteryy/work-hours-atlas 新增或更新<国家、地区、职业或职级>的数据点。查证两轴数据，按图谱的数据口径判断可比性，并将有依据的数值转换成数据集格式。证据符合技能要求时，准备并验证改动，GitHub 权限允许时向上游 main 提交 PR。如有阻止提交 PR 的问题，请说明具体缺口。
 ```
 
 ## 本地运行
